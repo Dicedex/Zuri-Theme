@@ -1,0 +1,149 @@
+name: Auto Version & Release
+
+on:
+  push:
+    branches:
+      - main
+    paths-ignore:
+      - 'README.md'
+      - '.gitignore'
+      - '.gitattributes'
+      - '.github/**'
+      - 'index.html'
+  workflow_dispatch:
+    inputs:
+      bump:
+        description: 'Version bump type'
+        required: true
+        default: 'patch'
+        type: choice
+        options:
+          - patch
+          - minor
+          - major
+
+permissions:
+  contents: write
+
+concurrency:
+  group: auto-version-release
+  cancel-in-progress: false
+
+jobs:
+  bump-and-release:
+    name: Bump version, tag & release ZIP
+    runs-on: ubuntu-latest
+    if: ${{ github.event_name == 'workflow_dispatch' || !contains(github.event.head_commit.message, '[skip ci]') }}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          ref: main
+          token: ${{ github.token }}
+
+      - name: Calculate next version
+        id: version
+        shell: bash
+        env:
+          INPUT_BUMP: ${{ inputs.bump }}
+          COMMIT_MSG: ${{ github.event.head_commit.message }}
+        run: |
+          set -euo pipefail
+
+          CURRENT=$(grep -E '^Version:[[:space:]]*' style.css | head -n1 | sed -E 's/^Version:[[:space:]]*([0-9]+\.[0-9]+\.[0-9]+).*/\1/')
+          if [[ ! "$CURRENT" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "ERROR: Could not parse semver Version header in style.css (got: '$CURRENT')"
+            exit 1
+          fi
+
+          IFS='.' read -r MAJOR MINOR PATCH <<< "$CURRENT"
+
+          if [[ -n "${INPUT_BUMP}" ]]; then
+            BUMP="${INPUT_BUMP}"
+          elif echo "${COMMIT_MSG}" | grep -qiE '\[major\]|BREAKING CHANGE:'; then
+            BUMP="major"
+          elif echo "${COMMIT_MSG}" | grep -qiE '\[minor\]|^feat(\(.+\))?!?:'; then
+            BUMP="minor"
+          else
+            BUMP="patch"
+          fi
+
+          case "$BUMP" in
+            major)
+              MAJOR=$((MAJOR + 1))
+              MINOR=0
+              PATCH=0
+              ;;
+            minor)
+              MINOR=$((MINOR + 1))
+              PATCH=0
+              ;;
+            *)
+              PATCH=$((PATCH + 1))
+              ;;
+          esac
+
+          NEXT="${MAJOR}.${MINOR}.${PATCH}"
+          echo "Current version: ${CURRENT} | Bump: ${BUMP} | Next version: ${NEXT}"
+          echo "current=${CURRENT}" >> "$GITHUB_OUTPUT"
+          echo "next=${NEXT}" >> "$GITHUB_OUTPUT"
+          echo "bump=${BUMP}" >> "$GITHUB_OUTPUT"
+
+      - name: Update version in style.css and functions.php
+        shell: bash
+        env:
+          NEXT_VERSION: ${{ steps.version.outputs.next }}
+        run: |
+          set -euo pipefail
+          sed -i -E "s/^(Version:[[:space:]]*)[0-9]+\.[0-9]+\.[0-9]+/\1${NEXT_VERSION}/" style.css
+          sed -i -E "s/(define\([[:space:]]*'ZURI_THEME_VERSION',[[:space:]]*')[0-9]+\.[0-9]+\.[0-9]+(')/\1${NEXT_VERSION}\2/" functions.php
+
+          echo "Updated style.css:"
+          grep -E '^Version:' style.css
+          echo "Updated functions.php:"
+          grep -E "define\([[:space:]]*'ZURI_THEME_VERSION'" functions.php
+
+      - name: Commit version bump and push tag
+        shell: bash
+        env:
+          NEXT_VERSION: ${{ steps.version.outputs.next }}
+        run: |
+          set -euo pipefail
+          git fetch --tags
+
+          if git rev-parse "v${NEXT_VERSION}" >/dev/null 2>&1; then
+            echo "ERROR: Tag v${NEXT_VERSION} already exists."
+            exit 1
+          fi
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git add style.css functions.php
+          git commit -m "chore(release): bump version to v${NEXT_VERSION} [skip ci]"
+          git tag -a "v${NEXT_VERSION}" -m "Zuri-Theme v${NEXT_VERSION}"
+          git push origin main
+          git push origin "v${NEXT_VERSION}"
+
+      - name: Build clean WordPress theme ZIP
+        shell: bash
+        env:
+          NEXT_VERSION: ${{ steps.version.outputs.next }}
+        run: |
+          set -euo pipefail
+          git archive --format=zip --prefix=Zuri-Theme/ -o "Zuri-Theme.zip" "v${NEXT_VERSION}"
+          ls -lh Zuri-Theme.zip
+
+      - name: Publish GitHub Release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NEXT_VERSION: ${{ steps.version.outputs.next }}
+          PREV_VERSION: ${{ steps.version.outputs.current }}
+        run: |
+          set -euo pipefail
+          gh release create "v${NEXT_VERSION}" "Zuri-Theme.zip" \
+            --title "Zuri-Theme v${NEXT_VERSION}" \
+            --notes "Automated release **v${NEXT_VERSION}** (from v${PREV_VERSION}). Includes a clean installable \`Zuri-Theme.zip\` ready for WordPress / Git Updater."

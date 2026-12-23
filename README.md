@@ -15,24 +15,25 @@ WordPress theme for **ZGL Holdings** (`Zuri Kids`, `Zuri Luxe`, `Zuri Rose`, and
 
 *(If you already installed Zuri-Theme via ZIP, simply install & configure Git Updater — it detects the `GitHub Theme URI` header in `style.css` automatically.)*
 
-## How to Push Future Updates
+## How to Push Future Updates (Automated)
 
-1. Make your code changes locally.
-2. Bump the version in **both** places:
-   - `Version:` in `style.css`
-   - `ZURI_THEME_VERSION` in `functions.php`
-3. Commit and push to `main`:
+This repository includes a GitHub Actions workflow (`.github/workflows/auto-release.yml`) that **automatically bumps the version, tags a release, and builds a clean `Zuri-Theme.zip`** whenever theme files are pushed to `main`.
+
+1. Make your changes and push to `main`:
    ```bash
    git add .
    git commit -m "Describe your update"
    git push origin main
    ```
-4. *(Recommended)* Create a matching Git tag/release on GitHub (e.g. `v1.1.2`):
-   ```bash
-   git tag v1.1.2
-   git push origin v1.1.2
-   ```
-5. In WordPress Admin, go to **Dashboard → Updates** (or **Appearance → Themes**) and click **Update** — Git Updater pulls the latest version directly from GitHub.
+   - **Default (patch bump, e.g. `1.1.1 → 1.1.2`):** any normal commit message.
+   - **Minor bump (e.g. `1.1.1 → 1.2.0`):** include `[minor]` or start the commit with `feat:`.
+   - **Major bump (e.g. `1.1.1 → 2.0.0`):** include `[major]` or `BREAKING CHANGE:`.
+   - **Docs-only changes** (`README.md`, `.gitignore`, `.gitattributes`, `.github/**`) are ignored and do **not** trigger a version bump.
+   - You can also trigger a manual release (`patch`, `minor`, or `major`) from **GitHub → Actions → Auto Version & Release → Run workflow**.
+2. Once the workflow finishes, it updates `Version:` in `style.css` and `ZURI_THEME_VERSION` in `functions.php`, tags `vX.Y.Z`, and attaches `Zuri-Theme.zip` to a new GitHub Release.
+3. In WordPress Admin, go to **Dashboard → Updates** (or **Appearance → Themes**) and click **Update** — Git Updater pulls the latest version directly from GitHub.
+
+*(One-time GitHub check: ensure **Settings → Actions → General → Workflow permissions** is set to **Read and write permissions**.)*
 
 ## Elementor Form Shortcodes
 
