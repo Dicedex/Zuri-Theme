@@ -165,7 +165,7 @@ function zuri_theme_enqueue_assets() {
 		html {
 			font-size: clamp(%19$spx, calc(%19$spx + 0.16vw), %20$spx);
 			scroll-behavior: smooth;
-			-webkit-text-size-adjust: 100%;
+			-webkit-text-size-adjust: 100%%;
 		}
 		body { font-family: var(--zuri-font-body); background-color: var(--zuri-bg); color: var(--zuri-text); }
 		h1, h2, h3, .font-display { font-family: var(--zuri-font-heading); }
