@@ -8,6 +8,7 @@
 function toggleMobileMenu() {
 	const mobileMenu = document.getElementById('mobile-menu');
 	const mobileIcon = document.getElementById('mobile-menu-icon');
+	const mobileBtn = document.getElementById('mobile-menu-btn');
 	if (!mobileMenu || !mobileIcon) {
 		return;
 	}
@@ -20,7 +21,33 @@ function toggleMobileMenu() {
 		mobileIcon.classList.remove('fa-bars');
 		mobileIcon.classList.add('fa-xmark');
 	}
+
+	if (mobileBtn) {
+		mobileBtn.setAttribute('aria-expanded', isHidden ? 'false' : 'true');
+	}
 }
+
+// Close mobile menu with Escape key & toggle Back-to-Top button on scroll.
+document.addEventListener('keydown', (event) => {
+	if (event.key === 'Escape') {
+		const mobileMenu = document.getElementById('mobile-menu');
+		if (mobileMenu && !mobileMenu.classList.contains('hidden')) {
+			toggleMobileMenu();
+		}
+	}
+});
+
+window.addEventListener('scroll', () => {
+	const backToTop = document.getElementById('zuri-back-to-top');
+	if (!backToTop) {
+		return;
+	}
+	if (window.scrollY > 400) {
+		backToTop.classList.remove('hidden');
+	} else {
+		backToTop.classList.add('hidden');
+	}
+}, { passive: true });
 
 /**
  * Escape HTML entities to prevent XSS when inserting user-submitted text.

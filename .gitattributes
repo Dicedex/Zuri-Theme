@@ -4,6 +4,11 @@
 /.github export-ignore
 /README.md export-ignore
 /index.html export-ignore
+/package.json export-ignore
+/package-lock.json export-ignore
+/tailwind.config.js export-ignore
+/assets/css/tailwind-input.css export-ignore
+/node_modules export-ignore
 
 # Consistent line endings
 *.php text eol=lf

@@ -77,7 +77,7 @@ $zuri_header_class  = $zuri_sticky ? 'zuri-sticky-header sticky top-0 z-50 ' : '
 			</nav>
 
 			<!-- Mobile Menu Button -->
-			<button id="mobile-menu-btn" type="button" onclick="toggleMobileMenu()" aria-label="<?php esc_attr_e( 'Toggle Menu', 'zuri-theme' ); ?>" aria-controls="mobile-menu" class="lg:hidden p-2.5 rounded-lg border border-gold/40 text-gold hover:bg-gold hover:text-obsidian transition-colors">
+			<button id="mobile-menu-btn" type="button" onclick="toggleMobileMenu()" aria-label="<?php esc_attr_e( 'Toggle Menu', 'zuri-theme' ); ?>" aria-controls="mobile-menu" aria-expanded="false" class="lg:hidden p-2.5 rounded-lg border border-gold/40 text-gold hover:bg-gold hover:text-obsidian transition-colors">
 				<i id="mobile-menu-icon" class="fa-solid fa-bars text-xl"></i>
 			</button>
 		</div>

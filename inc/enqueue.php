@@ -1,12 +1,35 @@
 <?php
 /**
- * Asset enqueuing and dynamic CSS custom properties driven by the Customizer.
+ * Asset enqueuing: compiled local Tailwind CSS, Google Fonts, Font Awesome,
+ * dynamic Customizer CSS variables (including RGB channels for opacity utilities),
+ * and theme JavaScript.
  *
  * @package Zuri-Theme
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
+}
+
+/**
+ * Convert a 3- or 6-digit hex color to a space-separated RGB triplet ("R G B")
+ * for Tailwind opacity modifiers using rgb(var(--color-rgb) / <alpha-value>).
+ *
+ * @param string $hex Hex color string.
+ * @return string
+ */
+function zuri_hex_to_rgb_triplet( $hex ) {
+	$clean = ltrim( trim( (string) $hex ), '#' );
+	if ( 3 === strlen( $clean ) ) {
+		$clean = $clean[0] . $clean[0] . $clean[1] . $clean[1] . $clean[2] . $clean[2];
+	}
+	if ( 6 !== strlen( $clean ) ) {
+		return '17 17 17';
+	}
+	$r = hexdec( substr( $clean, 0, 2 ) );
+	$g = hexdec( substr( $clean, 2, 2 ) );
+	$b = hexdec( substr( $clean, 4, 2 ) );
+	return $r . ' ' . $g . ' ' . $b;
 }
 
 /**
@@ -45,7 +68,7 @@ function zuri_get_font_choices() {
 }
 
 /**
- * Enqueue styles, dynamic Customizer variables, Tailwind config, and theme scripts.
+ * Enqueue compiled local Tailwind CSS, dynamic Customizer variables, and scripts.
  */
 function zuri_theme_enqueue_assets() {
 	$fonts        = zuri_get_font_choices();
@@ -75,6 +98,16 @@ function zuri_theme_enqueue_assets() {
 		'6.5.1'
 	);
 
+	// Compiled, minified local Tailwind CSS (no runtime Play CDN!).
+	$tailwind_path = get_template_directory() . '/assets/css/tailwind.min.css';
+	$tailwind_ver  = file_exists( $tailwind_path ) ? (string) filemtime( $tailwind_path ) : ZURI_THEME_VERSION;
+	wp_enqueue_style(
+		'zuri-tailwind-css',
+		get_template_directory_uri() . '/assets/css/tailwind.min.css',
+		array(),
+		$tailwind_ver
+	);
+
 	// Dynamic design tokens from Customizer.
 	$gold           = sanitize_hex_color( zuri_get_option( 'zuri_color_gold', '#C5A059' ) ) ?: '#C5A059';
 	$gold_light     = sanitize_hex_color( zuri_get_option( 'zuri_color_gold_light', '#D4AF37' ) ) ?: '#D4AF37';
@@ -93,54 +126,10 @@ function zuri_theme_enqueue_assets() {
 		$container_max = 1280;
 	}
 
-	// Tailwind CSS Play CDN wired to Customizer colors & fonts.
-	wp_enqueue_script(
-		'zuri-tailwind',
-		'https://cdn.tailwindcss.com',
-		array(),
-		null,
-		false
-	);
-
-	$tailwind_config = sprintf(
-		'tailwind.config = {
-			theme: {
-				extend: {
-					colors: {
-						gold: {
-							DEFAULT: %1$s,
-							light: %2$s,
-							dark: %3$s,
-							soft: %4$s
-						},
-						obsidian: {
-							DEFAULT: %5$s,
-							light: %6$s,
-							muted: "#2A2A2A"
-						}
-					},
-					fontFamily: {
-						body: %7$s,
-						display: %8$s
-					}
-				}
-			}
-		};',
-		wp_json_encode( $gold ),
-		wp_json_encode( $gold_light ),
-		wp_json_encode( $gold_dark ),
-		wp_json_encode( $gold_soft ),
-		wp_json_encode( $obsidian ),
-		wp_json_encode( $obsidian_light ),
-		wp_json_encode( array( $body_font['stack'] ) ),
-		wp_json_encode( array( $heading_font['stack'] ) )
-	);
-	wp_add_inline_script( 'zuri-tailwind', $tailwind_config, 'after' );
-
 	// Main theme stylesheet (cache-busted via filemtime).
 	$style_path = get_stylesheet_directory() . '/style.css';
 	$style_ver  = file_exists( $style_path ) ? (string) filemtime( $style_path ) : ZURI_THEME_VERSION;
-	$style_deps = array( 'zuri-font-awesome' );
+	$style_deps = array( 'zuri-tailwind-css', 'zuri-font-awesome' );
 	if ( ! empty( $gfont_families ) ) {
 		$style_deps[] = 'zuri-google-fonts';
 	}
@@ -152,22 +141,28 @@ function zuri_theme_enqueue_assets() {
 		$style_ver
 	);
 
-	// Output CSS custom properties so Customizer changes reflect instantly everywhere.
+	// Output CSS custom properties (hex + RGB triplets) so Customizer edits apply instantly.
 	$custom_css = sprintf(
 		':root {
 			--zuri-gold: %1$s;
-			--zuri-gold-light: %2$s;
-			--zuri-gold-dark: %3$s;
-			--zuri-gold-soft: %4$s;
-			--zuri-obsidian: %5$s;
-			--zuri-obsidian-light: %6$s;
-			--zuri-bg: %7$s;
-			--zuri-text: %8$s;
-			--zuri-font-heading: %9$s;
-			--zuri-font-body: %10$s;
-			--zuri-container: %11$dpx;
+			--zuri-gold-rgb: %2$s;
+			--zuri-gold-light: %3$s;
+			--zuri-gold-light-rgb: %4$s;
+			--zuri-gold-dark: %5$s;
+			--zuri-gold-dark-rgb: %6$s;
+			--zuri-gold-soft: %7$s;
+			--zuri-gold-soft-rgb: %8$s;
+			--zuri-obsidian: %9$s;
+			--zuri-obsidian-rgb: %10$s;
+			--zuri-obsidian-light: %11$s;
+			--zuri-obsidian-light-rgb: %12$s;
+			--zuri-bg: %13$s;
+			--zuri-text: %14$s;
+			--zuri-font-heading: %15$s;
+			--zuri-font-body: %16$s;
+			--zuri-container: %17$dpx;
 		}
-		html { font-size: %12$dpx; }
+		html { font-size: %18$dpx; }
 		body { font-family: var(--zuri-font-body); background-color: var(--zuri-bg); color: var(--zuri-text); }
 		h1, h2, h3, .font-display { font-family: var(--zuri-font-heading); }
 		.max-w-7xl { max-width: var(--zuri-container); }
@@ -177,11 +172,17 @@ function zuri_theme_enqueue_assets() {
 		.luxury-card:hover { border-color: var(--zuri-gold); }
 		.zgl-input:focus { border-color: var(--zuri-gold); }',
 		$gold,
+		zuri_hex_to_rgb_triplet( $gold ),
 		$gold_light,
+		zuri_hex_to_rgb_triplet( $gold_light ),
 		$gold_dark,
+		zuri_hex_to_rgb_triplet( $gold_dark ),
 		$gold_soft,
+		zuri_hex_to_rgb_triplet( $gold_soft ),
 		$obsidian,
+		zuri_hex_to_rgb_triplet( $obsidian ),
 		$obsidian_light,
+		zuri_hex_to_rgb_triplet( $obsidian_light ),
 		$bg_color,
 		$text_color,
 		$heading_font['stack'],
@@ -191,7 +192,7 @@ function zuri_theme_enqueue_assets() {
 	);
 	wp_add_inline_style( 'zuri-theme-style', $custom_css );
 
-	// Theme JavaScript (mobile menu + AJAX booking form handling).
+	// Theme JavaScript (mobile menu, back-to-top, keyboard Esc, AJAX booking form fallback).
 	$script_path = get_template_directory() . '/assets/js/theme.js';
 	$script_ver  = file_exists( $script_path ) ? (string) filemtime( $script_path ) : ZURI_THEME_VERSION;
 	wp_enqueue_script(

@@ -18,6 +18,7 @@ $zuri_modules = array(
 	'/inc/helpers.php',
 	'/inc/setup.php',
 	'/inc/enqueue.php',
+	'/inc/seo-meta.php',
 	'/inc/customizer.php',
 	'/inc/page-meta.php',
 	'/inc/media-importer.php',

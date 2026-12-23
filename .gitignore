@@ -4,6 +4,10 @@ index.html
 # Packaged archives
 *.zip
 
+# Node / Tailwind build dependencies (compiled CSS is committed)
+node_modules/
+package-lock.json
+
 # OS / OneDrive / Editor clutter
 .DS_Store
 Thumbs.db

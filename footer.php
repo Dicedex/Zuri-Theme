@@ -36,6 +36,49 @@ $zuri_hide_footer   = (bool) zuri_get_page_meta( 'hide_footer', false );
 					<span class="font-display text-xl font-bold text-white tracking-wider"><?php echo esc_html( $zuri_brand_primary ); ?> <span class="text-gold-light"><?php echo esc_html( $zuri_brand_accent ); ?></span></span>
 				</a>
 				<p class="text-sm text-gray-400 leading-relaxed"><?php echo esc_html( $zuri_footer_desc ); ?></p>
+				<?php
+				$zuri_socials = array(
+					'instagram' => array(
+						'url'   => zuri_get_option( 'zuri_social_instagram', '' ),
+						'icon'  => 'fa-brands fa-instagram',
+						'label' => __( 'Instagram', 'zuri-theme' ),
+					),
+					'facebook' => array(
+						'url'   => zuri_get_option( 'zuri_social_facebook', '' ),
+						'icon'  => 'fa-brands fa-facebook-f',
+						'label' => __( 'Facebook', 'zuri-theme' ),
+					),
+					'tiktok' => array(
+						'url'   => zuri_get_option( 'zuri_social_tiktok', '' ),
+						'icon'  => 'fa-brands fa-tiktok',
+						'label' => __( 'TikTok', 'zuri-theme' ),
+					),
+					'linkedin' => array(
+						'url'   => zuri_get_option( 'zuri_social_linkedin', '' ),
+						'icon'  => 'fa-brands fa-linkedin-in',
+						'label' => __( 'LinkedIn', 'zuri-theme' ),
+					),
+				);
+				$zuri_active_socials = array_filter(
+					$zuri_socials,
+					function ( $s ) {
+						return ! empty( $s['url'] );
+					}
+				);
+				if ( ! empty( $zuri_active_socials ) ) :
+					?>
+					<div class="flex items-center gap-2.5 mt-5">
+						<?php foreach ( $zuri_active_socials as $social ) : ?>
+							<a href="<?php echo esc_url( $social['url'] ); ?>"
+							   target="_blank"
+							   rel="noopener noreferrer"
+							   aria-label="<?php echo esc_attr( $social['label'] ); ?>"
+							   class="w-9 h-9 rounded-full border border-gold/50 text-gold-light hover:bg-gold hover:text-obsidian flex items-center justify-center transition-colors">
+								<i class="<?php echo esc_attr( $social['icon'] ); ?> text-sm"></i>
+							</a>
+						<?php endforeach; ?>
+					</div>
+				<?php endif; ?>
 			</div>
 
 			<!-- Divisions -->
@@ -116,6 +159,42 @@ $zuri_hide_footer   = (bool) zuri_get_page_meta( 'hide_footer', false );
 		</div>
 	</div>
 </footer>
+<?php endif; ?>
+
+<?php
+$zuri_wa_show   = (bool) zuri_get_option( 'zuri_whatsapp_float_show', true );
+$zuri_wa_digits = preg_replace( '/\D+/', '', zuri_get_option( 'zuri_whatsapp_number', '260970000000' ) );
+$zuri_wa_msg    = zuri_get_option( 'zuri_whatsapp_message', 'Hello ZGL Holdings, I would like to inquire about your services.' );
+$zuri_in_editor = isset( $_GET['elementor-preview'] ) || ( did_action( 'elementor/loaded' ) && class_exists( '\Elementor\Plugin' ) && isset( \Elementor\Plugin::$instance->editor ) && \Elementor\Plugin::$instance->editor->is_edit_mode() ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+
+if ( ! $zuri_in_editor ) :
+	?>
+	<!-- Back to Top Button -->
+	<button id="zuri-back-to-top"
+			type="button"
+			onclick="window.scrollTo({ top: 0, behavior: 'smooth' })"
+			aria-label="<?php esc_attr_e( 'Back to top', 'zuri-theme' ); ?>"
+			class="zuri-fab zuri-back-to-top hidden">
+		<i class="fa-solid fa-chevron-up"></i>
+	</button>
+
+	<?php if ( $zuri_wa_show && ! empty( $zuri_wa_digits ) ) : ?>
+		<?php
+		$zuri_wa_href = 'https://wa.me/' . $zuri_wa_digits;
+		if ( '' !== trim( $zuri_wa_msg ) ) {
+			$zuri_wa_href .= '?text=' . rawurlencode( $zuri_wa_msg );
+		}
+		?>
+		<!-- Floating WhatsApp Chat Button -->
+		<a href="<?php echo esc_url( $zuri_wa_href ); ?>"
+		   target="_blank"
+		   rel="noopener noreferrer"
+		   aria-label="<?php esc_attr_e( 'Chat with us on WhatsApp', 'zuri-theme' ); ?>"
+		   title="<?php esc_attr_e( 'Chat on WhatsApp', 'zuri-theme' ); ?>"
+		   class="zuri-fab zuri-whatsapp-fab">
+			<i class="fa-brands fa-whatsapp"></i>
+		</a>
+	<?php endif; ?>
 <?php endif; ?>
 
 <?php do_action( 'zuri_after_footer' ); ?>

@@ -165,6 +165,32 @@ function zuri_theme_customize_register( $wp_customize ) {
 		array( 'input_attrs' => array( 'min' => 960, 'max' => 1600, 'step' => 20 ) )
 	);
 
+	// SEO & Social Sharing fallback.
+	$wp_customize->add_section(
+		'zuri_section_seo',
+		array(
+			'title'       => __( 'SEO & Social Sharing Fallback', 'zuri-theme' ),
+			'panel'       => 'zuri_panel_global',
+			'description' => __( 'Used automatically for WhatsApp/Facebook previews when Yoast, Rank Math, AIOSEO, or SEOPress is not active.', 'zuri-theme' ),
+		)
+	);
+	zuri_add_customizer_control(
+		$wp_customize,
+		'zuri_meta_description',
+		'zuri_section_seo',
+		__( 'Default Meta Description', 'zuri-theme' ),
+		'ZGL Holdings — safe school transport (Zuri Kids), luxury event coordination (Zuri Luxe), bespoke florals (Zuri Rose), and executive shuttle services (ZSS).',
+		'textarea'
+	);
+	zuri_add_customizer_control(
+		$wp_customize,
+		'zuri_og_image',
+		'zuri_section_seo',
+		__( 'Default Social Share Image (1200×630 recommended)', 'zuri-theme' ),
+		'',
+		'image'
+	);
+
 	// =========================================================================
 	// 2. HEADER, FOOTER & CONTACT PANEL
 	// =========================================================================
@@ -220,6 +246,22 @@ function zuri_theme_customize_register( $wp_customize ) {
 	zuri_add_customizer_control( $wp_customize, 'zuri_notification_email', 'zuri_contact_section', __( 'Form Notification Email (blank = Public Email)', 'zuri-theme' ), '', 'email' );
 	zuri_add_customizer_control( $wp_customize, 'zuri_hours', 'zuri_contact_section', __( 'Operating Hours', 'zuri-theme' ), "Mon – Fri: 07:00 – 18:00\nSat: 08:00 – 14:00 (Events & Shuttles by booking)", 'textarea' );
 	zuri_add_customizer_control( $wp_customize, 'zuri_location', 'zuri_contact_section', __( 'Head Office Location', 'zuri-theme' ), 'ZGL Holdings Head Office, Ndola, Zambia', 'text' );
+	zuri_add_customizer_control( $wp_customize, 'zuri_whatsapp_float_show', 'zuri_contact_section', __( 'Show Floating WhatsApp Button', 'zuri-theme' ), true, 'checkbox' );
+	zuri_add_customizer_control( $wp_customize, 'zuri_whatsapp_message', 'zuri_contact_section', __( 'WhatsApp Pre-filled Message', 'zuri-theme' ), 'Hello ZGL Holdings, I would like to inquire about your services.', 'text' );
+
+	// Social Media Links.
+	$wp_customize->add_section(
+		'zuri_section_social',
+		array(
+			'title'       => __( 'Social Media Links', 'zuri-theme' ),
+			'panel'       => 'zuri_panel_header_footer',
+			'description' => __( 'Leave a field blank to hide that icon from the footer.', 'zuri-theme' ),
+		)
+	);
+	zuri_add_customizer_control( $wp_customize, 'zuri_social_instagram', 'zuri_section_social', __( 'Instagram URL', 'zuri-theme' ), '', 'url' );
+	zuri_add_customizer_control( $wp_customize, 'zuri_social_facebook', 'zuri_section_social', __( 'Facebook URL', 'zuri-theme' ), '', 'url' );
+	zuri_add_customizer_control( $wp_customize, 'zuri_social_tiktok', 'zuri_section_social', __( 'TikTok URL', 'zuri-theme' ), '', 'url' );
+	zuri_add_customizer_control( $wp_customize, 'zuri_social_linkedin', 'zuri_section_social', __( 'LinkedIn URL', 'zuri-theme' ), '', 'url' );
 
 	// =========================================================================
 	// 3. HOME PAGE PANEL
