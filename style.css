@@ -1,0 +1,196 @@
+/*
+Theme Name: Zuri-Theme
+Author: KAKINDA-Dev
+Author URI: https://webco-2003.web.app
+Description: Excellence Across Transport, Events & Bespoke Florals.
+Version: 1.1.0
+Requires at least: 6.0
+Tested up to: 6.7
+Requires PHP: 7.4
+Text Domain: zuri-theme
+License: GNU General Public License v2 or later
+License URI: http://www.gnu.org/licenses/gpl-2.0.html
+*/
+
+/* Global Typography & Smooth Transitions */
+body {
+    font-family: 'Calibri', 'Candara', 'Segoe UI', 'Optima', Arial, sans-serif;
+    background-color: #FAFAFA;
+    color: #111111;
+    overflow-x: hidden;
+}
+
+h1,
+h2,
+h3,
+.font-display {
+    font-family: 'Cormorant Garamond', Georgia, 'Calibri', serif;
+}
+
+/* WordPress Admin Bar offset for sticky header */
+body.admin-bar .zuri-sticky-header {
+    top: 32px;
+}
+
+@media screen and (max-width: 782px) {
+    body.admin-bar .zuri-sticky-header {
+        top: 46px;
+    }
+}
+
+/* Page View Fade-in Animation (never hide content) */
+.page-view,
+.zuri-page-enter {
+    display: block;
+    opacity: 1;
+    transform: translateY(0);
+    animation: zuriFadeIn 0.35s ease;
+}
+
+@keyframes zuriFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Keep Elementor pages cleanly full-width inside <main> */
+.zuri-elementor-content {
+    display: block;
+    width: 100%;
+}
+
+/* Luxury Gold Accent Underline */
+.gold-underline {
+    position: relative;
+    display: inline-block;
+}
+
+.gold-underline::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -6px;
+    width: 56px;
+    height: 2px;
+    background: linear-gradient(90deg, #C5A059, #D4AF37);
+}
+
+.gold-underline-center::after {
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+/* Active Nav Link */
+.nav-link.active-link,
+.nav-link.current-menu-item {
+    color: #D4AF37;
+}
+
+.nav-link.active-link::after,
+.nav-link.current-menu-item::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -4px;
+    height: 2px;
+    background-color: #D4AF37;
+}
+
+/* Subtle Card Lift */
+.luxury-card {
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.luxury-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 18px 36px -12px rgba(17, 17, 17, 0.14);
+    border-color: #C5A059;
+}
+
+/* Form Focus States */
+.zgl-input:focus {
+    outline: none;
+    border-color: #C5A059;
+    box-shadow: 0 0 0 3px rgba(197, 160, 89, 0.18);
+}
+
+/* Honeypot anti-spam field */
+.zgl-hp-field {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+}
+
+/* Hero Gradient Overlay */
+.hero-overlay {
+    background: linear-gradient(120deg, rgba(17, 17, 17, 0.92) 0%, rgba(17, 17, 17, 0.72) 55%, rgba(17, 17, 17, 0.48) 100%);
+}
+
+/* Standard WordPress content typography inside prose areas */
+.zuri-prose p {
+    margin-bottom: 1rem;
+    line-height: 1.7;
+}
+
+.zuri-prose h2,
+.zuri-prose h3,
+.zuri-prose h4 {
+    color: #111111;
+    font-weight: 700;
+    margin-top: 1.5rem;
+    margin-bottom: 0.75rem;
+}
+
+.zuri-prose h2 {
+    font-size: 1.75rem;
+}
+
+.zuri-prose h3 {
+    font-size: 1.4rem;
+}
+
+.zuri-prose ul,
+.zuri-prose ol {
+    margin-left: 1.5rem;
+    margin-bottom: 1rem;
+    list-style-position: outside;
+}
+
+.zuri-prose ul {
+    list-style-type: disc;
+}
+
+.zuri-prose ol {
+    list-style-type: decimal;
+}
+
+.zuri-prose a {
+    color: #9F7E3D;
+    text-decoration: underline;
+}
+
+.zuri-prose a:hover {
+    color: #D4AF37;
+}
+
+/* Accessibility helper */
+.screen-reader-text {
+    border: 0;
+    clip: rect(1px, 1px, 1px, 1px);
+    clip-path: inset(50%);
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    padding: 0;
+    position: absolute;
+    width: 1px;
+    word-wrap: normal !important;
+}
