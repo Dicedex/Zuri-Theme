@@ -1,0 +1,68 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/theme.json",
+	"version": 2,
+	"settings": {
+		"appearanceTools": true,
+		"useRootPaddingAwareAlignments": true,
+		"layout": {
+			"contentSize": "896px",
+			"wideSize": "1280px"
+		},
+		"color": {
+			"custom": true,
+			"customGradient": true,
+			"palette": [
+				{ "slug": "gold", "color": "#C5A059", "name": "ZGL Gold" },
+				{ "slug": "gold-light", "color": "#D4AF37", "name": "ZGL Gold Light" },
+				{ "slug": "gold-dark", "color": "#9F7E3D", "name": "ZGL Gold Dark" },
+				{ "slug": "gold-soft", "color": "#F7F1E3", "name": "ZGL Gold Soft" },
+				{ "slug": "obsidian", "color": "#111111", "name": "Obsidian Black" },
+				{ "slug": "obsidian-light", "color": "#1C1C1C", "name": "Obsidian Light" },
+				{ "slug": "obsidian-muted", "color": "#2A2A2A", "name": "Obsidian Muted" },
+				{ "slug": "surface", "color": "#FAFAFA", "name": "Off White Surface" },
+				{ "slug": "white", "color": "#FFFFFF", "name": "Pure White" }
+			]
+		},
+		"typography": {
+			"customFontSize": true,
+			"fontFamilies": [
+				{
+					"slug": "display",
+					"name": "Cormorant Garamond (Display)",
+					"fontFamily": "\"Cormorant Garamond\", Georgia, Calibri, serif"
+				},
+				{
+					"slug": "body",
+					"name": "Calibri (Body)",
+					"fontFamily": "Calibri, Candara, \"Segoe UI\", Optima, Arial, sans-serif"
+				}
+			]
+		}
+	},
+	"styles": {
+		"color": {
+			"background": "#FAFAFA",
+			"text": "#111111"
+		},
+		"typography": {
+			"fontFamily": "var(--wp--preset--font-family--body)"
+		},
+		"elements": {
+			"heading": {
+				"typography": {
+					"fontFamily": "var(--wp--preset--font-family--display)"
+				}
+			},
+			"link": {
+				"color": {
+					"text": "#9F7E3D"
+				},
+				":hover": {
+					"color": {
+						"text": "#D4AF37"
+					}
+				}
+			}
+		}
+	}
+}

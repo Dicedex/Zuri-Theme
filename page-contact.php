@@ -21,26 +21,33 @@ if ( zuri_is_elementor_page() ) :
 		<?php
 	endwhile;
 else :
-	$zuri_phone    = get_theme_mod( 'zuri_phone', '+260 970 000 000' );
-	$zuri_whatsapp = preg_replace( '/\D+/', '', get_theme_mod( 'zuri_whatsapp_number', '260970000000' ) );
-	$zuri_email    = get_theme_mod( 'zuri_email', 'hello@zglholdings.com' );
-	$zuri_hours    = get_theme_mod( 'zuri_hours', "Mon – Fri: 07:00 – 18:00\nSat: 08:00 – 14:00 (Events & Shuttles by booking)" );
-	$zuri_location = get_theme_mod( 'zuri_location', 'ZGL Holdings Head Office, Ndola, Zambia' );
+	$zuri_eyebrow        = zuri_get_option( 'zuri_contact_eyebrow', 'Get In Touch' );
+	$zuri_title          = zuri_get_option( 'zuri_contact_title', 'Contact ZGL Holdings' );
+	$zuri_channels_title = zuri_get_option( 'zuri_contact_channels_title', 'Direct Channels' );
+	$zuri_form_title     = zuri_get_option( 'zuri_contact_form_title', 'Send a Message' );
+	$zuri_form_sub       = zuri_get_option( 'zuri_contact_form_sub', 'We typically respond within one business day.' );
+	$zuri_phone          = zuri_get_option( 'zuri_phone', '+260 970 000 000' );
+	$zuri_whatsapp       = preg_replace( '/\D+/', '', zuri_get_option( 'zuri_whatsapp_number', '260970000000' ) );
+	$zuri_email          = zuri_get_option( 'zuri_email', 'hello@zglholdings.com' );
+	$zuri_hours          = zuri_get_option( 'zuri_hours', "Mon – Fri: 07:00 – 18:00\nSat: 08:00 – 14:00 (Events & Shuttles by booking)" );
+	$zuri_location       = zuri_get_option( 'zuri_location', 'ZGL Holdings Head Office, Ndola, Zambia' );
+	$zuri_hide_title     = (bool) zuri_get_page_meta( 'hide_title', false );
 	?>
 
 <section id="page-contact" class="zuri-page-enter">
-	<div class="bg-obsidian text-white py-16 border-b border-gold/30">
-		<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-			<p class="text-gold-light text-xs font-bold uppercase tracking-[0.2em] mb-2"><?php esc_html_e( 'Get In Touch', 'zuri-theme' ); ?></p>
-			<h1 class="font-display text-4xl sm:text-5xl font-bold"><?php esc_html_e( 'Contact ZGL Holdings', 'zuri-theme' ); ?></h1>
+	<?php if ( ! $zuri_hide_title ) : ?>
+		<div class="bg-obsidian text-white py-16 border-b border-gold/30">
+			<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+				<p class="text-gold-light text-xs font-bold uppercase tracking-[0.2em] mb-2"><?php echo esc_html( $zuri_eyebrow ); ?></p>
+				<h1 class="font-display text-4xl sm:text-5xl font-bold"><?php echo esc_html( $zuri_title ); ?></h1>
+			</div>
 		</div>
-	</div>
+	<?php endif; ?>
 	<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
 		<div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
-			<!-- Contact Details -->
 			<div class="lg:col-span-5 space-y-6">
 				<div class="bg-obsidian text-white p-8 rounded-2xl border border-gold/30 shadow-xl space-y-6">
-					<h2 class="font-display text-3xl font-bold text-gold-light"><?php esc_html_e( 'Direct Channels', 'zuri-theme' ); ?></h2>
+					<h2 class="font-display text-3xl font-bold text-gold-light"><?php echo esc_html( $zuri_channels_title ); ?></h2>
 					<div class="flex items-start gap-4">
 						<i class="fa-solid fa-phone text-gold text-xl mt-1"></i>
 						<div>
@@ -77,26 +84,16 @@ else :
 				</div>
 			</div>
 
-			<!-- Contact Form -->
 			<div class="lg:col-span-7">
 				<div class="bg-white p-6 sm:p-10 rounded-2xl shadow-xl border border-gray-200">
-					<h3 class="font-display text-3xl font-bold text-obsidian mb-2"><?php esc_html_e( 'Send a Message', 'zuri-theme' ); ?></h3>
-					<p class="text-gray-600 text-sm mb-6"><?php esc_html_e( 'We typically respond within one business day.', 'zuri-theme' ); ?></p>
+					<h3 class="font-display text-3xl font-bold text-obsidian mb-2"><?php echo esc_html( $zuri_form_title ); ?></h3>
+					<p class="text-gray-600 text-sm mb-6"><?php echo esc_html( $zuri_form_sub ); ?></p>
 					<?php echo zuri_render_form( 'contact' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 				</div>
 			</div>
 		</div>
 
-		<?php
-		while ( have_posts() ) :
-			the_post();
-			if ( '' !== trim( get_the_content() ) ) :
-				?>
-				<div class="mt-12 zuri-prose"><?php the_content(); ?></div>
-				<?php
-			endif;
-		endwhile;
-		?>
+		<?php zuri_render_page_extra_content( 'mt-12 zuri-prose' ); ?>
 	</div>
 </section>
 

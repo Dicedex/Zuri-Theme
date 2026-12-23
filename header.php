@@ -9,7 +9,12 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-$zuri_tagline = get_theme_mod( 'zuri_tagline', 'Excellence Across Every Division' );
+$zuri_brand_primary = zuri_get_option( 'zuri_brand_primary', 'ZGL' );
+$zuri_brand_accent  = zuri_get_option( 'zuri_brand_accent', 'HOLDINGS' );
+$zuri_tagline       = zuri_get_option( 'zuri_tagline', 'Excellence Across Every Division' );
+$zuri_sticky        = zuri_get_option( 'zuri_sticky_header', true );
+$zuri_hide_header   = (bool) zuri_get_page_meta( 'hide_header', false );
+$zuri_header_class  = $zuri_sticky ? 'zuri-sticky-header sticky top-0 z-50 ' : 'relative z-50 ';
 ?><!DOCTYPE html>
 <html <?php language_attributes(); ?>>
 <head>
@@ -19,10 +24,13 @@ $zuri_tagline = get_theme_mod( 'zuri_tagline', 'Excellence Across Every Division
 </head>
 <body <?php body_class( 'min-h-screen flex flex-col' ); ?>>
 <?php wp_body_open(); ?>
+<a class="screen-reader-text" href="#zuri-main-content"><?php esc_html_e( 'Skip to content', 'zuri-theme' ); ?></a>
 
-<?php if ( ! function_exists( 'elementor_theme_do_location' ) || ! elementor_theme_do_location( 'header' ) ) : ?>
+<?php do_action( 'zuri_before_header' ); ?>
+
+<?php if ( ! $zuri_hide_header && ( ! function_exists( 'elementor_theme_do_location' ) || ! elementor_theme_do_location( 'header' ) ) ) : ?>
 <!-- ===================== STICKY HEADER ===================== -->
-<header class="zuri-sticky-header sticky top-0 z-50 bg-obsidian text-white border-b border-gold/30 shadow-lg">
+<header class="<?php echo esc_attr( $zuri_header_class ); ?>bg-obsidian text-white border-b border-gold/30 shadow-lg">
 	<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 		<div class="flex items-center justify-between h-20">
 			<!-- Brand Logo -->
@@ -37,12 +45,16 @@ $zuri_tagline = get_theme_mod( 'zuri_tagline', 'Excellence Across Every Division
 						 class="w-10 h-10 rounded-full object-cover border-2 border-gold" />
 				<?php else : ?>
 					<div class="w-10 h-10 rounded-full border-2 border-gold flex items-center justify-center bg-obsidian-light group-hover:bg-gold transition-colors duration-300">
-						<span class="font-display font-bold text-lg text-gold group-hover:text-obsidian">Z</span>
+						<span class="font-display font-bold text-lg text-gold group-hover:text-obsidian"><?php echo esc_html( substr( $zuri_brand_primary ?: 'Z', 0, 1 ) ); ?></span>
 					</div>
 				<?php endif; ?>
 				<div>
-					<span class="font-display text-2xl font-bold tracking-wider text-white block leading-none">ZGL <span class="text-gold-light">HOLDINGS</span></span>
-					<span class="text-[10px] tracking-[0.22em] text-gray-300 uppercase"><?php echo esc_html( $zuri_tagline ); ?></span>
+					<span class="font-display text-2xl font-bold tracking-wider text-white block leading-none">
+						<?php echo esc_html( $zuri_brand_primary ); ?> <span class="text-gold-light"><?php echo esc_html( $zuri_brand_accent ); ?></span>
+					</span>
+					<?php if ( '' !== trim( $zuri_tagline ) ) : ?>
+						<span class="text-[10px] tracking-[0.22em] text-gray-300 uppercase"><?php echo esc_html( $zuri_tagline ); ?></span>
+					<?php endif; ?>
 				</div>
 			</a>
 
@@ -96,5 +108,8 @@ $zuri_tagline = get_theme_mod( 'zuri_tagline', 'Excellence Across Every Division
 </header>
 <?php endif; ?>
 
+<?php do_action( 'zuri_after_header' ); ?>
+
 <!-- ===================== MAIN CONTENT AREA ===================== -->
-<main class="flex-grow">
+<main id="zuri-main-content" class="flex-grow">
+<?php do_action( 'zuri_before_content' ); ?>
