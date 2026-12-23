@@ -163,13 +163,13 @@ function zuri_theme_enqueue_assets() {
 			--zuri-container: %17$dpx;
 		}
 		html {
-			font-size: clamp(%19$spx, calc(%19$spx + 0.16vw), %20$spx);
+			font-size: %18$dpx;
 			scroll-behavior: smooth;
 			-webkit-text-size-adjust: 100%%;
 		}
 		body { font-family: var(--zuri-font-body); background-color: var(--zuri-bg); color: var(--zuri-text); }
 		h1, h2, h3, .font-display { font-family: var(--zuri-font-heading); }
-		.max-w-7xl { max-width: min(100%%, max(var(--zuri-container), 82vw)); }
+		.max-w-7xl { max-width: var(--zuri-container); }
 		.gold-underline::after { background: linear-gradient(90deg, var(--zuri-gold), var(--zuri-gold-light)); }
 		.nav-link.active-link, .nav-link.current-menu-item { color: var(--zuri-gold-light); }
 		.nav-link.active-link::after, .nav-link.current-menu-item::after { background-color: var(--zuri-gold-light); }
@@ -192,9 +192,7 @@ function zuri_theme_enqueue_assets() {
 		$heading_font['stack'],
 		$body_font['stack'],
 		$container_max,
-		$base_size,
-		number_format( max( 13.5, $base_size - 1.5 ), 2, '.', '' ),
-		number_format( min( 24, $base_size + 2 ), 2, '.', '' )
+		$base_size
 	);
 	wp_add_inline_style( 'zuri-theme-style', $custom_css );
 

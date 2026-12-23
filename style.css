@@ -16,14 +16,32 @@ Primary Branch: main
 */
 
 /* ===================== FLUID RESPONSIVE DESIGN TOKENS ===================== */
+/*
+ * Mirrors the original site's mobile-first Tailwind system:
+ *   - breakpoints: sm = 640px, lg = 1024px (nav switches to hamburger below lg)
+ *   - stepped type scale (e.g. 36px -> 48px -> 60px for hero H1)
+ *   - fixed 80px (h-20) header, max-w-7xl container with px-4 / sm:px-6 / lg:px-8
+ */
 :root {
-    --zuri-header-h: clamp(66px, 6vw, 84px);
-    --zuri-fs-hero: clamp(2.1rem, 1.35rem + 3vw, 4.1rem);
-    --zuri-fs-h1: clamp(1.95rem, 1.3rem + 2.3vw, 3.35rem);
-    --zuri-fs-h2: clamp(1.55rem, 1.2rem + 1.4vw, 2.55rem);
-    --zuri-fs-h3: clamp(1.25rem, 1.05rem + 0.7vw, 1.75rem);
-    --zuri-fs-lead: clamp(1rem, 0.92rem + 0.35vw, 1.25rem);
-    --zuri-section-pad-y: clamp(2.75rem, 5vw, 5.5rem);
+    --zuri-header-h: 5rem;
+    --zuri-fs-hero: 2.25rem;
+    --zuri-fs-h1: 2.25rem;
+    --zuri-fs-h2: 1.875rem;
+    --zuri-fs-h3: 1.5rem;
+}
+
+@media (min-width: 640px) {
+    :root {
+        --zuri-fs-hero: 3rem;
+        --zuri-fs-h1: 3rem;
+        --zuri-fs-h2: 2.25rem;
+    }
+}
+
+@media (min-width: 1024px) {
+    :root {
+        --zuri-fs-hero: 3.75rem;
+    }
 }
 
 /* Global Typography & Smooth Transitions */
@@ -57,34 +75,37 @@ h3,
     font-family: 'Cormorant Garamond', Georgia, 'Calibri', serif;
 }
 
-/* Fluid heading scale across phone -> tablet -> desktop -> 4K */
-main h1 {
+/* Stepped heading scale for un-classed headings (WordPress editor / Elementor content);
+   template headings keep their original Tailwind utility classes. */
+.zuri-prose h1,
+.zuri-elementor-content h1 {
     font-size: var(--zuri-fs-h1);
-    line-height: 1.12;
+    line-height: 1.15;
 }
 
-#page-home h1 {
-    font-size: var(--zuri-fs-hero);
-    line-height: 1.08;
-}
-
-main h2 {
+.zuri-prose h2 {
     font-size: var(--zuri-fs-h2);
-    line-height: 1.18;
+    line-height: 1.2;
 }
 
-main h3 {
+.zuri-prose h3 {
     font-size: var(--zuri-fs-h3);
     line-height: 1.25;
 }
 
-/* Fluid brand wordmark & tagline in sticky header */
+/* Header wordmark: original text-2xl (24px), tagline 10px */
 .zuri-brand-wordmark {
-    font-size: clamp(1.15rem, 0.95rem + 0.75vw, 1.6rem);
+    font-size: 1.25rem;
 }
 
 .zuri-brand-tagline {
-    font-size: clamp(0.56rem, 0.52rem + 0.12vw, 0.65rem);
+    font-size: 0.625rem;
+}
+
+@media (min-width: 640px) {
+    .zuri-brand-wordmark {
+        font-size: 1.5rem;
+    }
 }
 
 /* Safe-area & small-phone header adaptation */
@@ -461,16 +482,6 @@ div.wpforms-container-full.zgl-wpform .wpforms-form .zgl-wpform-submit:hover {
         word-break: break-word;
     }
 
-    .zuri-elementor-content h1.elementor-heading-title {
-        font-size: var(--zuri-fs-h1) !important;
-        line-height: 1.12 !important;
-    }
-
-    .zuri-elementor-content h2.elementor-heading-title {
-        font-size: var(--zuri-fs-h2) !important;
-        line-height: 1.18 !important;
-    }
-
     .zuri-elementor-content .elementor-section.elementor-top-section {
         padding-left: 1rem !important;
         padding-right: 1rem !important;
@@ -478,20 +489,9 @@ div.wpforms-container-full.zgl-wpform .wpforms-form .zgl-wpform-submit:hover {
 }
 
 @media screen and (min-width: 641px) and (max-width: 1024px) {
-    .zuri-elementor-content h1.elementor-heading-title {
-        font-size: clamp(2.25rem, 4.2vw, 3.25rem) !important;
-    }
-
     .zuri-elementor-content .elementor-section.elementor-top-section {
         padding-left: 1.5rem !important;
         padding-right: 1.5rem !important;
-    }
-}
-
-/* Large / 2K / 4K screen comfort */
-@media screen and (min-width: 1800px) {
-    .zuri-elementor-content .elementor-section.elementor-section-boxed > .elementor-container {
-        max-width: min(90vw, 1520px);
     }
 }
 
