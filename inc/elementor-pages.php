@@ -44,15 +44,15 @@ function zuri_get_elementor_template_for_slug( $slug ) {
 				'Multi-Service Excellence',
 				'Refined Mobility, Bespoke Florals &amp; Unforgettable <span style="color:#D4AF37;">Experiences</span>',
 				'Welcome to ZGL Holdings — home to four dedicated divisions delivering safe school transport, luxury event coordination, artisan floral arrangements, and executive shuttle services.',
-				zuri_get_image_url( 'zuri_home_hero_image', 'https://picsum.photos/seed/zgl-luxury-corporate/1600/850' ),
+				zuri_get_media_asset( 'home_hero' ),
 				array( $quick_btns )
 			);
 
 			$card_defs = array(
-				array( 'zk', 'Transport', 'Zuri Kids', 'Safe, vetted, door-to-door school transport giving parents complete peace of mind every morning and afternoon.', 'Explore & Book', 'zuri-kids', 'https://picsum.photos/seed/zuri-kids-school/600/400' ),
-				array( 'zl', 'Events', 'Zuri Luxe', 'End-to-end event coordination for weddings, corporate galas, and private celebrations executed with timeless poise.', 'Explore & Book', 'zuri-luxe', 'https://picsum.photos/seed/zuri-luxe-events/600/400' ),
-				array( 'zr', 'Florals', 'Zuri Rose', 'Custom luxury bouquets, wedding florals, and corporate installations crafted fresh to tell your story.', 'Order & Quote', 'zuri-rose', 'https://picsum.photos/seed/zuri-rose-florals/600/400' ),
-				array( 'zss', 'Shuttle', 'ZSS', 'Executive airport transfers, corporate commutes, and private group charter shuttles focused on punctuality and comfort.', 'Book Shuttle', 'zss', 'https://picsum.photos/seed/zss-shuttle-van/600/400' ),
+				array( 'zk', 'Transport', 'Zuri Kids', 'Safe, vetted, door-to-door school transport giving parents complete peace of mind every morning and afternoon.', 'Explore & Book', 'zuri-kids', zuri_get_media_asset( 'card_1' ) ),
+				array( 'zl', 'Events', 'Zuri Luxe', 'End-to-end event coordination for weddings, corporate galas, and private celebrations executed with timeless poise.', 'Explore & Book', 'zuri-luxe', zuri_get_media_asset( 'card_2' ) ),
+				array( 'zr', 'Florals', 'Zuri Rose', 'Custom luxury bouquets, wedding florals, and corporate installations crafted fresh to tell your story.', 'Order & Quote', 'zuri-rose', zuri_get_media_asset( 'card_3' ) ),
+				array( 'zss', 'Shuttle', 'ZSS', 'Executive airport transfers, corporate commutes, and private group charter shuttles focused on punctuality and comfort.', 'Book Shuttle', 'zss', zuri_get_media_asset( 'card_4' ) ),
 			);
 
 			$card_cols = array();
@@ -161,7 +161,7 @@ function zuri_get_elementor_template_for_slug( $slug ) {
 				'ZGL Division',
 				'Zuri Kids <span style="color:#D4AF37;">School Transport</span>',
 				"Trusted, punctual, and carefully supervised door-to-door school runs designed around your child's safety and comfort.",
-				zuri_get_image_url( 'zuri_zk_hero_img', 'https://picsum.photos/seed/zuri-kids-hero/1600/600' )
+				zuri_get_media_asset( 'zk_hero' )
 			);
 
 			$left = zuri_el_column(
@@ -174,7 +174,7 @@ function zuri_get_elementor_template_for_slug( $slug ) {
 					zuri_el_icon_box( 'zk-f1', 'fas fa-user-check', 'Vetted & Trained Drivers', 'Experienced professionals with clean driving records and child-safety training.', 'left', array( 'background_background' => 'classic', 'background_color' => '#FFFFFF', 'padding' => zuri_el_dims( 16, 16, 16, 16, true ), 'border_border' => 'solid', 'border_width' => zuri_el_dims( 1, 1, 1, 1, true ), 'border_color' => '#E5E7EB', 'border_radius' => zuri_el_dims( 12, 12, 12, 12, true ) ) ),
 					zuri_el_icon_box( 'zk-f2', 'fas fa-map-marker-alt', 'GPS-Tracked Fleet', 'Active route monitoring with timely pickup and drop-off updates for parents.', 'left', array( 'background_background' => 'classic', 'background_color' => '#FFFFFF', 'padding' => zuri_el_dims( 16, 16, 16, 16, true ), 'border_border' => 'solid', 'border_width' => zuri_el_dims( 1, 1, 1, 1, true ), 'border_color' => '#E5E7EB', 'border_radius' => zuri_el_dims( 12, 12, 12, 12, true ) ) ),
 					zuri_el_icon_box( 'zk-f3', 'fas fa-home', 'Door-to-Door Reliability', 'Scheduled pickups straight from your gate to the school entrance and back.', 'left', array( 'background_background' => 'classic', 'background_color' => '#FFFFFF', 'padding' => zuri_el_dims( 16, 16, 16, 16, true ), 'border_border' => 'solid', 'border_width' => zuri_el_dims( 1, 1, 1, 1, true ), 'border_color' => '#E5E7EB', 'border_radius' => zuri_el_dims( 12, 12, 12, 12, true ) ) ),
-					zuri_el_image( 'zk-img', zuri_get_image_url( 'zuri_zk_side_img', 'https://picsum.photos/seed/zuri-kids-bus-inside/800/500' ), 'Zuri Kids Transport' ),
+					zuri_el_image( 'zk-img', zuri_get_media_asset( 'zk_side' ), 'Zuri Kids Transport' ),
 				),
 				array( 'padding' => zuri_el_dims( 0, 24, 24, 0, false ) )
 			);
@@ -200,7 +200,7 @@ function zuri_get_elementor_template_for_slug( $slug ) {
 				'ZGL Division',
 				'Zuri Luxe <span style="color:#D4AF37;">Events Coordination</span>',
 				'Curated weddings, corporate galas, and milestone celebrations crafted with precision, elegance, and effortless flow.',
-				zuri_get_image_url( 'zuri_zl_hero_img', 'https://picsum.photos/seed/zuri-luxe-hero/1600/600' )
+				zuri_get_media_asset( 'zl_hero' )
 			);
 
 			$step_style = array(
@@ -223,7 +223,7 @@ function zuri_get_elementor_template_for_slug( $slug ) {
 					zuri_el_icon_box( 'zl-s1', 'fas fa-lightbulb', 'Step 01 — Discovery & Vision', 'We align on your style, guest count, venue, and budget expectations.', 'left', $step_style ),
 					zuri_el_icon_box( 'zl-s2', 'fas fa-palette', 'Step 02 — Design & Coordination', 'Mood boards, timelines, decor, catering, sound, and Zuri Rose florals locked in.', 'left', $step_style ),
 					zuri_el_icon_box( 'zl-s3', 'fas fa-star', 'Step 03 — Flawless Execution', 'Our on-site coordinators manage every detail so you enjoy every moment.', 'left', $step_style ),
-					zuri_el_image( 'zl-img', zuri_get_image_url( 'zuri_zl_side_img', 'https://picsum.photos/seed/zuri-luxe-gala/800/500' ), 'Luxury Event Table Setup' ),
+					zuri_el_image( 'zl-img', zuri_get_media_asset( 'zl_side' ), 'Luxury Event Table Setup' ),
 				),
 				array( 'padding' => zuri_el_dims( 0, 24, 24, 0, false ) )
 			);
@@ -249,21 +249,21 @@ function zuri_get_elementor_template_for_slug( $slug ) {
 				'ZGL Division',
 				'Zuri Rose <span style="color:#D4AF37;">Bespoke Florals</span>',
 				'Artisan floral arrangements tailored for weddings, gifting, corporate spaces, and unforgettable moments.',
-				zuri_get_image_url( 'zuri_zr_hero_img', 'https://picsum.photos/seed/zuri-rose-hero/1600/600' )
+				zuri_get_media_asset( 'zr_hero' )
 			);
 
 			$gal1 = zuri_el_inner_section(
 				'zr-gal-r1',
 				array(
-					zuri_el_column( 'zrg-1', 50, array( zuri_el_image( 'zrg-i1', zuri_get_image_url( 'zuri_zr_gallery_1', 'https://picsum.photos/seed/rose-gallery-1/400/400' ), 'Bouquet' ) ) ),
-					zuri_el_column( 'zrg-2', 50, array( zuri_el_image( 'zrg-i2', zuri_get_image_url( 'zuri_zr_gallery_2', 'https://picsum.photos/seed/rose-gallery-2/400/400' ), 'Wedding' ) ) ),
+					zuri_el_column( 'zrg-1', 50, array( zuri_el_image( 'zrg-i1', zuri_get_media_asset( 'zr_gallery_1' ), 'Bouquet' ) ) ),
+					zuri_el_column( 'zrg-2', 50, array( zuri_el_image( 'zrg-i2', zuri_get_media_asset( 'zr_gallery_2' ), 'Wedding' ) ) ),
 				)
 			);
 			$gal2 = zuri_el_inner_section(
 				'zr-gal-r2',
 				array(
-					zuri_el_column( 'zrg-3', 50, array( zuri_el_image( 'zrg-i3', zuri_get_image_url( 'zuri_zr_gallery_3', 'https://picsum.photos/seed/rose-gallery-3/400/400' ), 'Corporate' ) ) ),
-					zuri_el_column( 'zrg-4', 50, array( zuri_el_image( 'zrg-i4', zuri_get_image_url( 'zuri_zr_gallery_4', 'https://picsum.photos/seed/rose-gallery-4/400/400' ), 'Centerpiece' ) ) ),
+					zuri_el_column( 'zrg-3', 50, array( zuri_el_image( 'zrg-i3', zuri_get_media_asset( 'zr_gallery_3' ), 'Corporate' ) ) ),
+					zuri_el_column( 'zrg-4', 50, array( zuri_el_image( 'zrg-i4', zuri_get_media_asset( 'zr_gallery_4' ), 'Centerpiece' ) ) ),
 				)
 			);
 
@@ -301,7 +301,7 @@ function zuri_get_elementor_template_for_slug( $slug ) {
 				'ZGL Division',
 				'ZSS <span style="color:#D4AF37;">Shuttle Services</span>',
 				'Reliable executive airport transfers, corporate commutes, and private group charters across the city and beyond.',
-				zuri_get_image_url( 'zuri_zss_hero_img', 'https://picsum.photos/seed/zss-shuttle-hero/1600/600' )
+				zuri_get_media_asset( 'zss_hero' )
 			);
 
 			$left = zuri_el_column(
@@ -314,7 +314,7 @@ function zuri_get_elementor_template_for_slug( $slug ) {
 					zuri_el_icon_box( 'zss-f1', 'fas fa-plane-arrival', 'Airport Transfers', 'Punctual flight tracking and meet-and-greet pickup.', 'left', array( 'background_background' => 'classic', 'background_color' => '#FFFFFF', 'padding' => zuri_el_dims( 14, 16, 14, 16, false ), 'border_border' => 'solid', 'border_width' => zuri_el_dims( 1, 1, 1, 1, true ), 'border_color' => '#E5E7EB', 'border_radius' => zuri_el_dims( 12, 12, 12, 12, true ) ) ),
 					zuri_el_icon_box( 'zss-f2', 'fas fa-building', 'Corporate Commutes', 'Daily staff shuttles and executive transfers.', 'left', array( 'background_background' => 'classic', 'background_color' => '#FFFFFF', 'padding' => zuri_el_dims( 14, 16, 14, 16, false ), 'border_border' => 'solid', 'border_width' => zuri_el_dims( 1, 1, 1, 1, true ), 'border_color' => '#E5E7EB', 'border_radius' => zuri_el_dims( 12, 12, 12, 12, true ) ) ),
 					zuri_el_icon_box( 'zss-f3', 'fas fa-users', 'Private Group Charters', 'Events, weddings, and conference logistics.', 'left', array( 'background_background' => 'classic', 'background_color' => '#FFFFFF', 'padding' => zuri_el_dims( 14, 16, 14, 16, false ), 'border_border' => 'solid', 'border_width' => zuri_el_dims( 1, 1, 1, 1, true ), 'border_color' => '#E5E7EB', 'border_radius' => zuri_el_dims( 12, 12, 12, 12, true ) ) ),
-					zuri_el_image( 'zss-img', zuri_get_image_url( 'zuri_zss_side_img', 'https://picsum.photos/seed/zss-fleet-interior/800/500' ), 'ZSS Shuttle Fleet' ),
+					zuri_el_image( 'zss-img', zuri_get_media_asset( 'zss_side' ), 'ZSS Shuttle Fleet' ),
 				),
 				array( 'padding' => zuri_el_dims( 0, 24, 24, 0, false ) )
 			);
@@ -375,7 +375,7 @@ function zuri_get_elementor_template_for_slug( $slug ) {
 						'as-right',
 						50,
 						array(
-							zuri_el_image( 'as-img', zuri_get_image_url( 'zuri_about_img', 'https://picsum.photos/seed/zgl-about-team/900/600' ), 'About ZGL Holdings' ),
+							zuri_el_image( 'as-img', zuri_get_media_asset( 'about_img' ), 'About ZGL Holdings' ),
 						)
 					),
 				),

@@ -258,11 +258,15 @@ function zuri_el_button( $seed, $text, $url, $bg = '#C5A059', $color = '#111111'
  * @param array  $settings Extra settings.
  * @return array
  */
-function zuri_el_image( $seed, $url, $alt = '', $settings = array() ) {
+function zuri_el_image( $seed, $url, $alt = '', $settings = array(), $img_id = '' ) {
+	if ( is_array( $url ) ) {
+		$img_id = isset( $url['id'] ) ? $url['id'] : '';
+		$url    = isset( $url['url'] ) ? $url['url'] : '';
+	}
 	$defaults = array(
 		'image'               => array(
 			'url' => $url,
-			'id'  => '',
+			'id'  => $img_id,
 			'alt' => $alt,
 		),
 		'image_size'          => 'full',
@@ -388,6 +392,11 @@ function zuri_el_shortcode( $seed, $shortcode ) {
  * @return array
  */
 function zuri_el_hero_section( $seed, $eyebrow, $title, $subtitle, $bg_image, $extra = array() ) {
+	$bg_id = '';
+	if ( is_array( $bg_image ) ) {
+		$bg_id    = isset( $bg_image['id'] ) ? $bg_image['id'] : '';
+		$bg_image = isset( $bg_image['url'] ) ? $bg_image['url'] : '';
+	}
 	$widgets = array(
 		zuri_el_eyebrow( $seed . '-eye', $eyebrow, '#D4AF37', 'left' ),
 		zuri_el_heading( $seed . '-h1', $title, 'h1', '#FFFFFF', 52, array( 'typography_line_height' => array( 'unit' => 'em', 'size' => 1.12 ) ) ),
@@ -403,7 +412,7 @@ function zuri_el_hero_section( $seed, $eyebrow, $title, $subtitle, $bg_image, $e
 			'content_width'                     => array( 'unit' => 'px', 'size' => 1240 ),
 			'background_background'             => 'classic',
 			'background_color'                  => '#111111',
-			'background_image'                  => array( 'url' => $bg_image, 'id' => '' ),
+			'background_image'                  => array( 'url' => $bg_image, 'id' => $bg_id ),
 			'background_position'               => 'center center',
 			'background_size'                   => 'cover',
 			'background_overlay_background'     => 'gradient',

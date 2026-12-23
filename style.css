@@ -198,3 +198,104 @@ body.admin-bar .zuri-sticky-header {
     width: 1px;
     word-wrap: normal !important;
 }
+
+/* ===================== WPFORMS LUXURY STYLING ===================== */
+div.wpforms-container-full.zgl-wpform,
+div.wpforms-container.zgl-wpform {
+    margin: 0 !important;
+}
+
+div.wpforms-container-full.zgl-wpform .wpforms-form .wpforms-field-label {
+    font-size: 0.875rem !important;
+    font-weight: 700 !important;
+    color: var(--zuri-obsidian, #111111) !important;
+    margin-bottom: 0.35rem !important;
+}
+
+div.wpforms-container-full.zgl-wpform .wpforms-form input[type="text"],
+div.wpforms-container-full.zgl-wpform .wpforms-form input[type="email"],
+div.wpforms-container-full.zgl-wpform .wpforms-form input[type="tel"],
+div.wpforms-container-full.zgl-wpform .wpforms-form input[type="number"],
+div.wpforms-container-full.zgl-wpform .wpforms-form input[type="date"],
+div.wpforms-container-full.zgl-wpform .wpforms-form select,
+div.wpforms-container-full.zgl-wpform .wpforms-form textarea {
+    width: 100% !important;
+    border-radius: 0.5rem !important;
+    border: 1px solid #D1D5DB !important;
+    padding: 0.625rem 1rem !important;
+    font-size: 0.875rem !important;
+    background-color: #FFFFFF !important;
+    color: var(--zuri-obsidian, #111111) !important;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease !important;
+}
+
+div.wpforms-container-full.zgl-wpform .wpforms-form input:focus,
+div.wpforms-container-full.zgl-wpform .wpforms-form select:focus,
+div.wpforms-container-full.zgl-wpform .wpforms-form textarea:focus {
+    outline: none !important;
+    border-color: var(--zuri-gold, #C5A059) !important;
+    box-shadow: 0 0 0 3px rgba(197, 160, 89, 0.18) !important;
+}
+
+div.wpforms-container-full.zgl-wpform .wpforms-form .wpforms-field-checkbox label.wpforms-field-label-inline {
+    font-size: 0.75rem !important;
+    color: #4B5563 !important;
+    font-weight: 400 !important;
+}
+
+div.wpforms-container-full.zgl-wpform .wpforms-form .wpforms-field-checkbox a {
+    color: var(--zuri-gold-dark, #9F7E3D) !important;
+    font-weight: 700 !important;
+    text-decoration: underline !important;
+}
+
+div.wpforms-container-full.zgl-wpform .wpforms-form button[type="submit"],
+div.wpforms-container-full.zgl-wpform .wpforms-form .zgl-wpform-submit {
+    width: 100% !important;
+    padding: 0.75rem 1.75rem !important;
+    border-radius: 0.5rem !important;
+    border: none !important;
+    background-color: var(--zuri-gold, #C5A059) !important;
+    color: var(--zuri-obsidian, #111111) !important;
+    font-weight: 700 !important;
+    font-size: 0.875rem !important;
+    cursor: pointer !important;
+    transition: background-color 0.2s ease, transform 0.15s ease !important;
+    box-shadow: 0 4px 12px rgba(17, 17, 17, 0.12) !important;
+}
+
+div.wpforms-container-full.zgl-wpform .wpforms-form button[type="submit"]:hover,
+div.wpforms-container-full.zgl-wpform .wpforms-form .zgl-wpform-submit:hover {
+    background-color: var(--zuri-gold-light, #D4AF37) !important;
+}
+
+.wpforms-confirmation-container-full .zgl-wpform-confirm,
+.zgl-wpform-confirm {
+    background-color: var(--zuri-obsidian, #111111);
+    color: #FFFFFF;
+    border: 1px solid var(--zuri-gold, #C5A059);
+    border-radius: 0.75rem;
+    padding: 1.75rem;
+}
+
+.zgl-wpform-confirm .zgl-confirm-eyebrow {
+    color: var(--zuri-gold-light, #D4AF37);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    margin: 0 0 0.25rem;
+}
+
+.zgl-wpform-confirm .zgl-confirm-title {
+    font-family: var(--zuri-font-heading, 'Cormorant Garamond', Georgia, serif);
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: #FFFFFF;
+    margin: 0 0 0.5rem;
+}
+
+.zgl-wpform-confirm p {
+    color: #D1D5DB;
+    margin: 0;
+}

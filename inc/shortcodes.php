@@ -44,6 +44,19 @@ function zuri_render_terms_checkbox( $suffix = '.' ) {
  */
 function zuri_render_form( $type ) {
 	$type = strtolower( trim( $type ) );
+
+	// Prefer the editable WPForms form whenever WPForms is active and mapped.
+	if ( function_exists( 'zuri_is_wpforms_active' ) && zuri_is_wpforms_active() && function_exists( 'zuri_get_wpform_id' ) ) {
+		$wpform_id = zuri_get_wpform_id( $type );
+		if ( ! $wpform_id && function_exists( 'zuri_create_wpforms' ) ) {
+			zuri_create_wpforms( false );
+			$wpform_id = zuri_get_wpform_id( $type );
+		}
+		if ( $wpform_id ) {
+			return do_shortcode( sprintf( '[wpforms id="%d" title="false" description="false"]', $wpform_id ) );
+		}
+	}
+
 	ob_start();
 
 	switch ( $type ) {
