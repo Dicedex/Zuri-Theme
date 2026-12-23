@@ -1,0 +1,12 @@
+# Exclude repo/dev files from GitHub release ZIPs downloaded by WordPress / Git Updater
+/.gitignore export-ignore
+/.gitattributes export-ignore
+/.github export-ignore
+/README.md export-ignore
+/index.html export-ignore
+
+# Consistent line endings
+*.php text eol=lf
+*.css text eol=lf
+*.js text eol=lf
+*.md text eol=lf

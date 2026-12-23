@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'ZURI_THEME_VERSION', '1.1.0' );
+define( 'ZURI_THEME_VERSION', '1.1.1' );
 
 require_once get_template_directory() . '/inc/shortcodes.php';
 

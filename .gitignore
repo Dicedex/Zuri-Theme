@@ -1,0 +1,13 @@
+# Reference source HTML (not part of the WordPress theme)
+index.html
+
+# Packaged archives
+*.zip
+
+# OS / OneDrive / Editor clutter
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.log
