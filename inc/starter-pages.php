@@ -142,6 +142,11 @@ function zuri_theme_create_default_pages() {
 		update_option( 'page_on_front', $home_id );
 	}
 
+	// If Elementor is active, automatically seed editable Elementor layouts on empty ZGL pages.
+	if ( function_exists( 'zuri_seed_all_elementor_pages' ) && ( did_action( 'elementor/loaded' ) || class_exists( '\Elementor\Plugin' ) ) ) {
+		zuri_seed_all_elementor_pages( false );
+	}
+
 	return $created;
 }
 add_action( 'after_switch_theme', 'zuri_theme_create_default_pages' );
@@ -178,6 +183,17 @@ function zuri_render_theme_setup_page() {
 		);
 		if ( 0 === $count ) {
 			$notice = __( 'All 9 ZGL Holdings pages already exist and are ready to edit.', 'zuri-theme' );
+		}
+	} elseif ( isset( $_POST['zuri_seed_el_nonce'] ) && wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['zuri_seed_el_nonce'] ) ), 'zuri_seed_el_action' ) ) {
+		$force  = ! empty( $_POST['zuri_seed_el_force'] );
+		$count  = function_exists( 'zuri_seed_all_elementor_pages' ) ? zuri_seed_all_elementor_pages( $force ) : 0;
+		$notice = sprintf(
+			/* translators: %d: number of pages populated with Elementor layouts */
+			_n( 'Populated Elementor layout on %d page.', 'Populated Elementor layouts on %d pages.', $count, 'zuri-theme' ),
+			$count
+		);
+		if ( 0 === $count ) {
+			$notice = __( 'All existing ZGL pages already have Elementor content.', 'zuri-theme' );
 		}
 	}
 
@@ -245,10 +261,21 @@ function zuri_render_theme_setup_page() {
 			</tbody>
 		</table>
 
-		<form method="post" style="margin-top:16px;">
-			<?php wp_nonce_field( 'zuri_create_pages_action', 'zuri_create_pages_nonce' ); ?>
-			<button type="submit" class="button button-secondary"><?php esc_html_e( 'Create / Restore Missing Pages & Legal Content', 'zuri-theme' ); ?></button>
-		</form>
+		<div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;">
+			<form method="post">
+				<?php wp_nonce_field( 'zuri_create_pages_action', 'zuri_create_pages_nonce' ); ?>
+				<button type="submit" class="button button-secondary"><?php esc_html_e( 'Create / Restore Missing Pages & Legal Content', 'zuri-theme' ); ?></button>
+			</form>
+			<form method="post">
+				<?php wp_nonce_field( 'zuri_seed_el_action', 'zuri_seed_el_nonce' ); ?>
+				<button type="submit" class="button button-primary"><?php esc_html_e( 'Populate Empty Elementor Layouts', 'zuri-theme' ); ?></button>
+			</form>
+			<form method="post" onsubmit="return confirm('Reset ALL 9 ZGL pages to the starter Elementor designs? Any custom Elementor edits on those 9 pages will be replaced.');">
+				<?php wp_nonce_field( 'zuri_seed_el_action', 'zuri_seed_el_nonce' ); ?>
+				<input type="hidden" name="zuri_seed_el_force" value="1" />
+				<button type="submit" class="button"><?php esc_html_e( 'Reset All 9 Elementor Layouts', 'zuri-theme' ); ?></button>
+			</form>
+		</div>
 
 		<h2 style="margin-top:28px;"><?php esc_html_e( 'Booking Form Shortcodes (for Elementor & Block Editor)', 'zuri-theme' ); ?></h2>
 		<p><?php esc_html_e( 'Use a Shortcode block/widget anywhere to embed a working AJAX booking form:', 'zuri-theme' ); ?></p>

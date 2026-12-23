@@ -22,6 +22,8 @@ $zuri_modules = array(
 	'/inc/page-meta.php',
 	'/inc/shortcodes.php',
 	'/inc/inquiries.php',
+	'/inc/elementor-helpers.php',
+	'/inc/elementor-pages.php',
 	'/inc/starter-pages.php',
 );
 
