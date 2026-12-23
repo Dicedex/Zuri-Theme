@@ -114,15 +114,23 @@ function zuri_el_column( $seed, $size, $elements, $settings = array() ) {
  */
 function zuri_el_heading( $seed, $title, $tag = 'h2', $color = '#111111', $size = 36, $settings = array() ) {
 	$defaults = array(
-		'title'                  => $title,
-		'header_size'            => $tag,
-		'title_color'            => $color,
-		'typography_typography'  => 'custom',
-		'typography_font_family' => 'Cormorant Garamond',
-		'typography_font_weight' => '700',
-		'typography_font_size'   => array(
+		'title'                       => $title,
+		'header_size'                 => $tag,
+		'title_color'                 => $color,
+		'typography_typography'       => 'custom',
+		'typography_font_family'      => 'Cormorant Garamond',
+		'typography_font_weight'      => '700',
+		'typography_font_size'        => array(
 			'unit' => 'px',
 			'size' => $size,
+		),
+		'typography_font_size_tablet' => array(
+			'unit' => 'px',
+			'size' => (int) round( $size * 0.82 ),
+		),
+		'typography_font_size_mobile' => array(
+			'unit' => 'px',
+			'size' => (int) max( 20, round( $size * 0.66 ) ),
 		),
 	);
 
@@ -421,7 +429,8 @@ function zuri_el_hero_section( $seed, $eyebrow, $title, $subtitle, $bg_image, $e
 			'background_overlay_gradient_angle' => array( 'unit' => 'deg', 'size' => 120 ),
 			'background_overlay_opacity'        => array( 'unit' => 'px', 'size' => 1 ),
 			'padding'                           => zuri_el_dims( 96, 24, 96, 24, false ),
-			'padding_mobile'                    => zuri_el_dims( 64, 16, 64, 16, false ),
+			'padding_tablet'                    => zuri_el_dims( 76, 24, 76, 24, false ),
+			'padding_mobile'                    => zuri_el_dims( 56, 16, 56, 16, false ),
 		)
 	);
 }

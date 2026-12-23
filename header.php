@@ -19,7 +19,7 @@ $zuri_header_class  = $zuri_sticky ? 'zuri-sticky-header sticky top-0 z-50 ' : '
 <html <?php language_attributes(); ?>>
 <head>
 	<meta charset="<?php bloginfo( 'charset' ); ?>" />
-	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 	<?php wp_head(); ?>
 </head>
 <body <?php body_class( 'min-h-screen flex flex-col' ); ?>>
@@ -32,9 +32,9 @@ $zuri_header_class  = $zuri_sticky ? 'zuri-sticky-header sticky top-0 z-50 ' : '
 <!-- ===================== STICKY HEADER ===================== -->
 <header class="<?php echo esc_attr( $zuri_header_class ); ?>bg-obsidian text-white border-b border-gold/30 shadow-lg">
 	<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-		<div class="flex items-center justify-between h-20">
+		<div class="flex items-center justify-between gap-3 h-[var(--zuri-header-h,80px)]">
 			<!-- Brand Logo -->
-			<a href="<?php echo esc_url( home_url( '/' ) ); ?>" class="flex items-center gap-3 text-left group focus:outline-none">
+			<a href="<?php echo esc_url( home_url( '/' ) ); ?>" class="flex items-center gap-2.5 sm:gap-3 text-left group focus:outline-none min-w-0">
 				<?php if ( has_custom_logo() ) : ?>
 					<?php
 					$logo_id  = get_theme_mod( 'custom_logo' );
@@ -42,18 +42,18 @@ $zuri_header_class  = $zuri_sticky ? 'zuri-sticky-header sticky top-0 z-50 ' : '
 					?>
 					<img src="<?php echo esc_url( $logo_url ); ?>"
 						 alt="<?php echo esc_attr( get_bloginfo( 'name' ) ); ?>"
-						 class="w-10 h-10 rounded-full object-cover border-2 border-gold" />
+						 class="w-9 h-9 sm:w-10 sm:h-10 shrink-0 rounded-full object-cover border-2 border-gold" />
 				<?php else : ?>
-					<div class="w-10 h-10 rounded-full border-2 border-gold flex items-center justify-center bg-obsidian-light group-hover:bg-gold transition-colors duration-300">
-						<span class="font-display font-bold text-lg text-gold group-hover:text-obsidian"><?php echo esc_html( substr( $zuri_brand_primary ?: 'Z', 0, 1 ) ); ?></span>
+					<div class="w-9 h-9 sm:w-10 sm:h-10 shrink-0 rounded-full border-2 border-gold flex items-center justify-center bg-obsidian-light group-hover:bg-gold transition-colors duration-300">
+						<span class="font-display font-bold text-base sm:text-lg text-gold group-hover:text-obsidian"><?php echo esc_html( substr( $zuri_brand_primary ?: 'Z', 0, 1 ) ); ?></span>
 					</div>
 				<?php endif; ?>
-				<div>
-					<span class="font-display text-2xl font-bold tracking-wider text-white block leading-none">
+				<div class="min-w-0">
+					<span class="zuri-brand-wordmark font-display font-bold tracking-wider text-white block leading-none truncate">
 						<?php echo esc_html( $zuri_brand_primary ); ?> <span class="text-gold-light"><?php echo esc_html( $zuri_brand_accent ); ?></span>
 					</span>
 					<?php if ( '' !== trim( $zuri_tagline ) ) : ?>
-						<span class="text-[10px] tracking-[0.22em] text-gray-300 uppercase"><?php echo esc_html( $zuri_tagline ); ?></span>
+						<span class="zuri-brand-tagline text-[10px] tracking-[0.22em] text-gray-300 uppercase block truncate"><?php echo esc_html( $zuri_tagline ); ?></span>
 					<?php endif; ?>
 				</div>
 			</a>

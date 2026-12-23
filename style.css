@@ -15,12 +15,39 @@ GitHub Theme URI: https://github.com/Dicedex/Zuri-Theme
 Primary Branch: main
 */
 
+/* ===================== FLUID RESPONSIVE DESIGN TOKENS ===================== */
+:root {
+    --zuri-header-h: clamp(66px, 6vw, 84px);
+    --zuri-fs-hero: clamp(2.1rem, 1.35rem + 3vw, 4.1rem);
+    --zuri-fs-h1: clamp(1.95rem, 1.3rem + 2.3vw, 3.35rem);
+    --zuri-fs-h2: clamp(1.55rem, 1.2rem + 1.4vw, 2.55rem);
+    --zuri-fs-h3: clamp(1.25rem, 1.05rem + 0.7vw, 1.75rem);
+    --zuri-fs-lead: clamp(1rem, 0.92rem + 0.35vw, 1.25rem);
+    --zuri-section-pad-y: clamp(2.75rem, 5vw, 5.5rem);
+}
+
 /* Global Typography & Smooth Transitions */
+html,
+body {
+    max-width: 100%;
+    overflow-x: clip;
+}
+
 body {
     font-family: 'Calibri', 'Candara', 'Segoe UI', 'Optima', Arial, sans-serif;
     background-color: #FAFAFA;
     color: #111111;
-    overflow-x: hidden;
+    line-height: 1.6;
+}
+
+h1,
+h2,
+h3,
+h4,
+p,
+a,
+li {
+    overflow-wrap: break-word;
 }
 
 h1,
@@ -28,6 +55,76 @@ h2,
 h3,
 .font-display {
     font-family: 'Cormorant Garamond', Georgia, 'Calibri', serif;
+}
+
+/* Fluid heading scale across phone -> tablet -> desktop -> 4K */
+main h1 {
+    font-size: var(--zuri-fs-h1);
+    line-height: 1.12;
+}
+
+#page-home h1 {
+    font-size: var(--zuri-fs-hero);
+    line-height: 1.08;
+}
+
+main h2 {
+    font-size: var(--zuri-fs-h2);
+    line-height: 1.18;
+}
+
+main h3 {
+    font-size: var(--zuri-fs-h3);
+    line-height: 1.25;
+}
+
+/* Fluid brand wordmark & tagline in sticky header */
+.zuri-brand-wordmark {
+    font-size: clamp(1.15rem, 0.95rem + 0.75vw, 1.6rem);
+}
+
+.zuri-brand-tagline {
+    font-size: clamp(0.56rem, 0.52rem + 0.12vw, 0.65rem);
+}
+
+/* Safe-area & small-phone header adaptation */
+.zuri-sticky-header {
+    padding-left: env(safe-area-inset-left, 0px);
+    padding-right: env(safe-area-inset-right, 0px);
+}
+
+#mobile-menu {
+    max-height: calc(100svh - var(--zuri-header-h));
+    overflow-y: auto;
+    overscroll-behavior: contain;
+}
+
+@media screen and (max-width: 390px) {
+    .zuri-brand-tagline {
+        display: none;
+    }
+}
+
+/* Prevent horizontal overflow from embeds/media */
+iframe,
+video,
+embed,
+object {
+    max-width: 100%;
+}
+
+/* Minimum touch target size on touch devices */
+@media (pointer: coarse) {
+    .zgl-input,
+    div.wpforms-container-full.zgl-wpform .wpforms-form input[type="text"],
+    div.wpforms-container-full.zgl-wpform .wpforms-form input[type="email"],
+    div.wpforms-container-full.zgl-wpform .wpforms-form input[type="tel"],
+    div.wpforms-container-full.zgl-wpform .wpforms-form input[type="number"],
+    div.wpforms-container-full.zgl-wpform .wpforms-form input[type="date"],
+    div.wpforms-container-full.zgl-wpform .wpforms-form select {
+        min-height: 44px;
+        font-size: 16px !important; /* prevents unwanted iOS zoom on focus */
+    }
 }
 
 /* WordPress Admin Bar offset for sticky header */
@@ -303,7 +400,7 @@ div.wpforms-container-full.zgl-wpform .wpforms-form .zgl-wpform-submit:hover {
 /* ===================== FLOATING WHATSAPP & BACK TO TOP ===================== */
 .zuri-fab {
     position: fixed;
-    right: 1.25rem;
+    right: max(1rem, env(safe-area-inset-right, 0px));
     z-index: 45;
     display: inline-flex;
     align-items: center;
@@ -320,13 +417,13 @@ div.wpforms-container-full.zgl-wpform .wpforms-form .zgl-wpform-submit:hover {
 }
 
 .zuri-whatsapp-fab {
-    bottom: 1.25rem;
-    width: 3.5rem;
-    height: 3.5rem;
+    bottom: max(1rem, env(safe-area-inset-bottom, 0px));
+    width: clamp(3rem, 2.7rem + 0.8vw, 3.6rem);
+    height: clamp(3rem, 2.7rem + 0.8vw, 3.6rem);
     background-color: #25D366;
     color: #FFFFFF;
     border: 2px solid var(--zuri-gold, #C5A059);
-    font-size: 1.75rem;
+    font-size: clamp(1.45rem, 1.3rem + 0.4vw, 1.8rem);
 }
 
 .zuri-whatsapp-fab:hover {
@@ -335,9 +432,9 @@ div.wpforms-container-full.zgl-wpform .wpforms-form .zgl-wpform-submit:hover {
 }
 
 .zuri-back-to-top {
-    bottom: 5.5rem;
-    width: 2.75rem;
-    height: 2.75rem;
+    bottom: calc(max(1rem, env(safe-area-inset-bottom, 0px)) + clamp(3.75rem, 3.4rem + 1vw, 4.4rem));
+    width: clamp(2.45rem, 2.25rem + 0.5vw, 2.85rem);
+    height: clamp(2.45rem, 2.25rem + 0.5vw, 2.85rem);
     background-color: var(--zuri-obsidian, #111111);
     color: var(--zuri-gold-light, #D4AF37);
     border: 1px solid var(--zuri-gold, #C5A059);
@@ -347,6 +444,70 @@ div.wpforms-container-full.zgl-wpform .wpforms-form .zgl-wpform-submit:hover {
 .zuri-back-to-top:hover {
     background-color: var(--zuri-gold, #C5A059);
     color: var(--zuri-obsidian, #111111);
+}
+
+/* ===================== RESPONSIVE WPFORMS & ELEMENTOR POLISH ===================== */
+@media screen and (max-width: 640px) {
+    div.wpforms-container-full.zgl-wpform .wpforms-form .wpforms-one-half,
+    div.wpforms-container-full.zgl-wpform .wpforms-form .wpforms-one-third,
+    div.wpforms-container-full.zgl-wpform .wpforms-form .wpforms-two-thirds {
+        width: 100% !important;
+        float: none !important;
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+    }
+
+    .zuri-elementor-content .elementor-heading-title {
+        word-break: break-word;
+    }
+
+    .zuri-elementor-content h1.elementor-heading-title {
+        font-size: var(--zuri-fs-h1) !important;
+        line-height: 1.12 !important;
+    }
+
+    .zuri-elementor-content h2.elementor-heading-title {
+        font-size: var(--zuri-fs-h2) !important;
+        line-height: 1.18 !important;
+    }
+
+    .zuri-elementor-content .elementor-section.elementor-top-section {
+        padding-left: 1rem !important;
+        padding-right: 1rem !important;
+    }
+}
+
+@media screen and (min-width: 641px) and (max-width: 1024px) {
+    .zuri-elementor-content h1.elementor-heading-title {
+        font-size: clamp(2.25rem, 4.2vw, 3.25rem) !important;
+    }
+
+    .zuri-elementor-content .elementor-section.elementor-top-section {
+        padding-left: 1.5rem !important;
+        padding-right: 1.5rem !important;
+    }
+}
+
+/* Large / 2K / 4K screen comfort */
+@media screen and (min-width: 1800px) {
+    .zuri-elementor-content .elementor-section.elementor-section-boxed > .elementor-container {
+        max-width: min(90vw, 1520px);
+    }
+}
+
+/* Respect reduced-motion accessibility preference */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto !important;
+    }
+
+    .page-view,
+    .zuri-page-enter,
+    .luxury-card,
+    .zuri-fab {
+        animation: none !important;
+        transition: none !important;
+    }
 }
 
 /* Crisp keyboard focus outlines */
