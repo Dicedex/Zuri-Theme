@@ -3,7 +3,7 @@ Theme Name: Zuri-Theme
 Theme URI: https://github.com/Dicedex/Zuri-Theme
 Author: KAKINDA-Dev
 Author URI: https://webco-2003.web.app
-Description: Excellence Across Transport, Events & Bespoke Florals.
+Description: Custom lightweight Elementor-ready theme for ZGL Holdings.
 Version: 1.1.1
 Requires at least: 6.0
 Tested up to: 6.7
@@ -55,6 +55,7 @@ body.admin-bar .zuri-sticky-header {
         opacity: 0;
         transform: translateY(8px);
     }
+
     to {
         opacity: 1;
         transform: translateY(0);
