@@ -13,11 +13,16 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 get_header();
 
-$zuri_is_elementor_front = is_page() && zuri_is_elementor_page( get_queried_object_id() );
+$zuri_is_elementor_preview = isset( $_GET['elementor-preview'] ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+$zuri_is_elementor_front   = $zuri_is_elementor_preview || ( is_page() && zuri_is_elementor_page( get_queried_object_id() ) );
 
 if ( $zuri_is_elementor_front ) :
 	while ( have_posts() ) :
 		the_post();
+		if ( function_exists( 'zuri_elementor_data_is_empty' ) && zuri_elementor_data_is_empty( get_the_ID() ) && function_exists( 'zuri_seed_elementor_page' ) ) {
+			zuri_seed_elementor_page( get_the_ID(), 'home', false );
+			zuri_clear_elementor_cache();
+		}
 		?>
 		<div class="zuri-elementor-content">
 			<?php the_content(); ?>

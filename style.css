@@ -184,6 +184,16 @@ body.admin-bar .zuri-sticky-header {
 .zuri-elementor-content {
     display: block;
     width: 100%;
+    position: relative;
+    z-index: 1;
+}
+
+/* Prevent sticky header from covering the first section's Edit handle inside Elementor editor */
+body.elementor-editor-active .zuri-sticky-header,
+body.elementor-editor-preview .zuri-sticky-header {
+    position: relative !important;
+    top: 0 !important;
+    z-index: 10 !important;
 }
 
 /* Luxury Gold Accent Underline */

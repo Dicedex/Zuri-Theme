@@ -665,7 +665,31 @@ function zuri_get_elementor_template_for_slug( $slug ) {
 }
 
 /**
- * Determine if a post currently has empty Elementor data.
+ * Recursively check whether an Elementor elements tree contains at least one widget.
+ *
+ * @param array $elements Elementor elements array.
+ * @return bool
+ */
+function zuri_elementor_tree_has_widgets( $elements ) {
+	if ( ! is_array( $elements ) ) {
+		return false;
+	}
+	foreach ( $elements as $el ) {
+		if ( ! is_array( $el ) ) {
+			continue;
+		}
+		if ( isset( $el['elType'] ) && 'widget' === $el['elType'] ) {
+			return true;
+		}
+		if ( ! empty( $el['elements'] ) && zuri_elementor_tree_has_widgets( $el['elements'] ) ) {
+			return true;
+		}
+	}
+	return false;
+}
+
+/**
+ * Determine if a post currently has empty Elementor data (or only empty sections with 0 widgets).
  *
  * @param int $post_id Post ID.
  * @return bool
@@ -676,7 +700,10 @@ function zuri_elementor_data_is_empty( $post_id ) {
 		return true;
 	}
 	$decoded = is_string( $raw ) ? json_decode( $raw, true ) : $raw;
-	return ( ! is_array( $decoded ) || empty( $decoded ) );
+	if ( ! is_array( $decoded ) || empty( $decoded ) ) {
+		return true;
+	}
+	return ! zuri_elementor_tree_has_widgets( $decoded );
 }
 
 /**
@@ -710,6 +737,15 @@ function zuri_seed_elementor_page( $post_id, $slug, $force = false ) {
 	update_post_meta( $post_id, '_elementor_page_settings', array( 'hide_title' => 'yes' ) );
 	update_post_meta( $post_id, '_elementor_data', wp_slash( wp_json_encode( $elements ) ) );
 	delete_post_meta( $post_id, '_elementor_css' );
+	clean_post_cache( $post_id );
+
+	// Refresh Elementor's in-memory document cache so the editor sees widgets immediately.
+	if ( did_action( 'elementor/loaded' ) && class_exists( '\Elementor\Plugin' ) ) {
+		$plugin = \Elementor\Plugin::$instance;
+		if ( isset( $plugin->documents ) && method_exists( $plugin->documents, 'get' ) ) {
+			$plugin->documents->get( $post_id, false );
+		}
+	}
 
 	return true;
 }
@@ -728,18 +764,32 @@ function zuri_clear_elementor_cache() {
 
 /**
  * Seed Elementor layouts for all 9 ZGL pages that don't yet have Elementor content.
+ * Also covers whichever page is assigned as WordPress's static Front Page (page_on_front).
  *
  * @param bool $force Overwrite existing Elementor data if true.
  * @return int Number of pages populated.
  */
 function zuri_seed_all_elementor_pages( $force = false ) {
-	$pages = zuri_get_required_pages();
-	$count = 0;
+	$pages   = zuri_get_required_pages();
+	$seeded  = array();
+	$count   = 0;
+
+	// Always include the currently assigned static Front Page as 'home'.
+	$front_id = (int) get_option( 'page_on_front' );
+	if ( $front_id ) {
+		$seeded[ $front_id ] = true;
+		if ( zuri_seed_elementor_page( $front_id, 'home', $force ) ) {
+			$count++;
+		}
+	}
 
 	foreach ( $pages as $slug => $cfg ) {
 		$page = get_page_by_path( $slug );
-		if ( $page instanceof WP_Post && zuri_seed_elementor_page( $page->ID, $slug, $force ) ) {
-			$count++;
+		if ( $page instanceof WP_Post && empty( $seeded[ $page->ID ] ) ) {
+			$seeded[ $page->ID ] = true;
+			if ( zuri_seed_elementor_page( $page->ID, $slug, $force ) ) {
+				$count++;
+			}
 		}
 	}
 
