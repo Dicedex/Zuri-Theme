@@ -707,7 +707,25 @@ function zuri_elementor_data_is_empty( $post_id ) {
 }
 
 /**
+ * Delete any blank Elementor autosave revision on a post so Elementor's editor
+ * never loads a stale empty autosave over newly seeded widgets.
+ *
+ * @param int  $post_id Post ID.
+ * @param bool $force   Delete autosave even if it contains widgets.
+ */
+function zuri_clear_elementor_autosave( $post_id, $force = false ) {
+	$autosave = wp_get_post_autosave( $post_id );
+	if ( ! $autosave instanceof WP_Post ) {
+		return;
+	}
+	if ( $force || zuri_elementor_data_is_empty( $autosave->ID ) ) {
+		wp_delete_post_revision( $autosave->ID );
+	}
+}
+
+/**
  * Write Elementor layout JSON onto a given page post.
+ * Uses Elementor's native Document::save() when available and clears stale blank autosaves.
  *
  * @param int    $post_id Page ID.
  * @param string $slug    Page slug matching one of the 9 ZGL pages.
@@ -719,6 +737,9 @@ function zuri_seed_elementor_page( $post_id, $slug, $force = false ) {
 	if ( ! $post_id ) {
 		return false;
 	}
+
+	// Always clear any blank autosave revision that would mask seeded content in the editor.
+	zuri_clear_elementor_autosave( $post_id, $force );
 
 	if ( ! $force && ! zuri_elementor_data_is_empty( $post_id ) ) {
 		return false;
@@ -739,11 +760,19 @@ function zuri_seed_elementor_page( $post_id, $slug, $force = false ) {
 	delete_post_meta( $post_id, '_elementor_css' );
 	clean_post_cache( $post_id );
 
-	// Refresh Elementor's in-memory document cache so the editor sees widgets immediately.
+	// Also save through Elementor's native document API so editor state & CSS regenerate cleanly.
 	if ( did_action( 'elementor/loaded' ) && class_exists( '\Elementor\Plugin' ) ) {
 		$plugin = \Elementor\Plugin::$instance;
 		if ( isset( $plugin->documents ) && method_exists( $plugin->documents, 'get' ) ) {
-			$plugin->documents->get( $post_id, false );
+			$document = $plugin->documents->get( $post_id, false );
+			if ( $document && method_exists( $document, 'save' ) ) {
+				$document->save(
+					array(
+						'elements' => $elements,
+						'settings' => array( 'hide_title' => 'yes' ),
+					)
+				);
+			}
 		}
 	}
 
@@ -833,9 +862,12 @@ function zuri_maybe_seed_on_elementor_edit() {
 	}
 
 	$slug = zuri_resolve_slug_for_post( $post );
-	if ( $slug && zuri_elementor_data_is_empty( $post->ID ) ) {
-		zuri_seed_elementor_page( $post->ID, $slug, false );
-		zuri_clear_elementor_cache();
+	if ( $slug ) {
+		zuri_clear_elementor_autosave( $post->ID, false );
+		if ( zuri_elementor_data_is_empty( $post->ID ) ) {
+			zuri_seed_elementor_page( $post->ID, $slug, false );
+			zuri_clear_elementor_cache();
+		}
 	}
 }
 add_action( 'load-post.php', 'zuri_maybe_seed_on_elementor_edit', 1 );
@@ -853,9 +885,12 @@ function zuri_maybe_seed_on_elementor_preview() {
 		return;
 	}
 	$slug = zuri_resolve_slug_for_post( $post );
-	if ( $slug && zuri_elementor_data_is_empty( $post->ID ) ) {
-		zuri_seed_elementor_page( $post->ID, $slug, false );
-		zuri_clear_elementor_cache();
+	if ( $slug ) {
+		zuri_clear_elementor_autosave( $post->ID, false );
+		if ( zuri_elementor_data_is_empty( $post->ID ) ) {
+			zuri_seed_elementor_page( $post->ID, $slug, false );
+			zuri_clear_elementor_cache();
+		}
 	}
 }
 add_action( 'template_redirect', 'zuri_maybe_seed_on_elementor_preview', 1 );

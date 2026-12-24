@@ -416,6 +416,12 @@ function zuri_render_theme_setup_page() {
 						<td>
 							<?php if ( $p instanceof WP_Post ) : ?>
 								<span style="color:#0a7d32;font-weight:600;"><?php echo esc_html( ucfirst( $p->post_status ) ); ?></span>
+								<?php if ( $has_elementor && function_exists( 'zuri_elementor_data_is_empty' ) ) : ?>
+									<br />
+									<small style="color:<?php echo zuri_elementor_data_is_empty( $p->ID ) ? '#b32d2e' : '#0a7d32'; ?>;">
+										<?php echo zuri_elementor_data_is_empty( $p->ID ) ? esc_html__( 'Elementor: Empty', 'zuri-theme' ) : esc_html__( 'Elementor: Ready', 'zuri-theme' ); ?>
+									</small>
+								<?php endif; ?>
 							<?php else : ?>
 								<span style="color:#b32d2e;font-weight:600;"><?php esc_html_e( 'Missing', 'zuri-theme' ); ?></span>
 							<?php endif; ?>
