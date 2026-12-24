@@ -70,7 +70,7 @@ function zuri_render_form( $type ) {
 				<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
 					<div>
 						<label class="block text-sm font-bold text-obsidian mb-1"><?php esc_html_e( 'Parent / Guardian Name *', 'zuri-theme' ); ?></label>
-						<input type="text" name="Parent/Guardian Name" required class="zgl-input w-full px-4 py-2.5 rounded-lg border border-gray-300 text-sm" />
+						<input type="text" name="Parent/Guardian Name" required placeholder="<?php esc_attr_e( 'e.g., Lerato Mokoena', 'zuri-theme' ); ?>" class="zgl-input w-full px-4 py-2.5 rounded-lg border border-gray-300 text-sm" />
 					</div>
 					<div>
 						<label class="block text-sm font-bold text-obsidian mb-1"><?php esc_html_e( 'Phone / WhatsApp *', 'zuri-theme' ); ?></label>
@@ -80,11 +80,11 @@ function zuri_render_form( $type ) {
 				<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
 					<div>
 						<label class="block text-sm font-bold text-obsidian mb-1"><?php esc_html_e( 'Email Address *', 'zuri-theme' ); ?></label>
-						<input type="email" name="Email" required class="zgl-input w-full px-4 py-2.5 rounded-lg border border-gray-300 text-sm" />
+						<input type="email" name="Email" required placeholder="you@example.com" class="zgl-input w-full px-4 py-2.5 rounded-lg border border-gray-300 text-sm" />
 					</div>
 					<div>
 						<label class="block text-sm font-bold text-obsidian mb-1"><?php esc_html_e( "Child's Name *", 'zuri-theme' ); ?></label>
-						<input type="text" name="Child's Name" required class="zgl-input w-full px-4 py-2.5 rounded-lg border border-gray-300 text-sm" />
+						<input type="text" name="Child's Name" required placeholder="<?php esc_attr_e( 'e.g., Amahle Mokoena', 'zuri-theme' ); ?>" class="zgl-input w-full px-4 py-2.5 rounded-lg border border-gray-300 text-sm" />
 					</div>
 				</div>
 				<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -94,7 +94,7 @@ function zuri_render_form( $type ) {
 					</div>
 					<div>
 						<label class="block text-sm font-bold text-obsidian mb-1"><?php esc_html_e( 'School Name *', 'zuri-theme' ); ?></label>
-						<input type="text" name="School Name" required class="zgl-input w-full px-4 py-2.5 rounded-lg border border-gray-300 text-sm" />
+						<input type="text" name="School Name" required placeholder="<?php esc_attr_e( 'e.g., Sandton Primary School', 'zuri-theme' ); ?>" class="zgl-input w-full px-4 py-2.5 rounded-lg border border-gray-300 text-sm" />
 					</div>
 				</div>
 				<div>
@@ -139,17 +139,17 @@ function zuri_render_form( $type ) {
 				<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
 					<div>
 						<label class="block text-sm font-bold text-obsidian mb-1"><?php esc_html_e( 'Full Name *', 'zuri-theme' ); ?></label>
-						<input type="text" name="Full Name" required class="zgl-input w-full px-4 py-2.5 rounded-lg border border-gray-300 text-sm" />
+						<input type="text" name="Full Name" required placeholder="<?php esc_attr_e( 'e.g., Naledi Dlamini', 'zuri-theme' ); ?>" class="zgl-input w-full px-4 py-2.5 rounded-lg border border-gray-300 text-sm" />
 					</div>
 					<div>
 						<label class="block text-sm font-bold text-obsidian mb-1"><?php esc_html_e( 'Phone / WhatsApp *', 'zuri-theme' ); ?></label>
-						<input type="tel" name="Phone / WhatsApp" required class="zgl-input w-full px-4 py-2.5 rounded-lg border border-gray-300 text-sm" />
+						<input type="tel" name="Phone / WhatsApp" required placeholder="+27 82 XXX XXXX" class="zgl-input w-full px-4 py-2.5 rounded-lg border border-gray-300 text-sm" />
 					</div>
 				</div>
 				<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
 					<div>
 						<label class="block text-sm font-bold text-obsidian mb-1"><?php esc_html_e( 'Email Address *', 'zuri-theme' ); ?></label>
-						<input type="email" name="Email" required class="zgl-input w-full px-4 py-2.5 rounded-lg border border-gray-300 text-sm" />
+						<input type="email" name="Email" required placeholder="you@example.com" class="zgl-input w-full px-4 py-2.5 rounded-lg border border-gray-300 text-sm" />
 					</div>
 					<div>
 						<label class="block text-sm font-bold text-obsidian mb-1"><?php esc_html_e( 'Event Type *', 'zuri-theme' ); ?></label>
@@ -220,17 +220,17 @@ function zuri_render_form( $type ) {
 				<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
 					<div>
 						<label class="block text-sm font-bold text-obsidian mb-1"><?php esc_html_e( 'Full Name *', 'zuri-theme' ); ?></label>
-						<input type="text" name="Full Name" required class="zgl-input w-full px-4 py-2.5 rounded-lg border border-gray-300 text-sm" />
+						<input type="text" name="Full Name" required placeholder="<?php esc_attr_e( 'e.g., Naledi Dlamini', 'zuri-theme' ); ?>" class="zgl-input w-full px-4 py-2.5 rounded-lg border border-gray-300 text-sm" />
 					</div>
 					<div>
 						<label class="block text-sm font-bold text-obsidian mb-1"><?php esc_html_e( 'Phone / WhatsApp *', 'zuri-theme' ); ?></label>
-						<input type="tel" name="Phone / WhatsApp" required class="zgl-input w-full px-4 py-2.5 rounded-lg border border-gray-300 text-sm" />
+						<input type="tel" name="Phone / WhatsApp" required placeholder="+27 82 XXX XXXX" class="zgl-input w-full px-4 py-2.5 rounded-lg border border-gray-300 text-sm" />
 					</div>
 				</div>
 				<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
 					<div>
 						<label class="block text-sm font-bold text-obsidian mb-1"><?php esc_html_e( 'Email Address *', 'zuri-theme' ); ?></label>
-						<input type="email" name="Email" required class="zgl-input w-full px-4 py-2.5 rounded-lg border border-gray-300 text-sm" />
+						<input type="email" name="Email" required placeholder="you@example.com" class="zgl-input w-full px-4 py-2.5 rounded-lg border border-gray-300 text-sm" />
 					</div>
 					<div>
 						<label class="block text-sm font-bold text-obsidian mb-1"><?php esc_html_e( 'Occasion *', 'zuri-theme' ); ?></label>
@@ -293,17 +293,17 @@ function zuri_render_form( $type ) {
 				<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
 					<div>
 						<label class="block text-sm font-bold text-obsidian mb-1"><?php esc_html_e( 'Full Name / Company *', 'zuri-theme' ); ?></label>
-						<input type="text" name="Full Name / Company" required class="zgl-input w-full px-4 py-2.5 rounded-lg border border-gray-300 text-sm" />
+						<input type="text" name="Full Name / Company" required placeholder="<?php esc_attr_e( 'e.g., Sipho Nkosi or Acme (Pty) Ltd', 'zuri-theme' ); ?>" class="zgl-input w-full px-4 py-2.5 rounded-lg border border-gray-300 text-sm" />
 					</div>
 					<div>
 						<label class="block text-sm font-bold text-obsidian mb-1"><?php esc_html_e( 'Phone / WhatsApp *', 'zuri-theme' ); ?></label>
-						<input type="tel" name="Phone / WhatsApp" required class="zgl-input w-full px-4 py-2.5 rounded-lg border border-gray-300 text-sm" />
+						<input type="tel" name="Phone / WhatsApp" required placeholder="+27 82 XXX XXXX" class="zgl-input w-full px-4 py-2.5 rounded-lg border border-gray-300 text-sm" />
 					</div>
 				</div>
 				<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
 					<div>
 						<label class="block text-sm font-bold text-obsidian mb-1"><?php esc_html_e( 'Email Address *', 'zuri-theme' ); ?></label>
-						<input type="email" name="Email" required class="zgl-input w-full px-4 py-2.5 rounded-lg border border-gray-300 text-sm" />
+						<input type="email" name="Email" required placeholder="you@example.com" class="zgl-input w-full px-4 py-2.5 rounded-lg border border-gray-300 text-sm" />
 					</div>
 					<div>
 						<label class="block text-sm font-bold text-obsidian mb-1"><?php esc_html_e( 'Service Type *', 'zuri-theme' ); ?></label>
@@ -319,11 +319,11 @@ function zuri_render_form( $type ) {
 				<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
 					<div>
 						<label class="block text-sm font-bold text-obsidian mb-1"><?php esc_html_e( 'Pickup Location *', 'zuri-theme' ); ?></label>
-						<input type="text" name="Pickup Location" required class="zgl-input w-full px-4 py-2.5 rounded-lg border border-gray-300 text-sm" />
+						<input type="text" name="Pickup Location" required placeholder="<?php esc_attr_e( 'e.g., OR Tambo Airport or Sandton', 'zuri-theme' ); ?>" class="zgl-input w-full px-4 py-2.5 rounded-lg border border-gray-300 text-sm" />
 					</div>
 					<div>
 						<label class="block text-sm font-bold text-obsidian mb-1"><?php esc_html_e( 'Drop-off Location *', 'zuri-theme' ); ?></label>
-						<input type="text" name="Drop-off Location" required class="zgl-input w-full px-4 py-2.5 rounded-lg border border-gray-300 text-sm" />
+						<input type="text" name="Drop-off Location" required placeholder="<?php esc_attr_e( 'e.g., Rosebank Hotel or office address', 'zuri-theme' ); ?>" class="zgl-input w-full px-4 py-2.5 rounded-lg border border-gray-300 text-sm" />
 					</div>
 				</div>
 				<div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
@@ -366,24 +366,24 @@ function zuri_render_form( $type ) {
 				<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
 					<div>
 						<label class="block text-sm font-bold text-obsidian mb-1"><?php esc_html_e( 'Full Name *', 'zuri-theme' ); ?></label>
-						<input type="text" name="Full Name" required class="zgl-input w-full px-4 py-2.5 rounded-lg border border-gray-300 text-sm" />
+						<input type="text" name="Full Name" required placeholder="<?php esc_attr_e( 'e.g., Thabo Khumalo', 'zuri-theme' ); ?>" class="zgl-input w-full px-4 py-2.5 rounded-lg border border-gray-300 text-sm" />
 					</div>
 					<div>
 						<label class="block text-sm font-bold text-obsidian mb-1"><?php esc_html_e( 'Phone / WhatsApp *', 'zuri-theme' ); ?></label>
-						<input type="tel" name="Phone / WhatsApp" required class="zgl-input w-full px-4 py-2.5 rounded-lg border border-gray-300 text-sm" />
+						<input type="tel" name="Phone / WhatsApp" required placeholder="+27 82 XXX XXXX" class="zgl-input w-full px-4 py-2.5 rounded-lg border border-gray-300 text-sm" />
 					</div>
 				</div>
 				<div>
 					<label class="block text-sm font-bold text-obsidian mb-1"><?php esc_html_e( 'Email Address *', 'zuri-theme' ); ?></label>
-					<input type="email" name="Email" required class="zgl-input w-full px-4 py-2.5 rounded-lg border border-gray-300 text-sm" />
+					<input type="email" name="Email" required placeholder="you@example.com" class="zgl-input w-full px-4 py-2.5 rounded-lg border border-gray-300 text-sm" />
 				</div>
 				<div>
 					<label class="block text-sm font-bold text-obsidian mb-1"><?php esc_html_e( 'Subject *', 'zuri-theme' ); ?></label>
-					<input type="text" name="Subject" required class="zgl-input w-full px-4 py-2.5 rounded-lg border border-gray-300 text-sm" />
+					<input type="text" name="Subject" required placeholder="<?php esc_attr_e( 'How can we help you?', 'zuri-theme' ); ?>" class="zgl-input w-full px-4 py-2.5 rounded-lg border border-gray-300 text-sm" />
 				</div>
 				<div>
 					<label class="block text-sm font-bold text-obsidian mb-1"><?php esc_html_e( 'Message *', 'zuri-theme' ); ?></label>
-					<textarea name="Message" required rows="4" class="zgl-input w-full px-4 py-2.5 rounded-lg border border-gray-300 text-sm"></textarea>
+					<textarea name="Message" required rows="4" placeholder="<?php esc_attr_e( 'Write your message here...', 'zuri-theme' ); ?>" class="zgl-input w-full px-4 py-2.5 rounded-lg border border-gray-300 text-sm"></textarea>
 				</div>
 				<?php zuri_render_terms_checkbox(); ?>
 				<button type="submit" class="w-full py-3 rounded-lg bg-gold hover:bg-gold-light text-obsidian font-bold text-sm transition-all shadow-md">

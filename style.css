@@ -137,12 +137,12 @@ object {
 /* Minimum touch target size on touch devices */
 @media (pointer: coarse) {
     .zgl-input,
-    div.wpforms-container-full.zgl-wpform .wpforms-form input[type="text"],
-    div.wpforms-container-full.zgl-wpform .wpforms-form input[type="email"],
-    div.wpforms-container-full.zgl-wpform .wpforms-form input[type="tel"],
-    div.wpforms-container-full.zgl-wpform .wpforms-form input[type="number"],
-    div.wpforms-container-full.zgl-wpform .wpforms-form input[type="date"],
-    div.wpforms-container-full.zgl-wpform .wpforms-form select {
+    form.wpforms-form.zgl-wpform input[type="text"],
+    form.wpforms-form.zgl-wpform input[type="email"],
+    form.wpforms-form.zgl-wpform input[type="tel"],
+    form.wpforms-form.zgl-wpform input[type="number"],
+    form.wpforms-form.zgl-wpform input[type="date"],
+    form.wpforms-form.zgl-wpform select {
         min-height: 44px;
         font-size: 16px !important; /* prevents unwanted iOS zoom on focus */
     }
@@ -318,29 +318,76 @@ body.admin-bar .zuri-sticky-header {
 }
 
 /* ===================== WPFORMS LUXURY STYLING ===================== */
-div.wpforms-container-full.zgl-wpform,
-div.wpforms-container.zgl-wpform,
-div.wpforms-container-full.zgl-wpform .wpforms-form,
-div.wpforms-container-full.zgl-wpform .wpforms-form .wpforms-field-container,
-div.wpforms-container-full.zgl-wpform .wpforms-form .wpforms-submit-container {
+/* Note: WPForms places form_class ("zgl-wpform") on <form>, not on .wpforms-container-full */
+main div.wpforms-container-full,
+main div.wpforms-container,
+.zuri-elementor-content div.wpforms-container-full,
+.zuri-elementor-content div.wpforms-container,
+form.wpforms-form.zgl-wpform,
+form.wpforms-form.zgl-wpform .wpforms-field-container,
+form.wpforms-form.zgl-wpform .wpforms-submit-container {
     width: 100% !important;
     max-width: 100% !important;
     margin: 0 !important;
     box-sizing: border-box !important;
 }
 
-div.wpforms-container-full.zgl-wpform .wpforms-form .wpforms-field {
+form.wpforms-form.zgl-wpform .wpforms-field {
     max-width: 100% !important;
     padding: 8px 0 !important;
     box-sizing: border-box !important;
 }
 
 /* Override WPForms default 60% (medium) and 25% (small) field width limits */
-div.wpforms-container-full.zgl-wpform .wpforms-form .wpforms-field-small,
-div.wpforms-container-full.zgl-wpform .wpforms-form .wpforms-field-medium,
-div.wpforms-container-full.zgl-wpform .wpforms-form .wpforms-field-large {
+form.wpforms-form.zgl-wpform .wpforms-field-small,
+form.wpforms-form.zgl-wpform .wpforms-field-medium,
+form.wpforms-form.zgl-wpform .wpforms-field-large,
+form.wpforms-form.zgl-wpform input.wpforms-field-medium,
+form.wpforms-form.zgl-wpform select.wpforms-field-medium,
+form.wpforms-form.zgl-wpform textarea.wpforms-field-medium,
+form.wpforms-form.zgl-wpform textarea.wpforms-field-small {
     width: 100% !important;
     max-width: 100% !important;
+}
+
+/* Elementor 5/12 + 7/12 division/contact columns (Elementor core CSS lacks .elementor-col-42 / .elementor-col-58) */
+@media (min-width: 1025px) {
+    .elementor-column.elementor-col-42 {
+        width: 41.6667% !important;
+    }
+
+    .elementor-column.elementor-col-58 {
+        width: 58.3333% !important;
+    }
+}
+
+@media (max-width: 1024px) {
+    .elementor-column.elementor-col-42,
+    .elementor-column.elementor-col-58 {
+        width: 100% !important;
+    }
+
+    .zuri-elementor-content .elementor-column.elementor-col-42 > .elementor-widget-wrap,
+    .zuri-elementor-content .elementor-column.elementor-col-42 > .elementor-column-wrap {
+        padding-right: 0 !important;
+        margin-right: 0 !important;
+    }
+}
+
+/* Tablet (641px - 1024px): match original sm:grid-cols-2 for 4-column cards, trust strip & quick buttons */
+@media screen and (min-width: 641px) and (max-width: 1024px) {
+    .zuri-elementor-content .elementor-section > .elementor-container {
+        flex-wrap: wrap !important;
+    }
+
+    .zuri-elementor-content .elementor-column.elementor-col-25 {
+        width: 50% !important;
+    }
+
+    .zuri-elementor-content .elementor-section.elementor-top-section {
+        padding-left: 1.5rem !important;
+        padding-right: 1.5rem !important;
+    }
 }
 
 /* Ensure form cards & shortcodes fill their full 7/12 column width inside Elementor */
@@ -358,21 +405,22 @@ div.wpforms-container-full.zgl-wpform .wpforms-form .wpforms-field-large {
     max-width: 100% !important;
 }
 
-div.wpforms-container-full.zgl-wpform .wpforms-form .wpforms-field-label {
+form.wpforms-form.zgl-wpform .wpforms-field-label {
     font-size: 0.875rem !important;
     font-weight: 700 !important;
     color: var(--zuri-obsidian, #111111) !important;
     margin-bottom: 0.35rem !important;
 }
 
-div.wpforms-container-full.zgl-wpform .wpforms-form input[type="text"],
-div.wpforms-container-full.zgl-wpform .wpforms-form input[type="email"],
-div.wpforms-container-full.zgl-wpform .wpforms-form input[type="tel"],
-div.wpforms-container-full.zgl-wpform .wpforms-form input[type="number"],
-div.wpforms-container-full.zgl-wpform .wpforms-form input[type="date"],
-div.wpforms-container-full.zgl-wpform .wpforms-form select,
-div.wpforms-container-full.zgl-wpform .wpforms-form textarea {
+form.wpforms-form.zgl-wpform input[type="text"],
+form.wpforms-form.zgl-wpform input[type="email"],
+form.wpforms-form.zgl-wpform input[type="tel"],
+form.wpforms-form.zgl-wpform input[type="number"],
+form.wpforms-form.zgl-wpform input[type="date"],
+form.wpforms-form.zgl-wpform select,
+form.wpforms-form.zgl-wpform textarea {
     width: 100% !important;
+    max-width: 100% !important;
     border-radius: 0.5rem !important;
     border: 1px solid #D1D5DB !important;
     padding: 0.625rem 1rem !important;
@@ -382,28 +430,28 @@ div.wpforms-container-full.zgl-wpform .wpforms-form textarea {
     transition: border-color 0.2s ease, box-shadow 0.2s ease !important;
 }
 
-div.wpforms-container-full.zgl-wpform .wpforms-form input:focus,
-div.wpforms-container-full.zgl-wpform .wpforms-form select:focus,
-div.wpforms-container-full.zgl-wpform .wpforms-form textarea:focus {
+form.wpforms-form.zgl-wpform input:focus,
+form.wpforms-form.zgl-wpform select:focus,
+form.wpforms-form.zgl-wpform textarea:focus {
     outline: none !important;
     border-color: var(--zuri-gold, #C5A059) !important;
     box-shadow: 0 0 0 3px rgba(197, 160, 89, 0.18) !important;
 }
 
-div.wpforms-container-full.zgl-wpform .wpforms-form .wpforms-field-checkbox label.wpforms-field-label-inline {
+form.wpforms-form.zgl-wpform .wpforms-field-checkbox label.wpforms-field-label-inline {
     font-size: 0.75rem !important;
     color: #4B5563 !important;
     font-weight: 400 !important;
 }
 
-div.wpforms-container-full.zgl-wpform .wpforms-form .wpforms-field-checkbox a {
+form.wpforms-form.zgl-wpform .wpforms-field-checkbox a {
     color: var(--zuri-gold-dark, #9F7E3D) !important;
     font-weight: 700 !important;
     text-decoration: underline !important;
 }
 
-div.wpforms-container-full.zgl-wpform .wpforms-form button[type="submit"],
-div.wpforms-container-full.zgl-wpform .wpforms-form .zgl-wpform-submit {
+form.wpforms-form.zgl-wpform button[type="submit"],
+form.wpforms-form.zgl-wpform .zgl-wpform-submit {
     width: 100% !important;
     padding: 0.75rem 1.75rem !important;
     border-radius: 0.5rem !important;
@@ -417,8 +465,8 @@ div.wpforms-container-full.zgl-wpform .wpforms-form .zgl-wpform-submit {
     box-shadow: 0 4px 12px rgba(17, 17, 17, 0.12) !important;
 }
 
-div.wpforms-container-full.zgl-wpform .wpforms-form button[type="submit"]:hover,
-div.wpforms-container-full.zgl-wpform .wpforms-form .zgl-wpform-submit:hover {
+form.wpforms-form.zgl-wpform button[type="submit"]:hover,
+form.wpforms-form.zgl-wpform .zgl-wpform-submit:hover {
     background-color: var(--zuri-gold-light, #D4AF37) !important;
 }
 
@@ -504,9 +552,9 @@ div.wpforms-container-full.zgl-wpform .wpforms-form .zgl-wpform-submit:hover {
 
 /* ===================== RESPONSIVE WPFORMS & ELEMENTOR POLISH ===================== */
 @media screen and (max-width: 640px) {
-    div.wpforms-container-full.zgl-wpform .wpforms-form .wpforms-one-half,
-    div.wpforms-container-full.zgl-wpform .wpforms-form .wpforms-one-third,
-    div.wpforms-container-full.zgl-wpform .wpforms-form .wpforms-two-thirds {
+    form.wpforms-form.zgl-wpform .wpforms-one-half,
+    form.wpforms-form.zgl-wpform .wpforms-one-third,
+    form.wpforms-form.zgl-wpform .wpforms-two-thirds {
         width: 100% !important;
         float: none !important;
         margin-left: 0 !important;
@@ -520,13 +568,6 @@ div.wpforms-container-full.zgl-wpform .wpforms-form .zgl-wpform-submit:hover {
     .zuri-elementor-content .elementor-section.elementor-top-section {
         padding-left: 1rem !important;
         padding-right: 1rem !important;
-    }
-}
-
-@media screen and (min-width: 641px) and (max-width: 1024px) {
-    .zuri-elementor-content .elementor-section.elementor-top-section {
-        padding-left: 1.5rem !important;
-        padding-right: 1.5rem !important;
     }
 }
 

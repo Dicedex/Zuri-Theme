@@ -104,12 +104,12 @@ function zuri_get_wpforms_definitions() {
 			'prefix'      => 'ZK',
 			'submit_text' => 'Submit Zuri Kids Booking Request',
 			'fields'      => array(
-				'1' => array( 'id' => '1', 'type' => 'text', 'label' => 'Parent / Guardian Name', 'required' => '1', 'size' => 'large', 'css' => 'wpforms-one-half wpforms-first' ),
+				'1' => array( 'id' => '1', 'type' => 'text', 'label' => 'Parent / Guardian Name', 'required' => '1', 'size' => 'large', 'placeholder' => 'e.g., Lerato Mokoena', 'css' => 'wpforms-one-half wpforms-first' ),
 				'2' => array( 'id' => '2', 'type' => 'text', 'label' => 'Phone / WhatsApp', 'required' => '1', 'size' => 'large', 'placeholder' => '+27 82 XXX XXXX', 'css' => 'wpforms-one-half' ),
-				'3' => array( 'id' => '3', 'type' => 'email', 'label' => 'Email Address', 'required' => '1', 'size' => 'large', 'css' => 'wpforms-one-half wpforms-first' ),
-				'4' => array( 'id' => '4', 'type' => 'text', 'label' => "Child's Name", 'required' => '1', 'size' => 'large', 'css' => 'wpforms-one-half' ),
+				'3' => array( 'id' => '3', 'type' => 'email', 'label' => 'Email Address', 'required' => '1', 'size' => 'large', 'placeholder' => 'you@example.com', 'css' => 'wpforms-one-half wpforms-first' ),
+				'4' => array( 'id' => '4', 'type' => 'text', 'label' => "Child's Name", 'required' => '1', 'size' => 'large', 'placeholder' => 'e.g., Amahle Mokoena', 'css' => 'wpforms-one-half' ),
 				'5' => array( 'id' => '5', 'type' => 'text', 'label' => 'Age / Grade', 'required' => '1', 'size' => 'large', 'placeholder' => 'e.g., 8 yrs / Grade 3', 'css' => 'wpforms-one-half wpforms-first' ),
-				'6' => array( 'id' => '6', 'type' => 'text', 'label' => 'School Name', 'required' => '1', 'size' => 'large', 'css' => 'wpforms-one-half' ),
+				'6' => array( 'id' => '6', 'type' => 'text', 'label' => 'School Name', 'required' => '1', 'size' => 'large', 'placeholder' => 'e.g., Sandton Primary School', 'css' => 'wpforms-one-half' ),
 				'7' => array( 'id' => '7', 'type' => 'text', 'label' => 'Pickup & Drop-off Area', 'required' => '1', 'size' => 'large', 'placeholder' => 'Neighborhood, street, or landmark' ),
 				'8' => array(
 					'id'          => '8',
@@ -148,9 +148,9 @@ function zuri_get_wpforms_definitions() {
 			'prefix'      => 'ZL',
 			'submit_text' => 'Request Event Consultation',
 			'fields'      => array(
-				'1' => array( 'id' => '1', 'type' => 'text', 'label' => 'Full Name', 'required' => '1', 'size' => 'large', 'css' => 'wpforms-one-half wpforms-first' ),
-				'2' => array( 'id' => '2', 'type' => 'text', 'label' => 'Phone / WhatsApp', 'required' => '1', 'size' => 'large', 'css' => 'wpforms-one-half' ),
-				'3' => array( 'id' => '3', 'type' => 'email', 'label' => 'Email Address', 'required' => '1', 'size' => 'large', 'css' => 'wpforms-one-half wpforms-first' ),
+				'1' => array( 'id' => '1', 'type' => 'text', 'label' => 'Full Name', 'required' => '1', 'size' => 'large', 'placeholder' => 'e.g., Naledi Dlamini', 'css' => 'wpforms-one-half wpforms-first' ),
+				'2' => array( 'id' => '2', 'type' => 'text', 'label' => 'Phone / WhatsApp', 'required' => '1', 'size' => 'large', 'placeholder' => '+27 82 XXX XXXX', 'css' => 'wpforms-one-half' ),
+				'3' => array( 'id' => '3', 'type' => 'email', 'label' => 'Email Address', 'required' => '1', 'size' => 'large', 'placeholder' => 'you@example.com', 'css' => 'wpforms-one-half wpforms-first' ),
 				'4' => array(
 					'id'          => '4',
 					'type'        => 'select',
@@ -206,9 +206,9 @@ function zuri_get_wpforms_definitions() {
 			'prefix'      => 'ZR',
 			'submit_text' => 'Submit Floral Order Request',
 			'fields'      => array(
-				'1' => array( 'id' => '1', 'type' => 'text', 'label' => 'Full Name', 'required' => '1', 'size' => 'large', 'css' => 'wpforms-one-half wpforms-first' ),
-				'2' => array( 'id' => '2', 'type' => 'text', 'label' => 'Phone / WhatsApp', 'required' => '1', 'size' => 'large', 'css' => 'wpforms-one-half' ),
-				'3' => array( 'id' => '3', 'type' => 'email', 'label' => 'Email Address', 'required' => '1', 'size' => 'large', 'css' => 'wpforms-one-half wpforms-first' ),
+				'1' => array( 'id' => '1', 'type' => 'text', 'label' => 'Full Name', 'required' => '1', 'size' => 'large', 'placeholder' => 'e.g., Naledi Dlamini', 'css' => 'wpforms-one-half wpforms-first' ),
+				'2' => array( 'id' => '2', 'type' => 'text', 'label' => 'Phone / WhatsApp', 'required' => '1', 'size' => 'large', 'placeholder' => '+27 82 XXX XXXX', 'css' => 'wpforms-one-half' ),
+				'3' => array( 'id' => '3', 'type' => 'email', 'label' => 'Email Address', 'required' => '1', 'size' => 'large', 'placeholder' => 'you@example.com', 'css' => 'wpforms-one-half wpforms-first' ),
 				'4' => array(
 					'id'          => '4',
 					'type'        => 'select',
@@ -254,9 +254,9 @@ function zuri_get_wpforms_definitions() {
 			'prefix'      => 'ZSS',
 			'submit_text' => 'Book ZSS Shuttle',
 			'fields'      => array(
-				'1' => array( 'id' => '1', 'type' => 'text', 'label' => 'Full Name / Company', 'required' => '1', 'size' => 'large', 'css' => 'wpforms-one-half wpforms-first' ),
-				'2' => array( 'id' => '2', 'type' => 'text', 'label' => 'Phone / WhatsApp', 'required' => '1', 'size' => 'large', 'css' => 'wpforms-one-half' ),
-				'3' => array( 'id' => '3', 'type' => 'email', 'label' => 'Email Address', 'required' => '1', 'size' => 'large', 'css' => 'wpforms-one-half wpforms-first' ),
+				'1' => array( 'id' => '1', 'type' => 'text', 'label' => 'Full Name / Company', 'required' => '1', 'size' => 'large', 'placeholder' => 'e.g., Sipho Nkosi or Acme (Pty) Ltd', 'css' => 'wpforms-one-half wpforms-first' ),
+				'2' => array( 'id' => '2', 'type' => 'text', 'label' => 'Phone / WhatsApp', 'required' => '1', 'size' => 'large', 'placeholder' => '+27 82 XXX XXXX', 'css' => 'wpforms-one-half' ),
+				'3' => array( 'id' => '3', 'type' => 'email', 'label' => 'Email Address', 'required' => '1', 'size' => 'large', 'placeholder' => 'you@example.com', 'css' => 'wpforms-one-half wpforms-first' ),
 				'4' => array(
 					'id'          => '4',
 					'type'        => 'select',
@@ -272,8 +272,8 @@ function zuri_get_wpforms_definitions() {
 						'4' => array( 'label' => 'Event Shuttle', 'value' => '' ),
 					),
 				),
-				'5' => array( 'id' => '5', 'type' => 'text', 'label' => 'Pickup Location', 'required' => '1', 'size' => 'large', 'css' => 'wpforms-one-half wpforms-first' ),
-				'6' => array( 'id' => '6', 'type' => 'text', 'label' => 'Drop-off Location', 'required' => '1', 'size' => 'large', 'css' => 'wpforms-one-half' ),
+				'5' => array( 'id' => '5', 'type' => 'text', 'label' => 'Pickup Location', 'required' => '1', 'size' => 'large', 'placeholder' => 'e.g., OR Tambo Airport or Sandton', 'css' => 'wpforms-one-half wpforms-first' ),
+				'6' => array( 'id' => '6', 'type' => 'text', 'label' => 'Drop-off Location', 'required' => '1', 'size' => 'large', 'placeholder' => 'e.g., Rosebank Hotel or office address', 'css' => 'wpforms-one-half' ),
 				'7' => array( 'id' => '7', 'type' => 'text', 'label' => 'Date & Time', 'required' => '1', 'size' => 'large', 'placeholder' => 'YYYY-MM-DD HH:MM', 'css' => 'wpforms-one-third wpforms-first' ),
 				'8' => array( 'id' => '8', 'type' => 'number', 'label' => 'Passengers', 'required' => '1', 'size' => 'large', 'placeholder' => 'e.g., 6', 'css' => 'wpforms-one-third' ),
 				'9' => array(
@@ -298,11 +298,11 @@ function zuri_get_wpforms_definitions() {
 			'prefix'      => 'CT',
 			'submit_text' => 'Send Message',
 			'fields'      => array(
-				'1' => array( 'id' => '1', 'type' => 'text', 'label' => 'Full Name', 'required' => '1', 'size' => 'large', 'css' => 'wpforms-one-half wpforms-first' ),
-				'2' => array( 'id' => '2', 'type' => 'text', 'label' => 'Phone / WhatsApp', 'required' => '1', 'size' => 'large', 'css' => 'wpforms-one-half' ),
-				'3' => array( 'id' => '3', 'type' => 'email', 'label' => 'Email Address', 'required' => '1', 'size' => 'large' ),
-				'4' => array( 'id' => '4', 'type' => 'text', 'label' => 'Subject', 'required' => '1', 'size' => 'large' ),
-				'5' => array( 'id' => '5', 'type' => 'textarea', 'label' => 'Message', 'required' => '1', 'size' => 'large' ),
+				'1' => array( 'id' => '1', 'type' => 'text', 'label' => 'Full Name', 'required' => '1', 'size' => 'large', 'placeholder' => 'e.g., Thabo Khumalo', 'css' => 'wpforms-one-half wpforms-first' ),
+				'2' => array( 'id' => '2', 'type' => 'text', 'label' => 'Phone / WhatsApp', 'required' => '1', 'size' => 'large', 'placeholder' => '+27 82 XXX XXXX', 'css' => 'wpforms-one-half' ),
+				'3' => array( 'id' => '3', 'type' => 'email', 'label' => 'Email Address', 'required' => '1', 'size' => 'large', 'placeholder' => 'you@example.com' ),
+				'4' => array( 'id' => '4', 'type' => 'text', 'label' => 'Subject', 'required' => '1', 'size' => 'large', 'placeholder' => 'How can we help you?' ),
+				'5' => array( 'id' => '5', 'type' => 'textarea', 'label' => 'Message', 'required' => '1', 'size' => 'large', 'placeholder' => 'Write your message here...' ),
 				'6' => array( 'id' => '6', 'type' => 'checkbox', 'label' => 'Agreement', 'label_hide' => '1', 'required' => '1', 'choices' => $terms_choice ),
 			),
 		),

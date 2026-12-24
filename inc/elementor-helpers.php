@@ -87,13 +87,15 @@ function zuri_el_inner_section( $seed, $columns, $settings = array() ) {
  * @return array
  */
 function zuri_el_column( $seed, $size, $elements, $settings = array() ) {
+	$standard_sizes = array( 10, 16, 20, 25, 33, 50, 66, 75, 100 );
+	$inline_size    = in_array( (int) $size, $standard_sizes, true ) ? null : (int) $size;
 	return array(
 		'id'       => zuri_el_id( $seed ),
 		'elType'   => 'column',
 		'settings' => array_merge(
 			array(
 				'_column_size' => (int) $size,
-				'_inline_size' => null,
+				'_inline_size' => $inline_size,
 			),
 			$settings
 		),
@@ -503,7 +505,9 @@ function zuri_el_form_card_column( $seed, $heading, $subtitle, $form_type, $col_
 		$col_size,
 		array( $card_header, $card_body ),
 		array(
-			'padding' => zuri_el_dims( 0, 0, 0, 0, true ),
+			'_inline_size_tablet' => 100,
+			'_inline_size_mobile' => 100,
+			'padding'             => zuri_el_dims( 0, 0, 0, 0, true ),
 		)
 	);
 }

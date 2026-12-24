@@ -28,7 +28,7 @@ $zuri_hide_footer   = (bool) zuri_get_page_meta( 'hide_footer', false );
 <!-- ===================== FOOTER ===================== -->
 <footer class="bg-obsidian text-gray-300 border-t border-gold/30 mt-auto">
 	<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-		<div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+		<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
 			<!-- Brand Column -->
 			<div class="md:col-span-1">
 				<a href="<?php echo esc_url( home_url( '/' ) ); ?>" class="flex items-center gap-2.5 mb-3">

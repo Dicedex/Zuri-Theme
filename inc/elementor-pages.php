@@ -28,10 +28,10 @@ function zuri_get_elementor_template_for_slug( $slug ) {
 			$quick_btns = zuri_el_inner_section(
 				'home-qbtns',
 				array(
-					zuri_el_column( 'hqb-1', 25, array( zuri_el_button( 'hqb-b1', 'Zuri Kids', zuri_get_page_url( 'zuri-kids' ), '#C5A059', '#111111', array( 'align' => 'justify' ) ) ) ),
-					zuri_el_column( 'hqb-2', 25, array( zuri_el_button( 'hqb-b2', 'Zuri Luxe', zuri_get_page_url( 'zuri-luxe' ), 'rgba(255,255,255,0.12)', '#FFFFFF', array( 'align' => 'justify', 'border_border' => 'solid', 'border_width' => zuri_el_dims( 1, 1, 1, 1, true ), 'border_color' => '#C5A059' ) ) ) ),
-					zuri_el_column( 'hqb-3', 25, array( zuri_el_button( 'hqb-b3', 'Zuri Rose', zuri_get_page_url( 'zuri-rose' ), 'rgba(255,255,255,0.12)', '#FFFFFF', array( 'align' => 'justify', 'border_border' => 'solid', 'border_width' => zuri_el_dims( 1, 1, 1, 1, true ), 'border_color' => '#C5A059' ) ) ) ),
-					zuri_el_column( 'hqb-4', 25, array( zuri_el_button( 'hqb-b4', 'ZSS Shuttle', zuri_get_page_url( 'zss' ), 'rgba(255,255,255,0.12)', '#FFFFFF', array( 'align' => 'justify', 'border_border' => 'solid', 'border_width' => zuri_el_dims( 1, 1, 1, 1, true ), 'border_color' => '#C5A059' ) ) ) ),
+					zuri_el_column( 'hqb-1', 25, array( zuri_el_button( 'hqb-b1', 'Zuri Kids', zuri_get_page_url( 'zuri-kids' ), '#C5A059', '#111111', array( 'align' => 'justify' ) ) ), array( '_inline_size_tablet' => 50, '_inline_size_mobile' => 50 ) ),
+					zuri_el_column( 'hqb-2', 25, array( zuri_el_button( 'hqb-b2', 'Zuri Luxe', zuri_get_page_url( 'zuri-luxe' ), 'rgba(255,255,255,0.12)', '#FFFFFF', array( 'align' => 'justify', 'border_border' => 'solid', 'border_width' => zuri_el_dims( 1, 1, 1, 1, true ), 'border_color' => '#C5A059' ) ) ), array( '_inline_size_tablet' => 50, '_inline_size_mobile' => 50 ) ),
+					zuri_el_column( 'hqb-3', 25, array( zuri_el_button( 'hqb-b3', 'Zuri Rose', zuri_get_page_url( 'zuri-rose' ), 'rgba(255,255,255,0.12)', '#FFFFFF', array( 'align' => 'justify', 'border_border' => 'solid', 'border_width' => zuri_el_dims( 1, 1, 1, 1, true ), 'border_color' => '#C5A059' ) ) ), array( '_inline_size_tablet' => 50, '_inline_size_mobile' => 50 ) ),
+					zuri_el_column( 'hqb-4', 25, array( zuri_el_button( 'hqb-b4', 'ZSS Shuttle', zuri_get_page_url( 'zss' ), 'rgba(255,255,255,0.12)', '#FFFFFF', array( 'align' => 'justify', 'border_border' => 'solid', 'border_width' => zuri_el_dims( 1, 1, 1, 1, true ), 'border_color' => '#C5A059' ) ) ), array( '_inline_size_tablet' => 50, '_inline_size_mobile' => 50 ) ),
 				),
 				array(
 					'content_width' => array( 'unit' => 'px', 'size' => 720 ),
@@ -68,6 +68,8 @@ function zuri_get_elementor_template_for_slug( $slug ) {
 						zuri_el_button( 'hc-btn-' . $c[0], $c[4], zuri_get_page_url( $c[5] ), '#111111', '#FFFFFF', array( 'align' => 'justify' ) ),
 					),
 					array(
+						'_inline_size_tablet'   => 50,
+						'_inline_size_mobile'   => 100,
 						'background_background' => 'classic',
 						'background_color'      => '#FFFFFF',
 						'border_border'         => 'solid',
@@ -116,10 +118,10 @@ function zuri_get_elementor_template_for_slug( $slug ) {
 			$trust = zuri_el_section(
 				'home-trust',
 				array(
-					zuri_el_column( 'ht-1', 25, array( zuri_el_icon_box( 'ht-ib1', 'fas fa-shield-alt', 'Safety First', 'Vetted drivers, strict protocols, and reliable oversight.', 'top', array( 'title_color' => '#FFFFFF', 'description_color' => '#D1D5DB' ) ) ) ),
-					zuri_el_column( 'ht-2', 25, array( zuri_el_icon_box( 'ht-ib2', 'fas fa-crown', 'Excellence', 'High corporate standards across every touchpoint.', 'top', array( 'title_color' => '#FFFFFF', 'description_color' => '#D1D5DB' ) ) ) ),
-					zuri_el_column( 'ht-3', 25, array( zuri_el_icon_box( 'ht-ib3', 'fas fa-gem', 'Bespoke Quality', 'Tailored solutions built around your exact vision.', 'top', array( 'title_color' => '#FFFFFF', 'description_color' => '#D1D5DB' ) ) ) ),
-					zuri_el_column( 'ht-4', 25, array( zuri_el_icon_box( 'ht-ib4', 'fas fa-clock', 'Reliability', 'On-time execution you can count on every single day.', 'top', array( 'title_color' => '#FFFFFF', 'description_color' => '#D1D5DB' ) ) ) ),
+					zuri_el_column( 'ht-1', 25, array( zuri_el_icon_box( 'ht-ib1', 'fas fa-shield-alt', 'Safety First', 'Vetted drivers, strict protocols, and reliable oversight.', 'top', array( 'title_color' => '#FFFFFF', 'description_color' => '#D1D5DB' ) ) ), array( '_inline_size_tablet' => 50, '_inline_size_mobile' => 50 ) ),
+					zuri_el_column( 'ht-2', 25, array( zuri_el_icon_box( 'ht-ib2', 'fas fa-crown', 'Excellence', 'High corporate standards across every touchpoint.', 'top', array( 'title_color' => '#FFFFFF', 'description_color' => '#D1D5DB' ) ) ), array( '_inline_size_tablet' => 50, '_inline_size_mobile' => 50 ) ),
+					zuri_el_column( 'ht-3', 25, array( zuri_el_icon_box( 'ht-ib3', 'fas fa-gem', 'Bespoke Quality', 'Tailored solutions built around your exact vision.', 'top', array( 'title_color' => '#FFFFFF', 'description_color' => '#D1D5DB' ) ) ), array( '_inline_size_tablet' => 50, '_inline_size_mobile' => 50 ) ),
+					zuri_el_column( 'ht-4', 25, array( zuri_el_icon_box( 'ht-ib4', 'fas fa-clock', 'Reliability', 'On-time execution you can count on every single day.', 'top', array( 'title_color' => '#FFFFFF', 'description_color' => '#D1D5DB' ) ) ), array( '_inline_size_tablet' => 50, '_inline_size_mobile' => 50 ) ),
 				),
 				array(
 					'layout'                => 'boxed',
@@ -176,7 +178,13 @@ function zuri_get_elementor_template_for_slug( $slug ) {
 					zuri_el_icon_box( 'zk-f3', 'fas fa-home', 'Door-to-Door Reliability', 'Scheduled pickups straight from your gate to the school entrance and back.', 'left', array( 'background_background' => 'classic', 'background_color' => '#FFFFFF', 'padding' => zuri_el_dims( 16, 16, 16, 16, true ), 'border_border' => 'solid', 'border_width' => zuri_el_dims( 1, 1, 1, 1, true ), 'border_color' => '#E5E7EB', 'border_radius' => zuri_el_dims( 12, 12, 12, 12, true ) ) ),
 					zuri_el_image( 'zk-img', zuri_get_media_asset( 'zk_side' ), 'Zuri Kids Transport' ),
 				),
-				array( 'padding' => zuri_el_dims( 0, 24, 24, 0, false ) )
+				array(
+					'_inline_size_tablet' => 100,
+					'_inline_size_mobile' => 100,
+					'padding'             => zuri_el_dims( 0, 24, 24, 0, false ),
+					'padding_tablet'      => zuri_el_dims( 0, 0, 32, 0, false ),
+					'padding_mobile'      => zuri_el_dims( 0, 0, 24, 0, false ),
+				)
 			);
 
 			$right = zuri_el_form_card_column( 'zk-form', 'Zuri Kids Sign-Up & Booking Form', "Register your child's school route below for availability and pricing.", 'kids', 58 );
@@ -225,7 +233,13 @@ function zuri_get_elementor_template_for_slug( $slug ) {
 					zuri_el_icon_box( 'zl-s3', 'fas fa-star', 'Step 03 — Flawless Execution', 'Our on-site coordinators manage every detail so you enjoy every moment.', 'left', $step_style ),
 					zuri_el_image( 'zl-img', zuri_get_media_asset( 'zl_side' ), 'Luxury Event Table Setup' ),
 				),
-				array( 'padding' => zuri_el_dims( 0, 24, 24, 0, false ) )
+				array(
+					'_inline_size_tablet' => 100,
+					'_inline_size_mobile' => 100,
+					'padding'             => zuri_el_dims( 0, 24, 24, 0, false ),
+					'padding_tablet'      => zuri_el_dims( 0, 0, 32, 0, false ),
+					'padding_mobile'      => zuri_el_dims( 0, 0, 24, 0, false ),
+				)
 			);
 
 			$right = zuri_el_form_card_column( 'zl-form', 'Zuri Luxe Event Consultation Form', 'Share your event details and our lead coordinator will prepare a bespoke proposal.', 'luxe', 58 );
@@ -255,15 +269,15 @@ function zuri_get_elementor_template_for_slug( $slug ) {
 			$gal1 = zuri_el_inner_section(
 				'zr-gal-r1',
 				array(
-					zuri_el_column( 'zrg-1', 50, array( zuri_el_image( 'zrg-i1', zuri_get_media_asset( 'zr_gallery_1' ), 'Bouquet' ) ) ),
-					zuri_el_column( 'zrg-2', 50, array( zuri_el_image( 'zrg-i2', zuri_get_media_asset( 'zr_gallery_2' ), 'Wedding' ) ) ),
+					zuri_el_column( 'zrg-1', 50, array( zuri_el_image( 'zrg-i1', zuri_get_media_asset( 'zr_gallery_1' ), 'Bouquet' ) ), array( '_inline_size_tablet' => 50, '_inline_size_mobile' => 50 ) ),
+					zuri_el_column( 'zrg-2', 50, array( zuri_el_image( 'zrg-i2', zuri_get_media_asset( 'zr_gallery_2' ), 'Wedding' ) ), array( '_inline_size_tablet' => 50, '_inline_size_mobile' => 50 ) ),
 				)
 			);
 			$gal2 = zuri_el_inner_section(
 				'zr-gal-r2',
 				array(
-					zuri_el_column( 'zrg-3', 50, array( zuri_el_image( 'zrg-i3', zuri_get_media_asset( 'zr_gallery_3' ), 'Corporate' ) ) ),
-					zuri_el_column( 'zrg-4', 50, array( zuri_el_image( 'zrg-i4', zuri_get_media_asset( 'zr_gallery_4' ), 'Centerpiece' ) ) ),
+					zuri_el_column( 'zrg-3', 50, array( zuri_el_image( 'zrg-i3', zuri_get_media_asset( 'zr_gallery_3' ), 'Corporate' ) ), array( '_inline_size_tablet' => 50, '_inline_size_mobile' => 50 ) ),
+					zuri_el_column( 'zrg-4', 50, array( zuri_el_image( 'zrg-i4', zuri_get_media_asset( 'zr_gallery_4' ), 'Centerpiece' ) ), array( '_inline_size_tablet' => 50, '_inline_size_mobile' => 50 ) ),
 				)
 			);
 
@@ -277,7 +291,13 @@ function zuri_get_elementor_template_for_slug( $slug ) {
 					$gal1,
 					$gal2,
 				),
-				array( 'padding' => zuri_el_dims( 0, 24, 24, 0, false ) )
+				array(
+					'_inline_size_tablet' => 100,
+					'_inline_size_mobile' => 100,
+					'padding'             => zuri_el_dims( 0, 24, 24, 0, false ),
+					'padding_tablet'      => zuri_el_dims( 0, 0, 32, 0, false ),
+					'padding_mobile'      => zuri_el_dims( 0, 0, 24, 0, false ),
+				)
 			);
 
 			$right = zuri_el_form_card_column( 'zr-form', 'Zuri Rose Order & Quote Form', 'Tell us the occasion, palette, and delivery date for a tailored floral quote.', 'rose', 58 );
@@ -316,7 +336,13 @@ function zuri_get_elementor_template_for_slug( $slug ) {
 					zuri_el_icon_box( 'zss-f3', 'fas fa-users', 'Private Group Charters', 'Events, weddings, and conference logistics.', 'left', array( 'background_background' => 'classic', 'background_color' => '#FFFFFF', 'padding' => zuri_el_dims( 14, 16, 14, 16, false ), 'border_border' => 'solid', 'border_width' => zuri_el_dims( 1, 1, 1, 1, true ), 'border_color' => '#E5E7EB', 'border_radius' => zuri_el_dims( 12, 12, 12, 12, true ) ) ),
 					zuri_el_image( 'zss-img', zuri_get_media_asset( 'zss_side' ), 'ZSS Shuttle Fleet' ),
 				),
-				array( 'padding' => zuri_el_dims( 0, 24, 24, 0, false ) )
+				array(
+					'_inline_size_tablet' => 100,
+					'_inline_size_mobile' => 100,
+					'padding'             => zuri_el_dims( 0, 24, 24, 0, false ),
+					'padding_tablet'      => zuri_el_dims( 0, 0, 32, 0, false ),
+					'padding_mobile'      => zuri_el_dims( 0, 0, 24, 0, false ),
+				)
 			);
 
 			$right = zuri_el_form_card_column( 'zss-form', 'ZSS Shuttle Booking Form', 'Reserve your transfer or group charter and receive quick confirmation.', 'zss', 58 );
@@ -369,13 +395,22 @@ function zuri_get_elementor_template_for_slug( $slug ) {
 							zuri_el_text( 'as-p1', '<p>ZGL Holdings was founded on a simple promise: to bring corporate-grade reliability, warmth, and luxury craftsmanship to everyday and milestone services. Rather than juggling multiple uncoordinated providers, our clients trust one dedicated group.</p>', '#374151', 16 ),
 							zuri_el_text( 'as-p2', '<p>From safely transporting children with <strong>Zuri Kids</strong> and executives with <strong>ZSS</strong>, to designing unforgettable gatherings through <strong>Zuri Luxe</strong> and bespoke florals via <strong>Zuri Rose</strong>, every division shares the same commitment to punctuality, care, and attention to detail.</p>', '#374151', 16 ),
 						),
-						array( 'padding' => zuri_el_dims( 16, 28, 16, 0, false ) )
+						array(
+							'_inline_size_tablet' => 100,
+							'_inline_size_mobile' => 100,
+							'padding'             => zuri_el_dims( 16, 28, 16, 0, false ),
+							'padding_tablet'      => zuri_el_dims( 0, 0, 24, 0, false ),
+						)
 					),
 					zuri_el_column(
 						'as-right',
 						50,
 						array(
 							zuri_el_image( 'as-img', zuri_get_media_asset( 'about_img' ), 'About ZGL Holdings' ),
+						),
+						array(
+							'_inline_size_tablet' => 100,
+							'_inline_size_mobile' => 100,
 						)
 					),
 				),
@@ -396,6 +431,8 @@ function zuri_get_elementor_template_for_slug( $slug ) {
 							zuri_el_icon_box( 'amv-ib1', 'fas fa-bullseye', 'Our Mission', "To deliver dependable, safe, and elevated transport, floral, and event coordination services that simplify our clients' lives and celebrate their most important moments.", 'left' ),
 						),
 						array(
+							'_inline_size_tablet'   => 50,
+							'_inline_size_mobile'   => 100,
 							'background_background' => 'classic',
 							'background_color'      => '#FFFFFF',
 							'border_border'         => 'solid',
@@ -404,6 +441,7 @@ function zuri_get_elementor_template_for_slug( $slug ) {
 							'border_radius'         => zuri_el_dims( 16, 16, 16, 16, true ),
 							'padding'               => zuri_el_dims( 28, 28, 28, 28, true ),
 							'margin'                => zuri_el_dims( 0, 12, 16, 0, false ),
+							'margin_mobile'         => zuri_el_dims( 0, 0, 16, 0, false ),
 						)
 					),
 					zuri_el_column(
@@ -413,6 +451,8 @@ function zuri_get_elementor_template_for_slug( $slug ) {
 							zuri_el_icon_box( 'amv-ib2', 'fas fa-eye', 'Our Vision', "To be the region's most trusted multi-service holdings brand, recognized for integrity, timeless design, and world-class client care.", 'left' ),
 						),
 						array(
+							'_inline_size_tablet'   => 50,
+							'_inline_size_mobile'   => 100,
 							'background_background' => 'classic',
 							'background_color'      => '#FFFFFF',
 							'border_border'         => 'solid',
@@ -421,6 +461,7 @@ function zuri_get_elementor_template_for_slug( $slug ) {
 							'border_radius'         => zuri_el_dims( 16, 16, 16, 16, true ),
 							'padding'               => zuri_el_dims( 28, 28, 28, 28, true ),
 							'margin'                => zuri_el_dims( 0, 0, 16, 12, false ),
+							'margin_mobile'         => zuri_el_dims( 0, 0, 16, 0, false ),
 						)
 					),
 				),
@@ -468,6 +509,8 @@ function zuri_get_elementor_template_for_slug( $slug ) {
 					zuri_el_button( 'ct-wa', 'Chat on WhatsApp', 'https://wa.me/' . $whatsapp, '#C5A059', '#111111', array( 'align' => 'justify' ) ),
 				),
 				array(
+					'_inline_size_tablet'   => 100,
+					'_inline_size_mobile'   => 100,
 					'background_background' => 'classic',
 					'background_color'      => '#111111',
 					'border_border'         => 'solid',
@@ -476,6 +519,8 @@ function zuri_get_elementor_template_for_slug( $slug ) {
 					'border_radius'         => zuri_el_dims( 16, 16, 16, 16, true ),
 					'padding'               => zuri_el_dims( 32, 32, 32, 32, true ),
 					'margin'                => zuri_el_dims( 0, 20, 24, 0, false ),
+					'margin_tablet'         => zuri_el_dims( 0, 0, 28, 0, false ),
+					'margin_mobile'         => zuri_el_dims( 0, 0, 24, 0, false ),
 				)
 			);
 
