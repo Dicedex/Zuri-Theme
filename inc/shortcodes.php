@@ -74,7 +74,7 @@ function zuri_render_form( $type ) {
 					</div>
 					<div>
 						<label class="block text-sm font-bold text-obsidian mb-1"><?php esc_html_e( 'Phone / WhatsApp *', 'zuri-theme' ); ?></label>
-						<input type="tel" name="Phone / WhatsApp" required placeholder="+260 97X XXX XXX" class="zgl-input w-full px-4 py-2.5 rounded-lg border border-gray-300 text-sm" />
+						<input type="tel" name="Phone / WhatsApp" required placeholder="+27 82 XXX XXXX" class="zgl-input w-full px-4 py-2.5 rounded-lg border border-gray-300 text-sm" />
 					</div>
 				</div>
 				<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -409,7 +409,7 @@ function zuri_render_form( $type ) {
 					</div>
 					<div>
 						<label class="block text-sm font-bold text-obsidian mb-1.5"><?php esc_html_e( 'Phone / WhatsApp *', 'zuri-theme' ); ?></label>
-						<input type="tel" name="Phone / WhatsApp" required placeholder="+260 97X XXX XXX" class="zgl-input w-full px-4 py-2.5 rounded-lg border border-gray-300 text-sm" />
+						<input type="tel" name="Phone / WhatsApp" required placeholder="+27 82 XXX XXXX" class="zgl-input w-full px-4 py-2.5 rounded-lg border border-gray-300 text-sm" />
 					</div>
 				</div>
 				<div class="grid grid-cols-1 sm:grid-cols-2 gap-5">

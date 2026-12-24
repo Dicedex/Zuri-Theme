@@ -319,8 +319,43 @@ body.admin-bar .zuri-sticky-header {
 
 /* ===================== WPFORMS LUXURY STYLING ===================== */
 div.wpforms-container-full.zgl-wpform,
-div.wpforms-container.zgl-wpform {
+div.wpforms-container.zgl-wpform,
+div.wpforms-container-full.zgl-wpform .wpforms-form,
+div.wpforms-container-full.zgl-wpform .wpforms-form .wpforms-field-container,
+div.wpforms-container-full.zgl-wpform .wpforms-form .wpforms-submit-container {
+    width: 100% !important;
+    max-width: 100% !important;
     margin: 0 !important;
+    box-sizing: border-box !important;
+}
+
+div.wpforms-container-full.zgl-wpform .wpforms-form .wpforms-field {
+    max-width: 100% !important;
+    padding: 8px 0 !important;
+    box-sizing: border-box !important;
+}
+
+/* Override WPForms default 60% (medium) and 25% (small) field width limits */
+div.wpforms-container-full.zgl-wpform .wpforms-form .wpforms-field-small,
+div.wpforms-container-full.zgl-wpform .wpforms-form .wpforms-field-medium,
+div.wpforms-container-full.zgl-wpform .wpforms-form .wpforms-field-large {
+    width: 100% !important;
+    max-width: 100% !important;
+}
+
+/* Ensure form cards & shortcodes fill their full 7/12 column width inside Elementor */
+.zuri-elementor-content .elementor-widget-shortcode,
+.zuri-elementor-content .elementor-widget-shortcode .elementor-widget-container,
+.zuri-elementor-content .elementor-shortcode,
+.zuri-elementor-content .elementor-shortcode form {
+    width: 100%;
+    max-width: 100%;
+}
+
+.zuri-elementor-content .elementor-inner-section,
+.zuri-elementor-content .elementor-inner-section > .elementor-container {
+    width: 100% !important;
+    max-width: 100% !important;
 }
 
 div.wpforms-container-full.zgl-wpform .wpforms-form .wpforms-field-label {

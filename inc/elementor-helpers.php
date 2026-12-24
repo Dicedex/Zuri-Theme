@@ -461,6 +461,8 @@ function zuri_el_form_card_column( $seed, $heading, $subtitle, $form_type, $col_
 			),
 		),
 		array(
+			'layout'                => 'full_width',
+			'gap'                   => 'no',
 			'background_background' => 'classic',
 			'background_color'      => '#111111',
 			'border_border'         => 'solid',
@@ -485,6 +487,8 @@ function zuri_el_form_card_column( $seed, $heading, $subtitle, $form_type, $col_
 			),
 		),
 		array(
+			'layout'                => 'full_width',
+			'gap'                   => 'no',
 			'background_background' => 'classic',
 			'background_color'      => '#FFFFFF',
 			'border_border'         => 'solid',

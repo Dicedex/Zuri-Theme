@@ -17,8 +17,8 @@ if ( ! defined( 'ABSPATH' ) ) {
  * @return array|null Elementor sections array, or null if unknown slug.
  */
 function zuri_get_elementor_template_for_slug( $slug ) {
-	$phone    = zuri_get_option( 'zuri_phone', '+260 970 000 000' );
-	$whatsapp = preg_replace( '/\D+/', '', zuri_get_option( 'zuri_whatsapp_number', '260970000000' ) );
+	$phone    = zuri_get_option( 'zuri_phone', '+27 82 000 0000' );
+	$whatsapp = preg_replace( '/\D+/', '', zuri_get_option( 'zuri_whatsapp_number', '27820000000' ) );
 	$email    = zuri_get_option( 'zuri_email', 'hello@zglholdings.com' );
 	$hours    = zuri_get_option( 'zuri_hours', "Mon – Fri: 07:00 – 18:00\nSat: 08:00 – 14:00 (Events & Shuttles by booking)" );
 	$location = zuri_get_option( 'zuri_location', 'ZGL Holdings Head Office, Ndola, Zambia' );
