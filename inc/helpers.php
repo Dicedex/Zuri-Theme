@@ -40,7 +40,7 @@ function zuri_get_image_url( $key, $fallback_url = '' ) {
 }
 
 /**
- * Return the canonical list of the 9 ZGL Holdings pages.
+ * Return the canonical list of the 9 ZLG Holdings pages.
  *
  * @return array<string, array<string, string>>
  */
@@ -147,7 +147,7 @@ function zuri_register_elementor_locations( $elementor_theme_manager ) {
 add_action( 'elementor/theme/register_locations', 'zuri_register_elementor_locations' );
 
 /**
- * Resolve the permalink for a ZGL page slug, falling back gracefully.
+ * Resolve the permalink for a ZLG page slug, falling back gracefully.
  *
  * @param string $slug Page slug ('home', 'zuri-kids', etc.).
  * @return string URL.

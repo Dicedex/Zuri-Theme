@@ -18,7 +18,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 function zuri_get_menu_definitions() {
 	return array(
 		'primary' => array(
-			'name'  => 'ZGL Primary Menu',
+			'name'  => 'ZLG Primary Menu',
 			'items' => array(
 				array( 'slug' => 'home', 'title' => 'Home' ),
 				array( 'slug' => 'zuri-kids', 'title' => 'Zuri Kids' ),
@@ -30,7 +30,7 @@ function zuri_get_menu_definitions() {
 			),
 		),
 		'footer-divisions' => array(
-			'name'  => 'ZGL Footer — Divisions',
+			'name'  => 'ZLG Footer — Divisions',
 			'items' => array(
 				array( 'slug' => 'zuri-kids', 'title' => 'Zuri Kids — School Transport' ),
 				array( 'slug' => 'zuri-luxe', 'title' => 'Zuri Luxe — Events' ),
@@ -39,7 +39,7 @@ function zuri_get_menu_definitions() {
 			),
 		),
 		'footer-company' => array(
-			'name'  => 'ZGL Footer — Company',
+			'name'  => 'ZLG Footer — Company',
 			'items' => array(
 				array( 'slug' => 'home', 'title' => 'Home' ),
 				array( 'slug' => 'about', 'title' => 'About Us' ),
@@ -47,7 +47,7 @@ function zuri_get_menu_definitions() {
 			),
 		),
 		'footer-legal' => array(
-			'name'  => 'ZGL Footer — Legal',
+			'name'  => 'ZLG Footer — Legal',
 			'items' => array(
 				array( 'slug' => 'terms', 'title' => 'Terms & Conditions' ),
 				array( 'slug' => 'privacy', 'title' => 'Privacy Policy' ),
@@ -60,7 +60,7 @@ function zuri_get_menu_definitions() {
  * Create any missing menus, populate their page items, and assign them to theme locations.
  * Idempotent: skips already-populated menus unless $force is true.
  *
- * @param bool $force Rebuild items inside existing ZGL menus if true.
+ * @param bool $force Rebuild items inside existing ZLG menus if true.
  * @return int Number of menus created or rebuilt.
  */
 function zuri_create_and_assign_menus( $force = false ) {

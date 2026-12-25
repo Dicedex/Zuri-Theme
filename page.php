@@ -1,7 +1,7 @@
 <?php
 /**
  * Default template for standard WordPress pages.
- * Respects Elementor and per-page ZGL Page Settings (title banner, layout, sidebar).
+ * Respects Elementor and per-page ZLG Page Settings (title banner, layout, sidebar).
  *
  * @package Zuri-Theme
  */

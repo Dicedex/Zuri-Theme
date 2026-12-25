@@ -31,7 +31,7 @@ function zuri_has_seo_plugin() {
 function zuri_output_head_meta() {
 	$obsidian = sanitize_hex_color( zuri_get_option( 'zuri_color_obsidian', '#111111' ) ) ?: '#111111';
 	$gold     = sanitize_hex_color( zuri_get_option( 'zuri_color_gold_light', '#D4AF37' ) ) ?: '#D4AF37';
-	$brand    = zuri_get_option( 'zuri_brand_primary', 'ZGL' );
+	$brand    = zuri_get_option( 'zuri_brand_primary', 'ZLG' );
 	$letter   = strtoupper( substr( trim( $brand ?: 'Z' ), 0, 1 ) );
 
 	// Browser chrome color on mobile devices.
@@ -58,12 +58,12 @@ function zuri_output_head_meta() {
 
 	$site_name = get_bloginfo( 'name' );
 	if ( empty( $site_name ) ) {
-		$site_name = trim( zuri_get_option( 'zuri_brand_primary', 'ZGL' ) . ' ' . zuri_get_option( 'zuri_brand_accent', 'HOLDINGS' ) );
+		$site_name = trim( zuri_get_option( 'zuri_brand_primary', 'ZLG' ) . ' ' . zuri_get_option( 'zuri_brand_accent', 'HOLDINGS' ) );
 	}
 
 	$default_desc = zuri_get_option(
 		'zuri_meta_description',
-		'ZGL Holdings — safe school transport (Zuri Kids), luxury event coordination (Zuri Luxe), bespoke florals (Zuri Rose), and executive shuttle services (ZSS).'
+		'ZLG Holdings — safe school transport (Zuri Kids), luxury event coordination (Zuri Luxe), bespoke florals (Zuri Rose), and executive shuttle services (ZSS).'
 	);
 
 	if ( is_singular() && ! is_front_page() ) {

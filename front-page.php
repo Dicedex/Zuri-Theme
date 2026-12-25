@@ -1,6 +1,6 @@
 <?php
 /**
- * Front page template for ZGL Holdings (Home).
+ * Front page template for ZLG Holdings (Home).
  * Every section is editable via Appearance -> Customize -> Home Page Sections
  * OR rebuilt visually with Elementor.
  *
@@ -33,7 +33,7 @@ else :
 	$zuri_hero_badge   = zuri_get_option( 'zuri_home_hero_badge', 'Multi-Service Excellence' );
 	$zuri_hero_title   = zuri_get_option( 'zuri_home_hero_title', 'Refined Mobility, Bespoke Florals & Unforgettable' );
 	$zuri_hero_accent  = zuri_get_option( 'zuri_home_hero_accent', 'Experiences' );
-	$zuri_hero_sub     = zuri_get_option( 'zuri_home_hero_subtitle', 'Welcome to ZGL Holdings — home to four dedicated divisions delivering safe school transport, luxury event coordination, artisan floral arrangements, and executive shuttle services.' );
+	$zuri_hero_sub     = zuri_get_option( 'zuri_home_hero_subtitle', 'Welcome to ZLG Holdings — home to four dedicated divisions delivering safe school transport, luxury event coordination, artisan floral arrangements, and executive shuttle services.' );
 	$zuri_hero_img     = zuri_get_image_url( 'zuri_home_hero_image', 'https://picsum.photos/seed/zgl-luxury-corporate/1600/850' );
 	$zuri_hero_buttons = zuri_get_option( 'zuri_home_hero_buttons', true );
 
@@ -66,7 +66,7 @@ else :
 	<div class="relative bg-obsidian text-white overflow-hidden">
 		<img src="<?php echo esc_url( $zuri_hero_img ); ?>"
 			 alt="<?php echo esc_attr( get_bloginfo( 'name' ) ); ?>"
-			 onerror="this.src='https://placehold.co/1600x850/111111/C5A059?text=ZGL+Holdings'"
+			 onerror="this.src='https://placehold.co/1600x850/111111/C5A059?text=ZLG+Holdings'"
 			 class="absolute inset-0 w-full h-full object-cover opacity-50" />
 		<div class="hero-overlay relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-28 lg:py-32">
 			<div class="max-w-3xl">
@@ -141,7 +141,7 @@ else :
 	</div>
 
 	<?php if ( $zuri_show_trust ) : ?>
-		<!-- Why ZGL Holdings Trust Strip -->
+		<!-- Why ZLG Holdings Trust Strip -->
 		<div class="bg-obsidian text-white py-14 border-y border-gold/30">
 			<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 				<div class="grid grid-cols-2 lg:grid-cols-4 gap-8 text-center">

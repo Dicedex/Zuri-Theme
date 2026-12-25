@@ -105,7 +105,7 @@ function renderZglConfirmation(key, refCode, summaryMap) {
 				<span class="text-xl font-bold text-gold-light tracking-wider">${zglEscapeHtml(refCode)}</span>
 			</div>
 
-			<p class="text-sm text-gray-300">Thank you for choosing ZGL Holdings. Our team has logged your request and will contact you shortly.</p>
+			<p class="text-sm text-gray-300">Thank you for choosing ZLG Holdings. Our team has logged your request and will contact you shortly.</p>
 
 			<div class="bg-obsidian-light/80 rounded-lg p-4 border border-white/10">
 				<p class="text-xs uppercase tracking-widest text-gray-400 mb-2">Submission Summary</p>

@@ -22,9 +22,9 @@ if ( zuri_is_elementor_page() ) :
 	endwhile;
 else :
 	$zuri_eyebrow       = zuri_get_option( 'zuri_about_eyebrow', 'Who We Are' );
-	$zuri_title         = zuri_get_option( 'zuri_about_title', 'About ZGL Holdings' );
+	$zuri_title         = zuri_get_option( 'zuri_about_title', 'About ZLG Holdings' );
 	$zuri_heading       = zuri_get_option( 'zuri_about_heading', 'One Standard of Excellence' );
-	$zuri_p1            = zuri_get_option( 'zuri_about_p1', 'ZGL Holdings was founded on a simple promise: to bring corporate-grade reliability, warmth, and luxury craftsmanship to everyday and milestone services. Rather than juggling multiple uncoordinated providers, our clients trust one dedicated group.' );
+	$zuri_p1            = zuri_get_option( 'zuri_about_p1', 'ZLG Holdings was founded on a simple promise: to bring corporate-grade reliability, warmth, and luxury craftsmanship to everyday and milestone services. Rather than juggling multiple uncoordinated providers, our clients trust one dedicated group.' );
 	$zuri_p2            = zuri_get_option( 'zuri_about_p2', 'From safely transporting children with Zuri Kids and executives with ZSS, to designing unforgettable gatherings through Zuri Luxe and bespoke florals via Zuri Rose, every division shares the same commitment to punctuality, care, and attention to detail.' );
 	$zuri_img           = zuri_get_image_url( 'zuri_about_img', 'https://picsum.photos/seed/zgl-about-team/900/600' );
 	$zuri_mission_title = zuri_get_option( 'zuri_about_mission_title', 'Our Mission' );
@@ -52,7 +52,7 @@ else :
 			</div>
 			<img src="<?php echo esc_url( $zuri_img ); ?>"
 				 alt="<?php echo esc_attr( $zuri_title ); ?>"
-				 onerror="this.src='https://placehold.co/900x600/1C1C1C/D4AF37?text=ZGL+Holdings+Story'"
+				 onerror="this.src='https://placehold.co/900x600/1C1C1C/D4AF37?text=ZLG+Holdings+Story'"
 				 class="w-full h-80 object-cover rounded-2xl shadow-lg border border-gold/30" />
 		</div>
 

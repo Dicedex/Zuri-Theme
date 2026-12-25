@@ -179,7 +179,7 @@ function zuri_theme_customize_register( $wp_customize ) {
 		'zuri_meta_description',
 		'zuri_section_seo',
 		__( 'Default Meta Description', 'zuri-theme' ),
-		'ZGL Holdings — safe school transport (Zuri Kids), luxury event coordination (Zuri Luxe), bespoke florals (Zuri Rose), and executive shuttle services (ZSS).',
+		'ZLG Holdings — safe school transport (Zuri Kids), luxury event coordination (Zuri Luxe), bespoke florals (Zuri Rose), and executive shuttle services (ZSS).',
 		'textarea'
 	);
 	zuri_add_customizer_control(
@@ -210,7 +210,7 @@ function zuri_theme_customize_register( $wp_customize ) {
 			'panel' => 'zuri_panel_header_footer',
 		)
 	);
-	zuri_add_customizer_control( $wp_customize, 'zuri_brand_primary', 'zuri_section_header', __( 'Brand Name (White Part)', 'zuri-theme' ), 'ZGL', 'text' );
+	zuri_add_customizer_control( $wp_customize, 'zuri_brand_primary', 'zuri_section_header', __( 'Brand Name (White Part)', 'zuri-theme' ), 'ZLG', 'text' );
 	zuri_add_customizer_control( $wp_customize, 'zuri_brand_accent', 'zuri_section_header', __( 'Brand Name (Gold Part)', 'zuri-theme' ), 'HOLDINGS', 'text' );
 	zuri_add_customizer_control( $wp_customize, 'zuri_tagline', 'zuri_section_header', __( 'Header Tagline', 'zuri-theme' ), 'Excellence Across Every Division', 'text' );
 	zuri_add_customizer_control( $wp_customize, 'zuri_sticky_header', 'zuri_section_header', __( 'Enable Sticky Header', 'zuri-theme' ), true, 'checkbox' );
@@ -229,7 +229,7 @@ function zuri_theme_customize_register( $wp_customize ) {
 	zuri_add_customizer_control( $wp_customize, 'zuri_footer_col1_title', 'zuri_section_footer', __( 'Column 1 Heading', 'zuri-theme' ), 'Our Divisions', 'text' );
 	zuri_add_customizer_control( $wp_customize, 'zuri_footer_col2_title', 'zuri_section_footer', __( 'Column 2 Heading', 'zuri-theme' ), 'Company', 'text' );
 	zuri_add_customizer_control( $wp_customize, 'zuri_footer_col3_title', 'zuri_section_footer', __( 'Column 3 Heading', 'zuri-theme' ), 'Legal', 'text' );
-	zuri_add_customizer_control( $wp_customize, 'zuri_copyright', 'zuri_section_footer', __( 'Footer Copyright Text', 'zuri-theme' ), 'ZGL Holdings. All rights reserved.', 'text' );
+	zuri_add_customizer_control( $wp_customize, 'zuri_copyright', 'zuri_section_footer', __( 'Footer Copyright Text', 'zuri-theme' ), 'ZLG Holdings. All rights reserved.', 'text' );
 	zuri_add_customizer_control( $wp_customize, 'zuri_footer_credit', 'zuri_section_footer', __( 'Footer Right-Side Note', 'zuri-theme' ), 'Crafted with elegance in Gold, White & Black.', 'text' );
 
 	// Contact details.
@@ -250,12 +250,12 @@ function zuri_theme_customize_register( $wp_customize ) {
 		'text',
 		array( 'description' => __( 'Enter country code + number without + or leading 0 (e.g. 27821234567). Updates both the floating WhatsApp button and Contact page.', 'zuri-theme' ) )
 	);
-	zuri_add_customizer_control( $wp_customize, 'zuri_email', 'zuri_contact_section', __( 'Public Contact Email', 'zuri-theme' ), 'hello@zglholdings.com', 'email' );
+	zuri_add_customizer_control( $wp_customize, 'zuri_email', 'zuri_contact_section', __( 'Public Contact Email', 'zuri-theme' ), 'hello@zlgholdings.com', 'email' );
 	zuri_add_customizer_control( $wp_customize, 'zuri_notification_email', 'zuri_contact_section', __( 'Form Notification Email (blank = Public Email)', 'zuri-theme' ), '', 'email' );
 	zuri_add_customizer_control( $wp_customize, 'zuri_hours', 'zuri_contact_section', __( 'Operating Hours', 'zuri-theme' ), "Mon – Fri: 07:00 – 18:00\nSat: 08:00 – 14:00 (Events & Shuttles by booking)", 'textarea' );
-	zuri_add_customizer_control( $wp_customize, 'zuri_location', 'zuri_contact_section', __( 'Head Office Location', 'zuri-theme' ), 'ZGL Holdings Head Office, Ndola, Zambia', 'text' );
+	zuri_add_customizer_control( $wp_customize, 'zuri_location', 'zuri_contact_section', __( 'Head Office Location', 'zuri-theme' ), 'ZLG Holdings Head Office, Ndola, Zambia', 'text' );
 	zuri_add_customizer_control( $wp_customize, 'zuri_whatsapp_float_show', 'zuri_contact_section', __( 'Show Floating WhatsApp Button', 'zuri-theme' ), true, 'checkbox' );
-	zuri_add_customizer_control( $wp_customize, 'zuri_whatsapp_message', 'zuri_contact_section', __( 'WhatsApp Pre-filled Message', 'zuri-theme' ), 'Hello ZGL Holdings, I would like to inquire about your services.', 'text' );
+	zuri_add_customizer_control( $wp_customize, 'zuri_whatsapp_message', 'zuri_contact_section', __( 'WhatsApp Pre-filled Message', 'zuri-theme' ), 'Hello ZLG Holdings, I would like to inquire about your services.', 'text' );
 
 	// Social Media Links.
 	$wp_customize->add_section(
@@ -287,7 +287,7 @@ function zuri_theme_customize_register( $wp_customize ) {
 	zuri_add_customizer_control( $wp_customize, 'zuri_home_hero_badge', 'zuri_home_hero', __( 'Badge Text', 'zuri-theme' ), 'Multi-Service Excellence', 'text' );
 	zuri_add_customizer_control( $wp_customize, 'zuri_home_hero_title', 'zuri_home_hero', __( 'Headline', 'zuri-theme' ), 'Refined Mobility, Bespoke Florals & Unforgettable', 'text' );
 	zuri_add_customizer_control( $wp_customize, 'zuri_home_hero_accent', 'zuri_home_hero', __( 'Headline Gold Highlight Word', 'zuri-theme' ), 'Experiences', 'text' );
-	zuri_add_customizer_control( $wp_customize, 'zuri_home_hero_subtitle', 'zuri_home_hero', __( 'Subtitle', 'zuri-theme' ), 'Welcome to ZGL Holdings — home to four dedicated divisions delivering safe school transport, luxury event coordination, artisan floral arrangements, and executive shuttle services.', 'textarea' );
+	zuri_add_customizer_control( $wp_customize, 'zuri_home_hero_subtitle', 'zuri_home_hero', __( 'Subtitle', 'zuri-theme' ), 'Welcome to ZLG Holdings — home to four dedicated divisions delivering safe school transport, luxury event coordination, artisan floral arrangements, and executive shuttle services.', 'textarea' );
 	zuri_add_customizer_control( $wp_customize, 'zuri_home_hero_image', 'zuri_home_hero', __( 'Hero Background Image', 'zuri-theme' ), 'https://picsum.photos/seed/zgl-luxury-corporate/1600/850', 'image' );
 	zuri_add_customizer_control( $wp_customize, 'zuri_home_hero_buttons', 'zuri_home_hero', __( 'Show Division Quick-Jump Buttons', 'zuri-theme' ), true, 'checkbox' );
 
@@ -388,9 +388,9 @@ function zuri_theme_customize_register( $wp_customize ) {
 	// About.
 	$wp_customize->add_section( 'zuri_page_about', array( 'title' => __( 'About Page', 'zuri-theme' ), 'panel' => 'zuri_panel_pages' ) );
 	zuri_add_customizer_control( $wp_customize, 'zuri_about_eyebrow', 'zuri_page_about', __( 'Banner Eyebrow', 'zuri-theme' ), 'Who We Are', 'text' );
-	zuri_add_customizer_control( $wp_customize, 'zuri_about_title', 'zuri_page_about', __( 'Banner Title', 'zuri-theme' ), 'About ZGL Holdings', 'text' );
+	zuri_add_customizer_control( $wp_customize, 'zuri_about_title', 'zuri_page_about', __( 'Banner Title', 'zuri-theme' ), 'About ZLG Holdings', 'text' );
 	zuri_add_customizer_control( $wp_customize, 'zuri_about_heading', 'zuri_page_about', __( 'Story Heading', 'zuri-theme' ), 'One Standard of Excellence', 'text' );
-	zuri_add_customizer_control( $wp_customize, 'zuri_about_p1', 'zuri_page_about', __( 'Story Paragraph 1', 'zuri-theme' ), 'ZGL Holdings was founded on a simple promise: to bring corporate-grade reliability, warmth, and luxury craftsmanship to everyday and milestone services. Rather than juggling multiple uncoordinated providers, our clients trust one dedicated group.', 'textarea' );
+	zuri_add_customizer_control( $wp_customize, 'zuri_about_p1', 'zuri_page_about', __( 'Story Paragraph 1', 'zuri-theme' ), 'ZLG Holdings was founded on a simple promise: to bring corporate-grade reliability, warmth, and luxury craftsmanship to everyday and milestone services. Rather than juggling multiple uncoordinated providers, our clients trust one dedicated group.', 'textarea' );
 	zuri_add_customizer_control( $wp_customize, 'zuri_about_p2', 'zuri_page_about', __( 'Story Paragraph 2', 'zuri-theme' ), 'From safely transporting children with Zuri Kids and executives with ZSS, to designing unforgettable gatherings through Zuri Luxe and bespoke florals via Zuri Rose, every division shares the same commitment to punctuality, care, and attention to detail.', 'textarea' );
 	zuri_add_customizer_control( $wp_customize, 'zuri_about_img', 'zuri_page_about', __( 'Story Image', 'zuri-theme' ), 'https://picsum.photos/seed/zgl-about-team/900/600', 'image' );
 	zuri_add_customizer_control( $wp_customize, 'zuri_about_mission_title', 'zuri_page_about', __( 'Mission Title', 'zuri-theme' ), 'Our Mission', 'text' );
@@ -401,7 +401,7 @@ function zuri_theme_customize_register( $wp_customize ) {
 	// Contact.
 	$wp_customize->add_section( 'zuri_page_contact', array( 'title' => __( 'Contact Page', 'zuri-theme' ), 'panel' => 'zuri_panel_pages' ) );
 	zuri_add_customizer_control( $wp_customize, 'zuri_contact_eyebrow', 'zuri_page_contact', __( 'Banner Eyebrow', 'zuri-theme' ), 'Get In Touch', 'text' );
-	zuri_add_customizer_control( $wp_customize, 'zuri_contact_title', 'zuri_page_contact', __( 'Banner Title', 'zuri-theme' ), 'Contact ZGL Holdings', 'text' );
+	zuri_add_customizer_control( $wp_customize, 'zuri_contact_title', 'zuri_page_contact', __( 'Banner Title', 'zuri-theme' ), 'Contact ZLG Holdings', 'text' );
 	zuri_add_customizer_control( $wp_customize, 'zuri_contact_channels_title', 'zuri_page_contact', __( 'Channels Card Heading', 'zuri-theme' ), 'Direct Channels', 'text' );
 	zuri_add_customizer_control( $wp_customize, 'zuri_contact_form_title', 'zuri_page_contact', __( 'Form Heading', 'zuri-theme' ), 'Send a Message', 'text' );
 	zuri_add_customizer_control( $wp_customize, 'zuri_contact_form_sub', 'zuri_page_contact', __( 'Form Subtitle', 'zuri-theme' ), 'We typically respond within one business day.', 'text' );

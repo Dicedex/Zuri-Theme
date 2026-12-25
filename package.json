@@ -2,7 +2,7 @@
   "name": "zuri-theme",
   "private": true,
   "version": "1.0.0",
-  "description": "Local Tailwind CSS build setup for Zuri-Theme (ZGL Holdings).",
+  "description": "Local Tailwind CSS build setup for Zuri-Theme (ZLG Holdings).",
   "scripts": {
     "build:css": "tailwindcss -i ./assets/css/tailwind-input.css -o ./assets/css/tailwind.min.css --minify",
     "watch:css": "tailwindcss -i ./assets/css/tailwind-input.css -o ./assets/css/tailwind.min.css --watch"

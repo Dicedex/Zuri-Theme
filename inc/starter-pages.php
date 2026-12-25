@@ -1,6 +1,6 @@
 <?php
 /**
- * Automatic creation of the 9 ZGL Holdings pages plus an Astra/Kadence-style
+ * Automatic creation of the 9 ZLG Holdings pages plus an Astra/Kadence-style
  * Appearance -> Zuri Theme Setup hub that manages:
  *  - All 9 Site Pages (with editable Gutenberg legal content)
  *  - Starter Media Library imports (wp-content/uploads/)
@@ -26,7 +26,7 @@ function zuri_get_default_terms_content() {
 <h2>1. General Bookings</h2>
 <!-- /wp:heading -->
 <!-- wp:paragraph -->
-<p>Submitting an inquiry or booking form on this website constitutes a request for service availability and pricing. A booking is only confirmed once ZGL Holdings issues written confirmation and any required deposit is received.</p>
+<p>Submitting an inquiry or booking form on this website constitutes a request for service availability and pricing. A booking is only confirmed once ZLG Holdings issues written confirmation and any required deposit is received.</p>
 <!-- /wp:paragraph -->
 <!-- wp:heading {"level":2} -->
 <h2>2. Cancellations &amp; Refunds</h2>
@@ -55,7 +55,7 @@ HTML;
  * @return string
  */
 function zuri_get_default_privacy_content() {
-	$email = esc_html( zuri_get_option( 'zuri_email', 'hello@zglholdings.com' ) );
+	$email = esc_html( zuri_get_option( 'zuri_email', 'hello@zlgholdings.com' ) );
 	return <<<HTML
 <!-- wp:heading {"level":2} -->
 <h2>1. Data We Collect</h2>
@@ -85,7 +85,7 @@ HTML;
 }
 
 /**
- * Create any missing pages among the 9 ZGL Holdings pages, assign Home as front page,
+ * Create any missing pages among the 9 ZLG Holdings pages, assign Home as front page,
  * and wire default menus / WPForms / Elementor safely when available.
  *
  * @return int Number of newly created pages.
@@ -211,7 +211,7 @@ function zuri_render_theme_setup_page() {
 			);
 		} elseif ( 'pages' === $action ) {
 			$count     = zuri_theme_create_default_pages();
-			$notices[] = $count ? sprintf( '%d missing page(s) created and configured.', $count ) : 'All 9 ZGL Holdings pages already exist.';
+			$notices[] = $count ? sprintf( '%d missing page(s) created and configured.', $count ) : 'All 9 ZLG Holdings pages already exist.';
 		} elseif ( 'media' === $action ) {
 			$m         = zuri_import_starter_media();
 			$notices[] = sprintf( 'Media Library import finished: %d imported, %d already present, %d failed.', $m['imported'], $m['existing'], $m['failed'] );
@@ -230,7 +230,7 @@ function zuri_render_theme_setup_page() {
 			$notices[] = $w['active'] ? sprintf( '%d WPForms form(s) rebuilt with theme defaults.', $w['created'] ) : 'WPForms is not active yet.';
 		} elseif ( 'el_populate' === $action ) {
 			$count     = zuri_seed_all_elementor_pages( false );
-			$notices[] = $count ? sprintf( 'Populated Elementor layout on %d empty page(s).', $count ) : 'All existing ZGL pages already have Elementor content.';
+			$notices[] = $count ? sprintf( 'Populated Elementor layout on %d empty page(s).', $count ) : 'All existing ZLG pages already have Elementor content.';
 		} elseif ( 'el_reset' === $action ) {
 			$count     = zuri_seed_all_elementor_pages( true );
 			$notices[] = sprintf( 'Reset %d page(s) to the starter Elementor designs (using Media Library images).', $count );
@@ -257,7 +257,7 @@ function zuri_render_theme_setup_page() {
 		<?php if ( ! $wpf_active ) : ?>
 			<div class="notice notice-warning"><p>
 				<strong><?php esc_html_e( 'WPForms not detected:', 'zuri-theme' ); ?></strong>
-				<?php esc_html_e( 'The theme is currently using its built-in fallback AJAX forms (saved in ZGL Inquiries). To edit all 6 forms visually in WPForms,', 'zuri-theme' ); ?>
+				<?php esc_html_e( 'The theme is currently using its built-in fallback AJAX forms (saved in ZLG Inquiries). To edit all 6 forms visually in WPForms,', 'zuri-theme' ); ?>
 				<a href="<?php echo esc_url( admin_url( 'plugin-install.php?s=wpforms+lite&tab=search&type=term' ) ); ?>"><strong><?php esc_html_e( 'install & activate WPForms Lite', 'zuri-theme' ); ?></strong></a>,
 				<?php esc_html_e( 'then return here and click Create / Sync WPForms.', 'zuri-theme' ); ?>
 			</p></div>
@@ -287,7 +287,7 @@ function zuri_render_theme_setup_page() {
 			<?php if ( $wpf_active ) : ?>
 				<a class="button" href="<?php echo esc_url( admin_url( 'admin.php?page=wpforms-overview' ) ); ?>"><?php esc_html_e( 'WPForms', 'zuri-theme' ); ?></a>
 			<?php endif; ?>
-			<a class="button" href="<?php echo esc_url( admin_url( 'edit.php?post_type=zgl_inquiry' ) ); ?>"><?php esc_html_e( 'Fallback ZGL Inquiries', 'zuri-theme' ); ?></a>
+			<a class="button" href="<?php echo esc_url( admin_url( 'edit.php?post_type=zgl_inquiry' ) ); ?>"><?php esc_html_e( 'Fallback ZLG Inquiries', 'zuri-theme' ); ?></a>
 		</div>
 
 		<!-- Media Library Status -->
@@ -386,7 +386,7 @@ function zuri_render_theme_setup_page() {
 				<button type="submit" class="button"><?php esc_html_e( 'Create / Sync WPForms', 'zuri-theme' ); ?></button>
 			</form>
 			<?php if ( $wpf_active ) : ?>
-				<form method="post" onsubmit="return confirm('Reset all 6 WPForms forms back to the default ZGL fields and notifications?');">
+				<form method="post" onsubmit="return confirm('Reset all 6 WPForms forms back to the default ZLG fields and notifications?');">
 					<?php wp_nonce_field( 'zuri_setup_action', 'zuri_setup_nonce' ); ?>
 					<input type="hidden" name="zuri_action" value="wpforms_reset" />
 					<button type="submit" class="button"><?php esc_html_e( 'Reset WPForms to Defaults', 'zuri-theme' ); ?></button>
@@ -452,7 +452,7 @@ function zuri_render_theme_setup_page() {
 				<input type="hidden" name="zuri_action" value="el_populate" />
 				<button type="submit" class="button"><?php esc_html_e( 'Populate Empty Elementor Layouts', 'zuri-theme' ); ?></button>
 			</form>
-			<form method="post" onsubmit="return confirm('Reset ALL 9 ZGL pages to the starter Elementor designs (with local Media Library images)? Any custom Elementor edits on those 9 pages will be replaced.');">
+			<form method="post" onsubmit="return confirm('Reset ALL 9 ZLG pages to the starter Elementor designs (with local Media Library images)? Any custom Elementor edits on those 9 pages will be replaced.');">
 				<?php wp_nonce_field( 'zuri_setup_action', 'zuri_setup_nonce' ); ?>
 				<input type="hidden" name="zuri_action" value="el_reset" />
 				<button type="submit" class="button"><?php esc_html_e( 'Reset All 9 Elementor Layouts', 'zuri-theme' ); ?></button>

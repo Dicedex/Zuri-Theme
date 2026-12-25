@@ -1,6 +1,6 @@
 <?php
 /**
- * ZGL Inquiries Custom Post Type, admin UI, and AJAX form submission handler.
+ * ZLG Inquiries Custom Post Type, admin UI, and AJAX form submission handler.
  *
  * @package Zuri-Theme
  */
@@ -17,9 +17,9 @@ function zuri_register_inquiry_cpt() {
 		'zgl_inquiry',
 		array(
 			'labels' => array(
-				'name'          => __( 'ZGL Inquiries', 'zuri-theme' ),
+				'name'          => __( 'ZLG Inquiries', 'zuri-theme' ),
 				'singular_name' => __( 'Inquiry', 'zuri-theme' ),
-				'menu_name'     => __( 'ZGL Inquiries', 'zuri-theme' ),
+				'menu_name'     => __( 'ZLG Inquiries', 'zuri-theme' ),
 				'all_items'     => __( 'All Inquiries', 'zuri-theme' ),
 				'view_item'     => __( 'View Inquiry', 'zuri-theme' ),
 				'search_items'  => __( 'Search Inquiries', 'zuri-theme' ),
@@ -42,7 +42,7 @@ function zuri_register_inquiry_cpt() {
 add_action( 'init', 'zuri_register_inquiry_cpt' );
 
 /**
- * Customize admin list table columns for ZGL Inquiries.
+ * Customize admin list table columns for ZLG Inquiries.
  *
  * @param array $columns Default columns.
  * @return array
@@ -60,7 +60,7 @@ function zuri_inquiry_columns( $columns ) {
 add_filter( 'manage_zgl_inquiry_posts_columns', 'zuri_inquiry_columns' );
 
 /**
- * Render custom column values for ZGL Inquiries.
+ * Render custom column values for ZLG Inquiries.
  *
  * @param string $column  Column key.
  * @param int    $post_id Post ID.
@@ -101,7 +101,7 @@ function zuri_inquiry_add_meta_box() {
 add_action( 'add_meta_boxes', 'zuri_inquiry_add_meta_box' );
 
 /**
- * Render meta box content for a single ZGL Inquiry.
+ * Render meta box content for a single ZLG Inquiry.
  *
  * @param WP_Post $post Current post.
  */
@@ -124,7 +124,7 @@ function zuri_inquiry_render_meta_box( $post ) {
 }
 
 /**
- * Handle AJAX submission for all ZGL Holdings booking and inquiry forms.
+ * Handle AJAX submission for all ZLG Holdings booking and inquiry forms.
  */
 function zuri_handle_ajax_form_submission() {
 	check_ajax_referer( 'zgl_form_nonce', 'nonce' );
@@ -176,7 +176,7 @@ function zuri_handle_ajax_form_submission() {
 	}
 
 	$random_num = wp_rand( 1000, 9999 );
-	$ref_code   = sprintf( '#ZGL-%s-%d', $prefix, $random_num );
+	$ref_code   = sprintf( '#ZLG-%s-%d', $prefix, $random_num );
 
 	$client_name = '';
 	foreach ( array( 'Full Name', 'Parent/Guardian Name', 'Full Name / Company' ) as $name_key ) {

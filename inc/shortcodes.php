@@ -37,7 +37,7 @@ function zuri_render_terms_checkbox( $suffix = '.' ) {
 }
 
 /**
- * Render a ZGL Holdings AJAX booking or inquiry form by type.
+ * Render a ZLG Holdings AJAX booking or inquiry form by type.
  *
  * @param string $type Form type: 'home', 'kids', 'luxe', 'rose', 'zss', or 'contact'.
  * @return string HTML markup.
@@ -464,3 +464,4 @@ function zuri_form_shortcode( $atts ) {
 	return zuri_render_form( $atts['type'] );
 }
 add_shortcode( 'zgl_form', 'zuri_form_shortcode' );
+add_shortcode( 'zlg_form', 'zuri_form_shortcode' );

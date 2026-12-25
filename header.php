@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-$zuri_brand_primary = zuri_get_option( 'zuri_brand_primary', 'ZGL' );
+$zuri_brand_primary = zuri_get_option( 'zuri_brand_primary', 'ZLG' );
 $zuri_brand_accent  = zuri_get_option( 'zuri_brand_accent', 'HOLDINGS' );
 $zuri_tagline       = zuri_get_option( 'zuri_tagline', 'Excellence Across Every Division' );
 $zuri_sticky        = zuri_get_option( 'zuri_sticky_header', true );

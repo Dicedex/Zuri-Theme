@@ -1,6 +1,6 @@
 <?php
 /**
- * Astra/Kadence-style per-page & per-post layout meta box ("ZGL Page Settings").
+ * Astra/Kadence-style per-page & per-post layout meta box ("ZLG Page Settings").
  *
  * Allows disabling the header, footer, or title banner, toggling the sidebar,
  * and choosing container width on any individual page or post.
@@ -30,13 +30,13 @@ function zuri_get_page_meta( $key, $default = '', $post_id = null ) {
 }
 
 /**
- * Register the ZGL Page Settings meta box on pages and posts.
+ * Register the ZLG Page Settings meta box on pages and posts.
  */
 function zuri_add_page_settings_meta_box() {
 	foreach ( array( 'page', 'post' ) as $screen ) {
 		add_meta_box(
 			'zuri_page_settings',
-			__( 'ZGL Page Settings', 'zuri-theme' ),
+			__( 'ZLG Page Settings', 'zuri-theme' ),
 			'zuri_render_page_settings_meta_box',
 			$screen,
 			'side',
@@ -47,7 +47,7 @@ function zuri_add_page_settings_meta_box() {
 add_action( 'add_meta_boxes', 'zuri_add_page_settings_meta_box' );
 
 /**
- * Render the ZGL Page Settings side meta box.
+ * Render the ZLG Page Settings side meta box.
  *
  * @param WP_Post $post Current post object.
  */
@@ -87,7 +87,7 @@ function zuri_render_page_settings_meta_box( $post ) {
 }
 
 /**
- * Save ZGL Page Settings meta values safely.
+ * Save ZLG Page Settings meta values safely.
  *
  * @param int $post_id Post ID being saved.
  */

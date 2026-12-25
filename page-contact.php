@@ -22,15 +22,15 @@ if ( zuri_is_elementor_page() ) :
 	endwhile;
 else :
 	$zuri_eyebrow        = zuri_get_option( 'zuri_contact_eyebrow', 'Get In Touch' );
-	$zuri_title          = zuri_get_option( 'zuri_contact_title', 'Contact ZGL Holdings' );
+	$zuri_title          = zuri_get_option( 'zuri_contact_title', 'Contact ZLG Holdings' );
 	$zuri_channels_title = zuri_get_option( 'zuri_contact_channels_title', 'Direct Channels' );
 	$zuri_form_title     = zuri_get_option( 'zuri_contact_form_title', 'Send a Message' );
 	$zuri_form_sub       = zuri_get_option( 'zuri_contact_form_sub', 'We typically respond within one business day.' );
 	$zuri_phone          = zuri_get_option( 'zuri_phone', '+27 82 000 0000' );
 	$zuri_whatsapp       = preg_replace( '/\D+/', '', zuri_get_option( 'zuri_whatsapp_number', '27820000000' ) );
-	$zuri_email          = zuri_get_option( 'zuri_email', 'hello@zglholdings.com' );
+	$zuri_email          = zuri_get_option( 'zuri_email', 'hello@zlgholdings.com' );
 	$zuri_hours          = zuri_get_option( 'zuri_hours', "Mon – Fri: 07:00 – 18:00\nSat: 08:00 – 14:00 (Events & Shuttles by booking)" );
-	$zuri_location       = zuri_get_option( 'zuri_location', 'ZGL Holdings Head Office, Ndola, Zambia' );
+	$zuri_location       = zuri_get_option( 'zuri_location', 'ZLG Holdings Head Office, Ndola, Zambia' );
 	$zuri_hide_title     = (bool) zuri_get_page_meta( 'hide_title', false );
 	?>
 

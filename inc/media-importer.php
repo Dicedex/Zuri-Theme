@@ -12,7 +12,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /**
- * Canonical manifest of starter images used across ZGL Holdings.
+ * Canonical manifest of starter images used across ZLG Holdings.
  *
  * @return array<string, array<string, string>>
  */
@@ -21,8 +21,8 @@ function zuri_get_media_manifest() {
 		'home_hero' => array(
 			'url'      => 'https://picsum.photos/seed/zgl-luxury-corporate/1600/850',
 			'filename' => 'zgl-home-hero.jpg',
-			'title'    => 'ZGL Holdings — Home Hero',
-			'alt'      => 'ZGL Holdings Corporate Luxury',
+			'title'    => 'ZLG Holdings — Home Hero',
+			'alt'      => 'ZLG Holdings Corporate Luxury',
 			'mod'      => 'zuri_home_hero_image',
 		),
 		'card_1' => array(
@@ -133,8 +133,8 @@ function zuri_get_media_manifest() {
 		'about_img' => array(
 			'url'      => 'https://picsum.photos/seed/zgl-about-team/900/600',
 			'filename' => 'zgl-about-story.jpg',
-			'title'    => 'ZGL Holdings — About Story',
-			'alt'      => 'About ZGL Holdings',
+			'title'    => 'ZLG Holdings — About Story',
+			'alt'      => 'About ZLG Holdings',
 			'mod'      => 'zuri_about_img',
 		),
 	);

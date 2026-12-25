@@ -2,7 +2,7 @@
 /**
  * Template Name: Elementor Full Width
  *
- * Renders the ZGL Holdings header and footer with a clean full-width
+ * Renders the ZLG Holdings header and footer with a clean full-width
  * content area designed for Elementor drag-and-drop layouts.
  *
  * @package Zuri-Theme

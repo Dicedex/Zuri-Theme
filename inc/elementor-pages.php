@@ -1,6 +1,6 @@
 <?php
 /**
- * Builds and seeds native, fully-editable Elementor layouts for all 9 ZGL Holdings pages
+ * Builds and seeds native, fully-editable Elementor layouts for all 9 ZLG Holdings pages
  * so clicking "Edit with Elementor" ALWAYS shows the complete designed page (never blank!).
  *
  * @package Zuri-Theme
@@ -19,9 +19,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 function zuri_get_elementor_template_for_slug( $slug ) {
 	$phone    = zuri_get_option( 'zuri_phone', '+27 82 000 0000' );
 	$whatsapp = preg_replace( '/\D+/', '', zuri_get_option( 'zuri_whatsapp_number', '27820000000' ) );
-	$email    = zuri_get_option( 'zuri_email', 'hello@zglholdings.com' );
+	$email    = zuri_get_option( 'zuri_email', 'hello@zlgholdings.com' );
 	$hours    = zuri_get_option( 'zuri_hours', "Mon – Fri: 07:00 – 18:00\nSat: 08:00 – 14:00 (Events & Shuttles by booking)" );
-	$location = zuri_get_option( 'zuri_location', 'ZGL Holdings Head Office, Ndola, Zambia' );
+	$location = zuri_get_option( 'zuri_location', 'ZLG Holdings Head Office, Ndola, Zambia' );
 
 	switch ( $slug ) {
 		case 'home':
@@ -43,7 +43,7 @@ function zuri_get_elementor_template_for_slug( $slug ) {
 				'home-hero',
 				'Multi-Service Excellence',
 				'Refined Mobility, Bespoke Florals &amp; Unforgettable <span style="color:#D4AF37;">Experiences</span>',
-				'Welcome to ZGL Holdings — home to four dedicated divisions delivering safe school transport, luxury event coordination, artisan floral arrangements, and executive shuttle services.',
+				'Welcome to ZLG Holdings — home to four dedicated divisions delivering safe school transport, luxury event coordination, artisan floral arrangements, and executive shuttle services.',
 				zuri_get_media_asset( 'home_hero' ),
 				array( $quick_btns )
 			);
@@ -160,7 +160,7 @@ function zuri_get_elementor_template_for_slug( $slug ) {
 		case 'zuri-kids':
 			$hero = zuri_el_hero_section(
 				'zk-hero',
-				'ZGL Division',
+				'ZLG Division',
 				'Zuri Kids <span style="color:#D4AF37;">School Transport</span>',
 				"Trusted, punctual, and carefully supervised door-to-door school runs designed around your child's safety and comfort.",
 				zuri_get_media_asset( 'zk_hero' )
@@ -205,7 +205,7 @@ function zuri_get_elementor_template_for_slug( $slug ) {
 		case 'zuri-luxe':
 			$hero = zuri_el_hero_section(
 				'zl-hero',
-				'ZGL Division',
+				'ZLG Division',
 				'Zuri Luxe <span style="color:#D4AF37;">Events Coordination</span>',
 				'Curated weddings, corporate galas, and milestone celebrations crafted with precision, elegance, and effortless flow.',
 				zuri_get_media_asset( 'zl_hero' )
@@ -260,7 +260,7 @@ function zuri_get_elementor_template_for_slug( $slug ) {
 		case 'zuri-rose':
 			$hero = zuri_el_hero_section(
 				'zr-hero',
-				'ZGL Division',
+				'ZLG Division',
 				'Zuri Rose <span style="color:#D4AF37;">Bespoke Florals</span>',
 				'Artisan floral arrangements tailored for weddings, gifting, corporate spaces, and unforgettable moments.',
 				zuri_get_media_asset( 'zr_hero' )
@@ -318,7 +318,7 @@ function zuri_get_elementor_template_for_slug( $slug ) {
 		case 'zss':
 			$hero = zuri_el_hero_section(
 				'zss-hero',
-				'ZGL Division',
+				'ZLG Division',
 				'ZSS <span style="color:#D4AF37;">Shuttle Services</span>',
 				'Reliable executive airport transfers, corporate commutes, and private group charters across the city and beyond.',
 				zuri_get_media_asset( 'zss_hero' )
@@ -369,7 +369,7 @@ function zuri_get_elementor_template_for_slug( $slug ) {
 						100,
 						array(
 							zuri_el_eyebrow( 'ab-eye', 'Who We Are', '#D4AF37', 'center' ),
-							zuri_el_heading( 'ab-h1', 'About ZGL Holdings', 'h1', '#FFFFFF', 48, array( 'align' => 'center' ) ),
+							zuri_el_heading( 'ab-h1', 'About ZLG Holdings', 'h1', '#FFFFFF', 48, array( 'align' => 'center' ) ),
 						)
 					),
 				),
@@ -392,7 +392,7 @@ function zuri_get_elementor_template_for_slug( $slug ) {
 						array(
 							zuri_el_heading( 'as-h2', 'One Standard of Excellence', 'h2', '#111111', 38 ),
 							zuri_el_gold_divider( 'as-div', 'left' ),
-							zuri_el_text( 'as-p1', '<p>ZGL Holdings was founded on a simple promise: to bring corporate-grade reliability, warmth, and luxury craftsmanship to everyday and milestone services. Rather than juggling multiple uncoordinated providers, our clients trust one dedicated group.</p>', '#374151', 16 ),
+							zuri_el_text( 'as-p1', '<p>ZLG Holdings was founded on a simple promise: to bring corporate-grade reliability, warmth, and luxury craftsmanship to everyday and milestone services. Rather than juggling multiple uncoordinated providers, our clients trust one dedicated group.</p>', '#374151', 16 ),
 							zuri_el_text( 'as-p2', '<p>From safely transporting children with <strong>Zuri Kids</strong> and executives with <strong>ZSS</strong>, to designing unforgettable gatherings through <strong>Zuri Luxe</strong> and bespoke florals via <strong>Zuri Rose</strong>, every division shares the same commitment to punctuality, care, and attention to detail.</p>', '#374151', 16 ),
 						),
 						array(
@@ -406,7 +406,7 @@ function zuri_get_elementor_template_for_slug( $slug ) {
 						'as-right',
 						50,
 						array(
-							zuri_el_image( 'as-img', zuri_get_media_asset( 'about_img' ), 'About ZGL Holdings' ),
+							zuri_el_image( 'as-img', zuri_get_media_asset( 'about_img' ), 'About ZLG Holdings' ),
 						),
 						array(
 							'_inline_size_tablet' => 100,
@@ -483,7 +483,7 @@ function zuri_get_elementor_template_for_slug( $slug ) {
 						100,
 						array(
 							zuri_el_eyebrow( 'cb-eye', 'Get In Touch', '#D4AF37', 'center' ),
-							zuri_el_heading( 'cb-h1', 'Contact ZGL Holdings', 'h1', '#FFFFFF', 48, array( 'align' => 'center' ) ),
+							zuri_el_heading( 'cb-h1', 'Contact ZLG Holdings', 'h1', '#FFFFFF', 48, array( 'align' => 'center' ) ),
 						)
 					),
 				),
@@ -572,7 +572,7 @@ function zuri_get_elementor_template_for_slug( $slug ) {
 							100,
 							array(
 								zuri_el_heading( 't1-h', '1. General Bookings', 'h2', '#111111', 26 ),
-								zuri_el_text( 't1-p', '<p>Submitting an inquiry or booking form on this website constitutes a request for service availability and pricing. A booking is only confirmed once ZGL Holdings issues written confirmation and any required deposit is received.</p>', '#374151', 15 ),
+								zuri_el_text( 't1-p', '<p>Submitting an inquiry or booking form on this website constitutes a request for service availability and pricing. A booking is only confirmed once ZLG Holdings issues written confirmation and any required deposit is received.</p>', '#374151', 15 ),
 								zuri_el_heading( 't2-h', '2. Cancellations &amp; Refunds', 'h2', '#111111', 26 ),
 								zuri_el_text( 't2-p', '<p>Cancellations must be communicated in writing via email or WhatsApp. Deposits for bespoke floral orders (Zuri Rose) and event bookings (Zuri Luxe) may be non-refundable once materials or vendor commitments are secured.</p>', '#374151', 15 ),
 								zuri_el_heading( 't3-h', '3. Zuri Kids Safety &amp; Liability', 'h2', '#111111', 26 ),
@@ -728,7 +728,7 @@ function zuri_clear_elementor_autosave( $post_id, $force = false ) {
  * Uses Elementor's native Document::save() when available and clears stale blank autosaves.
  *
  * @param int    $post_id Page ID.
- * @param string $slug    Page slug matching one of the 9 ZGL pages.
+ * @param string $slug    Page slug matching one of the 9 ZLG pages.
  * @param bool   $force   Overwrite existing Elementor content if true.
  * @return bool True if populated, false otherwise.
  */
@@ -792,7 +792,7 @@ function zuri_clear_elementor_cache() {
 }
 
 /**
- * Seed Elementor layouts for all 9 ZGL pages that don't yet have Elementor content.
+ * Seed Elementor layouts for all 9 ZLG pages that don't yet have Elementor content.
  * Also covers whichever page is assigned as WordPress's static Front Page (page_on_front).
  *
  * @param bool $force Overwrite existing Elementor data if true.
@@ -830,7 +830,7 @@ function zuri_seed_all_elementor_pages( $force = false ) {
 }
 
 /**
- * Resolve the ZGL page slug for a given post ID (also maps the assigned Front Page to 'home').
+ * Resolve the ZLG page slug for a given post ID (also maps the assigned Front Page to 'home').
  *
  * @param WP_Post $post Post object.
  * @return string|null
@@ -873,7 +873,7 @@ function zuri_maybe_seed_on_elementor_edit() {
 add_action( 'load-post.php', 'zuri_maybe_seed_on_elementor_edit', 1 );
 
 /**
- * Also ensure the Elementor preview iframe never opens empty on the 9 ZGL pages.
+ * Also ensure the Elementor preview iframe never opens empty on the 9 ZLG pages.
  */
 function zuri_maybe_seed_on_elementor_preview() {
 	if ( ! isset( $_GET['elementor-preview'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended

@@ -39,7 +39,7 @@ else :
 				 onerror="this.src='https://placehold.co/1600x600/111111/D4AF37?text=Zuri+Kids'"
 				 class="absolute inset-0 w-full h-full object-cover opacity-40" />
 			<div class="hero-overlay relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
-				<span class="inline-block px-3.5 py-1 rounded-full bg-gold/20 border border-gold text-gold-light text-xs font-bold uppercase tracking-widest mb-4"><?php esc_html_e( 'ZGL Division', 'zuri-theme' ); ?></span>
+				<span class="inline-block px-3.5 py-1 rounded-full bg-gold/20 border border-gold text-gold-light text-xs font-bold uppercase tracking-widest mb-4"><?php esc_html_e( 'ZLG Division', 'zuri-theme' ); ?></span>
 				<h1 class="font-display text-4xl sm:text-5xl font-bold mb-4"><?php esc_html_e( 'Zuri Kids', 'zuri-theme' ); ?> <span class="text-gold-light"><?php esc_html_e( 'School Transport', 'zuri-theme' ); ?></span></h1>
 				<p class="text-gray-200 text-lg max-w-2xl"><?php echo esc_html( $zuri_hero_sub ); ?></p>
 			</div>

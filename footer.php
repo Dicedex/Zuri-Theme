@@ -9,13 +9,13 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-$zuri_brand_primary = zuri_get_option( 'zuri_brand_primary', 'ZGL' );
+$zuri_brand_primary = zuri_get_option( 'zuri_brand_primary', 'ZLG' );
 $zuri_brand_accent  = zuri_get_option( 'zuri_brand_accent', 'HOLDINGS' );
 $zuri_footer_desc   = zuri_get_option( 'zuri_footer_description', 'Delivering excellence across school transport, luxury event coordination, bespoke florals, and executive shuttle services.' );
 $zuri_col1_title    = zuri_get_option( 'zuri_footer_col1_title', 'Our Divisions' );
 $zuri_col2_title    = zuri_get_option( 'zuri_footer_col2_title', 'Company' );
 $zuri_col3_title    = zuri_get_option( 'zuri_footer_col3_title', 'Legal' );
-$zuri_copyright     = zuri_get_option( 'zuri_copyright', 'ZGL Holdings. All rights reserved.' );
+$zuri_copyright     = zuri_get_option( 'zuri_copyright', 'ZLG Holdings. All rights reserved.' );
 $zuri_credit        = zuri_get_option( 'zuri_footer_credit', 'Crafted with elegance in Gold, White & Black.' );
 $zuri_hide_footer   = (bool) zuri_get_page_meta( 'hide_footer', false );
 ?>
@@ -32,7 +32,17 @@ $zuri_hide_footer   = (bool) zuri_get_page_meta( 'hide_footer', false );
 			<!-- Brand Column -->
 			<div class="md:col-span-1">
 				<a href="<?php echo esc_url( home_url( '/' ) ); ?>" class="flex items-center gap-2.5 mb-3">
-					<div class="w-8 h-8 rounded-full border border-gold flex items-center justify-center text-gold font-display font-bold"><?php echo esc_html( substr( $zuri_brand_primary ?: 'Z', 0, 1 ) ); ?></div>
+					<?php if ( has_custom_logo() ) : ?>
+						<?php
+						$footer_logo_id  = get_theme_mod( 'custom_logo' );
+						$footer_logo_url = wp_get_attachment_image_url( $footer_logo_id, 'full' );
+						?>
+						<img src="<?php echo esc_url( $footer_logo_url ); ?>"
+							 alt="<?php echo esc_attr( get_bloginfo( 'name' ) ); ?>"
+							 class="w-9 h-9 shrink-0 rounded-full object-cover border border-gold" />
+					<?php else : ?>
+						<div class="w-8 h-8 shrink-0 rounded-full border border-gold flex items-center justify-center text-gold font-display font-bold"><?php echo esc_html( substr( $zuri_brand_primary ?: 'Z', 0, 1 ) ); ?></div>
+					<?php endif; ?>
 					<span class="font-display text-xl font-bold text-white tracking-wider"><?php echo esc_html( $zuri_brand_primary ); ?> <span class="text-gold-light"><?php echo esc_html( $zuri_brand_accent ); ?></span></span>
 				</a>
 				<p class="text-sm text-gray-400 leading-relaxed"><?php echo esc_html( $zuri_footer_desc ); ?></p>
@@ -164,7 +174,7 @@ $zuri_hide_footer   = (bool) zuri_get_page_meta( 'hide_footer', false );
 <?php
 $zuri_wa_show   = (bool) zuri_get_option( 'zuri_whatsapp_float_show', true );
 $zuri_wa_digits = preg_replace( '/\D+/', '', zuri_get_option( 'zuri_whatsapp_number', '27820000000' ) );
-$zuri_wa_msg    = zuri_get_option( 'zuri_whatsapp_message', 'Hello ZGL Holdings, I would like to inquire about your services.' );
+$zuri_wa_msg    = zuri_get_option( 'zuri_whatsapp_message', 'Hello ZLG Holdings, I would like to inquire about your services.' );
 $zuri_in_editor = isset( $_GET['elementor-preview'] ) || ( did_action( 'elementor/loaded' ) && class_exists( '\Elementor\Plugin' ) && isset( \Elementor\Plugin::$instance->editor ) && \Elementor\Plugin::$instance->editor->is_edit_mode() ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
 
 if ( ! $zuri_in_editor ) :

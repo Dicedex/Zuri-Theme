@@ -16,7 +16,7 @@ if ( ! function_exists( 'elementor_theme_do_location' ) || ! elementor_theme_do_
 <section class="zuri-page-enter">
 	<div class="bg-obsidian text-white py-14 border-b border-gold/30">
 		<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-			<p class="text-gold-light text-xs font-bold uppercase tracking-[0.2em] mb-2"><?php esc_html_e( 'ZGL Holdings', 'zuri-theme' ); ?></p>
+			<p class="text-gold-light text-xs font-bold uppercase tracking-[0.2em] mb-2"><?php esc_html_e( 'ZLG Holdings', 'zuri-theme' ); ?></p>
 			<h1 class="font-display text-4xl sm:text-5xl font-bold">
 				<?php
 				if ( is_archive() ) {

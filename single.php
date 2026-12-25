@@ -1,7 +1,7 @@
 <?php
 /**
  * Single post template.
- * Respects Elementor, Elementor Pro Theme Builder, and per-page ZGL Page Settings.
+ * Respects Elementor, Elementor Pro Theme Builder, and per-page ZLG Page Settings.
  *
  * @package Zuri-Theme
  */

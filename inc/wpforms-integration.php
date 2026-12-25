@@ -1,6 +1,6 @@
 <?php
 /**
- * WPForms integration: auto-creates all 6 ZGL Holdings forms inside
+ * WPForms integration: auto-creates all 6 ZLG Holdings forms inside
  * WP Admin -> WPForms -> All Forms with exact fields, AJAX submit,
  * notifications, honeypot/antispam, and styled Gold/Obsidian confirmations.
  *
@@ -49,7 +49,7 @@ function zuri_normalize_form_type( $type ) {
 }
 
 /**
- * Return the full WPForms field & settings schema for each of the 6 ZGL forms.
+ * Return the full WPForms field & settings schema for each of the 6 ZLG forms.
  *
  * @return array<string, array<string, mixed>>
  */
@@ -71,7 +71,7 @@ function zuri_get_wpforms_definitions() {
 
 	return array(
 		'home' => array(
-			'title'       => 'ZGL — General Inquiry',
+			'title'       => 'ZLG — General Inquiry',
 			'prefix'      => 'GH',
 			'submit_text' => 'Send Inquiry',
 			'fields'      => array(
@@ -100,7 +100,7 @@ function zuri_get_wpforms_definitions() {
 		),
 
 		'kids' => array(
-			'title'       => 'ZGL — Zuri Kids Booking',
+			'title'       => 'ZLG — Zuri Kids Booking',
 			'prefix'      => 'ZK',
 			'submit_text' => 'Submit Zuri Kids Booking Request',
 			'fields'      => array(
@@ -144,7 +144,7 @@ function zuri_get_wpforms_definitions() {
 		),
 
 		'luxe' => array(
-			'title'       => 'ZGL — Zuri Luxe Event Consultation',
+			'title'       => 'ZLG — Zuri Luxe Event Consultation',
 			'prefix'      => 'ZL',
 			'submit_text' => 'Request Event Consultation',
 			'fields'      => array(
@@ -202,7 +202,7 @@ function zuri_get_wpforms_definitions() {
 		),
 
 		'rose' => array(
-			'title'       => 'ZGL — Zuri Rose Floral Order',
+			'title'       => 'ZLG — Zuri Rose Floral Order',
 			'prefix'      => 'ZR',
 			'submit_text' => 'Submit Floral Order Request',
 			'fields'      => array(
@@ -250,7 +250,7 @@ function zuri_get_wpforms_definitions() {
 		),
 
 		'zss' => array(
-			'title'       => 'ZGL — ZSS Shuttle Booking',
+			'title'       => 'ZLG — ZSS Shuttle Booking',
 			'prefix'      => 'ZSS',
 			'submit_text' => 'Book ZSS Shuttle',
 			'fields'      => array(
@@ -294,7 +294,7 @@ function zuri_get_wpforms_definitions() {
 		),
 
 		'contact' => array(
-			'title'       => 'ZGL — Contact Us',
+			'title'       => 'ZLG — Contact Us',
 			'prefix'      => 'CT',
 			'submit_text' => 'Send Message',
 			'fields'      => array(
@@ -351,7 +351,7 @@ function zuri_get_wpform_id( $key ) {
 }
 
 /**
- * Create (or update when $force is true) all 6 ZGL Holdings forms inside WPForms.
+ * Create (or update when $force is true) all 6 ZLG Holdings forms inside WPForms.
  *
  * @param bool $force Overwrite existing form JSON definitions if true.
  * @return array{created: int, existing: int, active: bool}
@@ -420,7 +420,7 @@ function zuri_create_wpforms( $force = false ) {
 				'notifications'          => array(
 					'1' => array(
 						'email'          => $recipient,
-						'subject'        => sprintf( '[ZGL-%s] New %s', $cfg['prefix'], $cfg['title'] ),
+						'subject'        => sprintf( '[ZLG-%s] New %s', $cfg['prefix'], $cfg['title'] ),
 						'sender_name'    => get_bloginfo( 'name' ),
 						'sender_address' => '{admin_email}',
 						'replyto'        => '{field_id="3"}',
@@ -430,7 +430,7 @@ function zuri_create_wpforms( $force = false ) {
 				'confirmations'          => array(
 					'1' => array(
 						'type'           => 'message',
-						'message'        => '<div class="zgl-wpform-confirm"><p class="zgl-confirm-eyebrow">Request Received</p><h4 class="zgl-confirm-title">Booking Confirmed</h4><p>Thank you for choosing ZGL Holdings. Our team has received your request and will contact you shortly.</p></div>',
+						'message'        => '<div class="zgl-wpform-confirm"><p class="zgl-confirm-eyebrow">Request Received</p><h4 class="zgl-confirm-title">Booking Confirmed</h4><p>Thank you for choosing ZLG Holdings. Our team has received your request and will contact you shortly.</p></div>',
 						'message_scroll' => '1',
 					),
 				),
