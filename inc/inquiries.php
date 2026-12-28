@@ -202,7 +202,13 @@ function zuri_handle_ajax_form_submission() {
 		update_post_meta( $post_id, '_zgl_fields', $summary );
 	}
 
-	$recipient = zuri_get_option( 'zuri_notification_email', zuri_get_option( 'zuri_email', get_option( 'admin_email' ) ) );
+	$recipient = trim( (string) zuri_get_option( 'zuri_notification_email', '' ) );
+	if ( ! is_email( $recipient ) ) {
+		$recipient = trim( (string) zuri_get_option( 'zuri_email', 'hello@zlgholdings.co.za' ) );
+	}
+	if ( ! is_email( $recipient ) ) {
+		$recipient = 'hello@zlgholdings.co.za';
+	}
 	if ( is_email( $recipient ) ) {
 		$email_subject = sprintf( '[%s] New %s Request', $ref_code, $division_label );
 		$email_lines   = array(

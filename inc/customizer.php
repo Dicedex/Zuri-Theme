@@ -240,18 +240,18 @@ function zuri_theme_customize_register( $wp_customize ) {
 			'panel' => 'zuri_panel_header_footer',
 		)
 	);
-	zuri_add_customizer_control( $wp_customize, 'zuri_phone', 'zuri_contact_section', __( 'Phone / WhatsApp Display', 'zuri-theme' ), '+27 82 000 0000', 'text' );
+	zuri_add_customizer_control( $wp_customize, 'zuri_phone', 'zuri_contact_section', __( 'Phone / WhatsApp Display', 'zuri-theme' ), '+27 83 285 8142', 'text' );
 	zuri_add_customizer_control(
 		$wp_customize,
 		'zuri_whatsapp_number',
 		'zuri_contact_section',
 		__( 'WhatsApp Number (digits only)', 'zuri-theme' ),
-		'27820000000',
+		'27832858142',
 		'text',
-		array( 'description' => __( 'Enter country code + number without + or leading 0 (e.g. 27821234567). Updates both the floating WhatsApp button and Contact page.', 'zuri-theme' ) )
+		array( 'description' => __( 'Enter country code + number without + or leading 0 (e.g. 27832858142). Updates both the floating WhatsApp button and Contact page.', 'zuri-theme' ) )
 	);
-	zuri_add_customizer_control( $wp_customize, 'zuri_email', 'zuri_contact_section', __( 'Public Contact Email', 'zuri-theme' ), 'hello@zlgholdings.com', 'email' );
-	zuri_add_customizer_control( $wp_customize, 'zuri_notification_email', 'zuri_contact_section', __( 'Form Notification Email (blank = Public Email)', 'zuri-theme' ), '', 'email' );
+	zuri_add_customizer_control( $wp_customize, 'zuri_email', 'zuri_contact_section', __( 'Public Contact Email', 'zuri-theme' ), 'hello@zlgholdings.co.za', 'email' );
+	zuri_add_customizer_control( $wp_customize, 'zuri_notification_email', 'zuri_contact_section', __( 'Form Notification Email (blank = Public Email)', 'zuri-theme' ), 'hello@zlgholdings.co.za', 'email' );
 	zuri_add_customizer_control( $wp_customize, 'zuri_hours', 'zuri_contact_section', __( 'Operating Hours', 'zuri-theme' ), "Mon – Fri: 07:00 – 18:00\nSat: 08:00 – 14:00 (Events & Shuttles by booking)", 'textarea' );
 	zuri_add_customizer_control( $wp_customize, 'zuri_location', 'zuri_contact_section', __( 'Head Office Location', 'zuri-theme' ), 'ZLG Holdings Head Office, Ndola, Zambia', 'text' );
 	zuri_add_customizer_control( $wp_customize, 'zuri_whatsapp_float_show', 'zuri_contact_section', __( 'Show Floating WhatsApp Button', 'zuri-theme' ), true, 'checkbox' );

@@ -55,7 +55,7 @@ HTML;
  * @return string
  */
 function zuri_get_default_privacy_content() {
-	$email = esc_html( zuri_get_option( 'zuri_email', 'hello@zlgholdings.com' ) );
+	$email = esc_html( zuri_get_option( 'zuri_email', 'hello@zlgholdings.co.za' ) );
 	return <<<HTML
 <!-- wp:heading {"level":2} -->
 <h2>1. Data We Collect</h2>

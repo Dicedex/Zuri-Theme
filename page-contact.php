@@ -26,9 +26,9 @@ else :
 	$zuri_channels_title = zuri_get_option( 'zuri_contact_channels_title', 'Direct Channels' );
 	$zuri_form_title     = zuri_get_option( 'zuri_contact_form_title', 'Send a Message' );
 	$zuri_form_sub       = zuri_get_option( 'zuri_contact_form_sub', 'We typically respond within one business day.' );
-	$zuri_phone          = zuri_get_option( 'zuri_phone', '+27 82 000 0000' );
-	$zuri_whatsapp       = preg_replace( '/\D+/', '', zuri_get_option( 'zuri_whatsapp_number', '27820000000' ) );
-	$zuri_email          = zuri_get_option( 'zuri_email', 'hello@zlgholdings.com' );
+	$zuri_phone          = zuri_get_option( 'zuri_phone', '+27 83 285 8142' );
+	$zuri_whatsapp       = preg_replace( '/\D+/', '', zuri_get_option( 'zuri_whatsapp_number', '27832858142' ) );
+	$zuri_email          = zuri_get_option( 'zuri_email', 'hello@zlgholdings.co.za' );
 	$zuri_hours          = zuri_get_option( 'zuri_hours', "Mon – Fri: 07:00 – 18:00\nSat: 08:00 – 14:00 (Events & Shuttles by booking)" );
 	$zuri_location       = zuri_get_option( 'zuri_location', 'ZLG Holdings Head Office, Ndola, Zambia' );
 	$zuri_hide_title     = (bool) zuri_get_page_meta( 'hide_title', false );

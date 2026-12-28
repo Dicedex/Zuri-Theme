@@ -369,9 +369,12 @@ function zuri_create_wpforms( $force = false ) {
 
 	$defs      = zuri_get_wpforms_definitions();
 	$map       = get_option( 'zuri_wpforms_map', array() );
-	$recipient = zuri_get_option( 'zuri_notification_email', zuri_get_option( 'zuri_email', '{admin_email}' ) );
-	if ( empty( $recipient ) ) {
-		$recipient = '{admin_email}';
+	$recipient = trim( (string) zuri_get_option( 'zuri_notification_email', '' ) );
+	if ( ! is_email( $recipient ) ) {
+		$recipient = trim( (string) zuri_get_option( 'zuri_email', 'hello@zlgholdings.co.za' ) );
+	}
+	if ( ! is_email( $recipient ) ) {
+		$recipient = 'hello@zlgholdings.co.za';
 	}
 	if ( ! is_array( $map ) ) {
 		$map = array();

@@ -173,7 +173,7 @@ $zuri_hide_footer   = (bool) zuri_get_page_meta( 'hide_footer', false );
 
 <?php
 $zuri_wa_show   = (bool) zuri_get_option( 'zuri_whatsapp_float_show', true );
-$zuri_wa_digits = preg_replace( '/\D+/', '', zuri_get_option( 'zuri_whatsapp_number', '27820000000' ) );
+$zuri_wa_digits = preg_replace( '/\D+/', '', zuri_get_option( 'zuri_whatsapp_number', '27832858142' ) );
 $zuri_wa_msg    = zuri_get_option( 'zuri_whatsapp_message', 'Hello ZLG Holdings, I would like to inquire about your services.' );
 $zuri_in_editor = isset( $_GET['elementor-preview'] ) || ( did_action( 'elementor/loaded' ) && class_exists( '\Elementor\Plugin' ) && isset( \Elementor\Plugin::$instance->editor ) && \Elementor\Plugin::$instance->editor->is_edit_mode() ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
 
