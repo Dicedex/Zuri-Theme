@@ -216,7 +216,7 @@ function zuri_default_primary_menu() {
 		'zuri-kids' => __( 'Zuri Kids', 'zuri-theme' ),
 		'zuri-luxe' => __( 'Zuri Luxe', 'zuri-theme' ),
 		'zuri-rose' => __( 'Zuri Rose', 'zuri-theme' ),
-		'zss'       => __( 'ZSS Shuttle', 'zuri-theme' ),
+		'zss'       => __( 'ZSS', 'zuri-theme' ),
 		'about'     => __( 'About', 'zuri-theme' ),
 	);
 

@@ -24,7 +24,7 @@ function zuri_get_menu_definitions() {
 				array( 'slug' => 'zuri-kids', 'title' => 'Zuri Kids' ),
 				array( 'slug' => 'zuri-luxe', 'title' => 'Zuri Luxe' ),
 				array( 'slug' => 'zuri-rose', 'title' => 'Zuri Rose' ),
-				array( 'slug' => 'zss', 'title' => 'ZSS Shuttle' ),
+				array( 'slug' => 'zss', 'title' => 'ZSS' ),
 				array( 'slug' => 'about', 'title' => 'About' ),
 				array( 'slug' => 'contact', 'title' => 'Contact Us', 'classes' => 'zuri-cta' ),
 			),

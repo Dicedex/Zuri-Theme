@@ -43,9 +43,9 @@ else :
 
 	$zuri_cards = array(
 		1 => array( 'slug' => 'zuri-kids', 'title' => 'Zuri Kids', 'badge' => 'Transport', 'desc' => 'Safe, vetted, door-to-door school transport giving parents complete peace of mind every morning and afternoon.', 'btn' => 'Explore & Book', 'img' => 'https://picsum.photos/seed/zuri-kids-school/600/400', 'fallback' => 'Zuri+Kids' ),
-		2 => array( 'slug' => 'zuri-luxe', 'title' => 'Zuri Luxe', 'badge' => 'Events', 'desc' => 'End-to-end event coordination for weddings, corporate galas, and private celebrations executed with timeless poise.', 'btn' => 'Explore & Book', 'img' => 'https://picsum.photos/seed/zuri-luxe-events/600/400', 'fallback' => 'Zuri+Luxe' ),
+		2 => array( 'slug' => 'zuri-luxe', 'title' => 'Zuri Luxe Interiors & Events', 'badge' => 'Interiors & Events', 'desc' => 'Bespoke interior styling and end-to-end event coordination for weddings, corporate galas, and private celebrations.', 'btn' => 'Explore & Book', 'img' => 'https://picsum.photos/seed/zuri-luxe-events/600/400', 'fallback' => 'Zuri+Luxe' ),
 		3 => array( 'slug' => 'zuri-rose', 'title' => 'Zuri Rose', 'badge' => 'Florals', 'desc' => 'Custom luxury bouquets, wedding florals, and corporate installations crafted fresh to tell your story.', 'btn' => 'Order & Quote', 'img' => 'https://picsum.photos/seed/zuri-rose-florals/600/400', 'fallback' => 'Zuri+Rose' ),
-		4 => array( 'slug' => 'zss', 'title' => 'ZSS', 'badge' => 'Shuttle', 'desc' => 'Executive airport transfers, corporate commutes, and private group charter shuttles focused on punctuality and comfort.', 'btn' => 'Book Shuttle', 'img' => 'https://picsum.photos/seed/zss-shuttle-van/600/400', 'fallback' => 'ZSS+Shuttle' ),
+		4 => array( 'slug' => 'zss', 'title' => 'Zuri Shuttle Services', 'badge' => 'Shuttle', 'desc' => 'Executive airport transfers, corporate commutes, and private group charter shuttles focused on punctuality and comfort.', 'btn' => 'Book Shuttle', 'img' => 'https://picsum.photos/seed/zss-shuttle-van/600/400', 'fallback' => 'ZSS+Shuttle' ),
 	);
 
 	$zuri_show_trust = zuri_get_option( 'zuri_home_trust_show', true );
@@ -87,13 +87,13 @@ else :
 							<i class="fa-solid fa-bus mr-2"></i><?php echo esc_html( zuri_get_option( 'zuri_home_card_1_title', 'Zuri Kids' ) ); ?>
 						</a>
 						<a href="<?php echo esc_url( zuri_get_page_url( 'zuri-luxe' ) ); ?>" class="px-5 py-3 rounded-lg bg-white/10 hover:bg-gold hover:text-obsidian border border-gold/60 text-white font-semibold text-sm backdrop-blur-sm transition-all">
-							<i class="fa-solid fa-champagne-glasses mr-2"></i><?php echo esc_html( zuri_get_option( 'zuri_home_card_2_title', 'Zuri Luxe' ) ); ?>
+							<i class="fa-solid fa-champagne-glasses mr-2"></i><?php echo esc_html( zuri_get_option( 'zuri_home_card_2_title', 'Zuri Luxe Interiors & Events' ) ); ?>
 						</a>
 						<a href="<?php echo esc_url( zuri_get_page_url( 'zuri-rose' ) ); ?>" class="px-5 py-3 rounded-lg bg-white/10 hover:bg-gold hover:text-obsidian border border-gold/60 text-white font-semibold text-sm backdrop-blur-sm transition-all">
 							<i class="fa-solid fa-spa mr-2"></i><?php echo esc_html( zuri_get_option( 'zuri_home_card_3_title', 'Zuri Rose' ) ); ?>
 						</a>
 						<a href="<?php echo esc_url( zuri_get_page_url( 'zss' ) ); ?>" class="px-5 py-3 rounded-lg bg-white/10 hover:bg-gold hover:text-obsidian border border-gold/60 text-white font-semibold text-sm backdrop-blur-sm transition-all">
-							<i class="fa-solid fa-van-shuttle mr-2"></i><?php echo esc_html( zuri_get_option( 'zuri_home_card_4_title', 'ZSS Shuttle' ) ); ?>
+							<i class="fa-solid fa-van-shuttle mr-2"></i><?php echo esc_html( zuri_get_option( 'zuri_home_card_4_title', 'Zuri Shuttle Services' ) ); ?>
 						</a>
 					</div>
 				<?php endif; ?>

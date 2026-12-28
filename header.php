@@ -11,7 +11,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 $zuri_brand_primary = zuri_get_option( 'zuri_brand_primary', 'ZLG' );
 $zuri_brand_accent  = zuri_get_option( 'zuri_brand_accent', 'HOLDINGS' );
-$zuri_tagline       = zuri_get_option( 'zuri_tagline', 'Excellence Across Every Division' );
+$zuri_tagline       = zuri_get_option( 'zuri_tagline', 'All things Beautiful' );
 $zuri_sticky        = zuri_get_option( 'zuri_sticky_header', true );
 $zuri_hide_header   = (bool) zuri_get_page_meta( 'hide_header', false );
 $zuri_header_class  = $zuri_sticky ? 'zuri-sticky-header sticky top-0 z-50 ' : 'relative z-50 ';

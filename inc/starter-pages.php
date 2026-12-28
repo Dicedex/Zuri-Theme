@@ -26,7 +26,7 @@ function zuri_get_default_terms_content() {
 <h2>1. General Bookings</h2>
 <!-- /wp:heading -->
 <!-- wp:paragraph -->
-<p>Submitting an inquiry or booking form on this website constitutes a request for service availability and pricing. A booking is only confirmed once ZLG Holdings issues written confirmation and any required deposit is received.</p>
+<p>Submitting an inquiry or booking form on this website constitutes a request for service availability and pricing. A booking is only confirmed once ZLG Holdings (Pty) Ltd issues written confirmation and any required deposit is received.</p>
 <!-- /wp:paragraph -->
 <!-- wp:heading {"level":2} -->
 <h2>2. Cancellations &amp; Refunds</h2>
@@ -61,7 +61,7 @@ function zuri_get_default_privacy_content() {
 <h2>1. Data We Collect</h2>
 <!-- /wp:heading -->
 <!-- wp:paragraph -->
-<p>We collect only the information you voluntarily submit through our booking and contact forms, such as your name, phone/WhatsApp number, email address, event or delivery details, and route preferences.</p>
+<p>ZLG Holdings (Pty) Ltd collects only the information you voluntarily submit through our booking and contact forms, such as your name, phone/WhatsApp number, email address, event or delivery details, and route preferences.</p>
 <!-- /wp:paragraph -->
 <!-- wp:heading {"level":2} -->
 <h2>2. Handling of Minors' Information (Zuri Kids)</h2>

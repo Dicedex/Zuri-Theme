@@ -29,9 +29,9 @@ function zuri_get_elementor_template_for_slug( $slug ) {
 				'home-qbtns',
 				array(
 					zuri_el_column( 'hqb-1', 25, array( zuri_el_button( 'hqb-b1', 'Zuri Kids', zuri_get_page_url( 'zuri-kids' ), '#C5A059', '#111111', array( 'align' => 'justify' ) ) ), array( '_inline_size_tablet' => 50, '_inline_size_mobile' => 50 ) ),
-					zuri_el_column( 'hqb-2', 25, array( zuri_el_button( 'hqb-b2', 'Zuri Luxe', zuri_get_page_url( 'zuri-luxe' ), 'rgba(255,255,255,0.12)', '#FFFFFF', array( 'align' => 'justify', 'border_border' => 'solid', 'border_width' => zuri_el_dims( 1, 1, 1, 1, true ), 'border_color' => '#C5A059' ) ) ), array( '_inline_size_tablet' => 50, '_inline_size_mobile' => 50 ) ),
+					zuri_el_column( 'hqb-2', 25, array( zuri_el_button( 'hqb-b2', 'Zuri Luxe Interiors & Events', zuri_get_page_url( 'zuri-luxe' ), 'rgba(255,255,255,0.12)', '#FFFFFF', array( 'align' => 'justify', 'border_border' => 'solid', 'border_width' => zuri_el_dims( 1, 1, 1, 1, true ), 'border_color' => '#C5A059' ) ) ), array( '_inline_size_tablet' => 50, '_inline_size_mobile' => 50 ) ),
 					zuri_el_column( 'hqb-3', 25, array( zuri_el_button( 'hqb-b3', 'Zuri Rose', zuri_get_page_url( 'zuri-rose' ), 'rgba(255,255,255,0.12)', '#FFFFFF', array( 'align' => 'justify', 'border_border' => 'solid', 'border_width' => zuri_el_dims( 1, 1, 1, 1, true ), 'border_color' => '#C5A059' ) ) ), array( '_inline_size_tablet' => 50, '_inline_size_mobile' => 50 ) ),
-					zuri_el_column( 'hqb-4', 25, array( zuri_el_button( 'hqb-b4', 'ZSS Shuttle', zuri_get_page_url( 'zss' ), 'rgba(255,255,255,0.12)', '#FFFFFF', array( 'align' => 'justify', 'border_border' => 'solid', 'border_width' => zuri_el_dims( 1, 1, 1, 1, true ), 'border_color' => '#C5A059' ) ) ), array( '_inline_size_tablet' => 50, '_inline_size_mobile' => 50 ) ),
+					zuri_el_column( 'hqb-4', 25, array( zuri_el_button( 'hqb-b4', 'Zuri Shuttle Services', zuri_get_page_url( 'zss' ), 'rgba(255,255,255,0.12)', '#FFFFFF', array( 'align' => 'justify', 'border_border' => 'solid', 'border_width' => zuri_el_dims( 1, 1, 1, 1, true ), 'border_color' => '#C5A059' ) ) ), array( '_inline_size_tablet' => 50, '_inline_size_mobile' => 50 ) ),
 				),
 				array(
 					'content_width' => array( 'unit' => 'px', 'size' => 720 ),
@@ -50,9 +50,9 @@ function zuri_get_elementor_template_for_slug( $slug ) {
 
 			$card_defs = array(
 				array( 'zk', 'Transport', 'Zuri Kids', 'Safe, vetted, door-to-door school transport giving parents complete peace of mind every morning and afternoon.', 'Explore & Book', 'zuri-kids', zuri_get_media_asset( 'card_1' ) ),
-				array( 'zl', 'Events', 'Zuri Luxe', 'End-to-end event coordination for weddings, corporate galas, and private celebrations executed with timeless poise.', 'Explore & Book', 'zuri-luxe', zuri_get_media_asset( 'card_2' ) ),
+				array( 'zl', 'Interiors & Events', 'Zuri Luxe Interiors & Events', 'Bespoke interior styling and end-to-end event coordination for weddings, corporate galas, and private celebrations.', 'Explore & Book', 'zuri-luxe', zuri_get_media_asset( 'card_2' ) ),
 				array( 'zr', 'Florals', 'Zuri Rose', 'Custom luxury bouquets, wedding florals, and corporate installations crafted fresh to tell your story.', 'Order & Quote', 'zuri-rose', zuri_get_media_asset( 'card_3' ) ),
-				array( 'zss', 'Shuttle', 'ZSS', 'Executive airport transfers, corporate commutes, and private group charter shuttles focused on punctuality and comfort.', 'Book Shuttle', 'zss', zuri_get_media_asset( 'card_4' ) ),
+				array( 'zss', 'Shuttle', 'Zuri Shuttle Services', 'Executive airport transfers, corporate commutes, and private group charter shuttles focused on punctuality and comfort.', 'Book Shuttle', 'zss', zuri_get_media_asset( 'card_4' ) ),
 			);
 
 			$card_cols = array();
@@ -206,7 +206,7 @@ function zuri_get_elementor_template_for_slug( $slug ) {
 			$hero = zuri_el_hero_section(
 				'zl-hero',
 				'ZLG Division',
-				'Zuri Luxe <span style="color:#D4AF37;">Events Coordination</span>',
+				'Zuri Luxe <span style="color:#D4AF37;">Interiors &amp; Events</span>',
 				'Curated weddings, corporate galas, and milestone celebrations crafted with precision, elegance, and effortless flow.',
 				zuri_get_media_asset( 'zl_hero' )
 			);
@@ -319,7 +319,7 @@ function zuri_get_elementor_template_for_slug( $slug ) {
 			$hero = zuri_el_hero_section(
 				'zss-hero',
 				'ZLG Division',
-				'ZSS <span style="color:#D4AF37;">Shuttle Services</span>',
+				'Zuri <span style="color:#D4AF37;">Shuttle Services</span>',
 				'Reliable executive airport transfers, corporate commutes, and private group charters across the city and beyond.',
 				zuri_get_media_asset( 'zss_hero' )
 			);
@@ -572,7 +572,7 @@ function zuri_get_elementor_template_for_slug( $slug ) {
 							100,
 							array(
 								zuri_el_heading( 't1-h', '1. General Bookings', 'h2', '#111111', 26 ),
-								zuri_el_text( 't1-p', '<p>Submitting an inquiry or booking form on this website constitutes a request for service availability and pricing. A booking is only confirmed once ZLG Holdings issues written confirmation and any required deposit is received.</p>', '#374151', 15 ),
+								zuri_el_text( 't1-p', '<p>Submitting an inquiry or booking form on this website constitutes a request for service availability and pricing. A booking is only confirmed once ZLG Holdings (Pty) Ltd issues written confirmation and any required deposit is received.</p>', '#374151', 15 ),
 								zuri_el_heading( 't2-h', '2. Cancellations &amp; Refunds', 'h2', '#111111', 26 ),
 								zuri_el_text( 't2-p', '<p>Cancellations must be communicated in writing via email or WhatsApp. Deposits for bespoke floral orders (Zuri Rose) and event bookings (Zuri Luxe) may be non-refundable once materials or vendor commitments are secured.</p>', '#374151', 15 ),
 								zuri_el_heading( 't3-h', '3. Zuri Kids Safety &amp; Liability', 'h2', '#111111', 26 ),
@@ -632,7 +632,7 @@ function zuri_get_elementor_template_for_slug( $slug ) {
 							100,
 							array(
 								zuri_el_heading( 'p1-h', '1. Data We Collect', 'h2', '#111111', 26 ),
-								zuri_el_text( 'p1-p', '<p>We collect only the information you voluntarily submit through our booking and contact forms, such as your name, phone/WhatsApp number, email address, event or delivery details, and route preferences.</p>', '#374151', 15 ),
+								zuri_el_text( 'p1-p', '<p>ZLG Holdings (Pty) Ltd collects only the information you voluntarily submit through our booking and contact forms, such as your name, phone/WhatsApp number, email address, event or delivery details, and route preferences.</p>', '#374151', 15 ),
 								zuri_el_heading( 'p2-h', "2. Handling of Minors' Information (Zuri Kids)", 'h2', '#111111', 26 ),
 								zuri_el_text( 'p2-p', "<p>Details submitted regarding children (name, age/grade, school, and pickup area) are strictly provided by a parent or legal guardian and are used exclusively to plan and execute safe school transport. We never sell or share minors' information with third-party marketers.</p>", '#374151', 15 ),
 								zuri_el_heading( 'p3-h', '3. How Form Submissions Are Used', 'h2', '#111111', 26 ),

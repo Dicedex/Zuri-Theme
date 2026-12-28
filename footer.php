@@ -15,7 +15,7 @@ $zuri_footer_desc   = zuri_get_option( 'zuri_footer_description', 'Delivering ex
 $zuri_col1_title    = zuri_get_option( 'zuri_footer_col1_title', 'Our Divisions' );
 $zuri_col2_title    = zuri_get_option( 'zuri_footer_col2_title', 'Company' );
 $zuri_col3_title    = zuri_get_option( 'zuri_footer_col3_title', 'Legal' );
-$zuri_copyright     = zuri_get_option( 'zuri_copyright', 'ZLG Holdings. All rights reserved.' );
+$zuri_copyright     = zuri_get_option( 'zuri_copyright', 'ZLG Holdings (Pty) Ltd. All rights reserved.' );
 $zuri_credit        = zuri_get_option( 'zuri_footer_credit', 'Crafted with elegance in Gold, White & Black.' );
 $zuri_hide_footer   = (bool) zuri_get_page_meta( 'hide_footer', false );
 ?>

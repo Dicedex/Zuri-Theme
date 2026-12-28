@@ -212,7 +212,7 @@ function zuri_theme_customize_register( $wp_customize ) {
 	);
 	zuri_add_customizer_control( $wp_customize, 'zuri_brand_primary', 'zuri_section_header', __( 'Brand Name (White Part)', 'zuri-theme' ), 'ZLG', 'text' );
 	zuri_add_customizer_control( $wp_customize, 'zuri_brand_accent', 'zuri_section_header', __( 'Brand Name (Gold Part)', 'zuri-theme' ), 'HOLDINGS', 'text' );
-	zuri_add_customizer_control( $wp_customize, 'zuri_tagline', 'zuri_section_header', __( 'Header Tagline', 'zuri-theme' ), 'Excellence Across Every Division', 'text' );
+	zuri_add_customizer_control( $wp_customize, 'zuri_tagline', 'zuri_section_header', __( 'Header Tagline', 'zuri-theme' ), 'All things Beautiful', 'text' );
 	zuri_add_customizer_control( $wp_customize, 'zuri_sticky_header', 'zuri_section_header', __( 'Enable Sticky Header', 'zuri-theme' ), true, 'checkbox' );
 	zuri_add_customizer_control( $wp_customize, 'zuri_header_cta_text', 'zuri_section_header', __( 'Header Button Text (blank to hide)', 'zuri-theme' ), 'Contact Us', 'text' );
 	zuri_add_customizer_control( $wp_customize, 'zuri_header_cta_url', 'zuri_section_header', __( 'Header Button Custom URL (blank = Contact page)', 'zuri-theme' ), '', 'url' );
@@ -229,7 +229,7 @@ function zuri_theme_customize_register( $wp_customize ) {
 	zuri_add_customizer_control( $wp_customize, 'zuri_footer_col1_title', 'zuri_section_footer', __( 'Column 1 Heading', 'zuri-theme' ), 'Our Divisions', 'text' );
 	zuri_add_customizer_control( $wp_customize, 'zuri_footer_col2_title', 'zuri_section_footer', __( 'Column 2 Heading', 'zuri-theme' ), 'Company', 'text' );
 	zuri_add_customizer_control( $wp_customize, 'zuri_footer_col3_title', 'zuri_section_footer', __( 'Column 3 Heading', 'zuri-theme' ), 'Legal', 'text' );
-	zuri_add_customizer_control( $wp_customize, 'zuri_copyright', 'zuri_section_footer', __( 'Footer Copyright Text', 'zuri-theme' ), 'ZLG Holdings. All rights reserved.', 'text' );
+	zuri_add_customizer_control( $wp_customize, 'zuri_copyright', 'zuri_section_footer', __( 'Footer Copyright Text', 'zuri-theme' ), 'ZLG Holdings (Pty) Ltd. All rights reserved.', 'text' );
 	zuri_add_customizer_control( $wp_customize, 'zuri_footer_credit', 'zuri_section_footer', __( 'Footer Right-Side Note', 'zuri-theme' ), 'Crafted with elegance in Gold, White & Black.', 'text' );
 
 	// Contact details.
@@ -299,9 +299,9 @@ function zuri_theme_customize_register( $wp_customize ) {
 
 	$card_defaults = array(
 		1 => array( 'Zuri Kids', 'Transport', 'Safe, vetted, door-to-door school transport giving parents complete peace of mind every morning and afternoon.', 'Explore & Book', 'https://picsum.photos/seed/zuri-kids-school/600/400' ),
-		2 => array( 'Zuri Luxe', 'Events', 'End-to-end event coordination for weddings, corporate galas, and private celebrations executed with timeless poise.', 'Explore & Book', 'https://picsum.photos/seed/zuri-luxe-events/600/400' ),
+		2 => array( 'Zuri Luxe Interiors & Events', 'Interiors & Events', 'Bespoke interior styling and end-to-end event coordination for weddings, corporate galas, and private celebrations.', 'Explore & Book', 'https://picsum.photos/seed/zuri-luxe-events/600/400' ),
 		3 => array( 'Zuri Rose', 'Florals', 'Custom luxury bouquets, wedding florals, and corporate installations crafted fresh to tell your story.', 'Order & Quote', 'https://picsum.photos/seed/zuri-rose-florals/600/400' ),
-		4 => array( 'ZSS', 'Shuttle', 'Executive airport transfers, corporate commutes, and private group charter shuttles focused on punctuality and comfort.', 'Book Shuttle', 'https://picsum.photos/seed/zss-shuttle-van/600/400' ),
+		4 => array( 'Zuri Shuttle Services', 'Shuttle', 'Executive airport transfers, corporate commutes, and private group charter shuttles focused on punctuality and comfort.', 'Book Shuttle', 'https://picsum.photos/seed/zss-shuttle-van/600/400' ),
 	);
 	foreach ( $card_defaults as $i => $d ) {
 		zuri_add_customizer_control( $wp_customize, "zuri_home_card_{$i}_title", 'zuri_home_cards', sprintf( __( 'Card %d: Title', 'zuri-theme' ), $i ), $d[0], 'text' );
