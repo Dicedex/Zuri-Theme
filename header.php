@@ -42,11 +42,9 @@ $zuri_header_class  = $zuri_sticky ? 'zuri-sticky-header sticky top-0 z-50 ' : '
 					?>
 					<img src="<?php echo esc_url( $logo_url ); ?>"
 						 alt="<?php echo esc_attr( get_bloginfo( 'name' ) ); ?>"
-						 class="w-9 h-9 sm:w-10 sm:h-10 shrink-0 rounded-full object-cover border-2 border-gold" />
+						 class="h-10 sm:h-12 w-auto max-w-[140px] shrink-0 object-contain" />
 				<?php else : ?>
-					<div class="w-9 h-9 sm:w-10 sm:h-10 shrink-0 rounded-full border-2 border-gold flex items-center justify-center bg-obsidian-light group-hover:bg-gold transition-colors duration-300">
-						<span class="font-display font-bold text-base sm:text-lg text-gold group-hover:text-obsidian"><?php echo esc_html( substr( $zuri_brand_primary ?: 'Z', 0, 1 ) ); ?></span>
-					</div>
+					<span class="font-display font-bold text-2xl sm:text-3xl text-gold group-hover:text-gold-light transition-colors duration-300 shrink-0 leading-none"><?php echo esc_html( substr( $zuri_brand_primary ?: 'Z', 0, 1 ) ); ?></span>
 				<?php endif; ?>
 				<div class="min-w-0">
 					<span class="zuri-brand-wordmark font-display font-bold tracking-wider text-white block leading-none truncate">

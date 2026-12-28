@@ -39,9 +39,9 @@ $zuri_hide_footer   = (bool) zuri_get_page_meta( 'hide_footer', false );
 						?>
 						<img src="<?php echo esc_url( $footer_logo_url ); ?>"
 							 alt="<?php echo esc_attr( get_bloginfo( 'name' ) ); ?>"
-							 class="w-9 h-9 shrink-0 rounded-full object-cover border border-gold" />
+							 class="h-10 w-auto max-w-[140px] shrink-0 object-contain" />
 					<?php else : ?>
-						<div class="w-8 h-8 shrink-0 rounded-full border border-gold flex items-center justify-center text-gold font-display font-bold"><?php echo esc_html( substr( $zuri_brand_primary ?: 'Z', 0, 1 ) ); ?></div>
+						<span class="text-gold font-display font-bold text-2xl shrink-0 leading-none"><?php echo esc_html( substr( $zuri_brand_primary ?: 'Z', 0, 1 ) ); ?></span>
 					<?php endif; ?>
 					<span class="font-display text-xl font-bold text-white tracking-wider"><?php echo esc_html( $zuri_brand_primary ); ?> <span class="text-gold-light"><?php echo esc_html( $zuri_brand_accent ); ?></span></span>
 				</a>
